@@ -98,6 +98,24 @@ class MissingLedgerExperienceTests(unittest.TestCase):
 
 
 
+    def test_player_session_is_versioned_local_only_and_clearly_not_authoritative(self) -> None:
+        page = (ROOT / "docs" / "experiences" / "missing-ledger" / "index.html").read_text(encoding="utf-8")
+        lowered = page.lower()
+
+        self.assertIn("surps.missing-ledger.session.v1", page)
+        self.assertIn("schemaVersion:1", page)
+        self.assertIn('EXPERIENCE_ID="surps.demo.missing-ledger"', page)
+        self.assertIn("window.localStorage.setItem", page)
+        self.assertIn("window.localStorage.getItem", page)
+        self.assertIn("window.localStorage.removeItem", page)
+        self.assertIn('id="clearSession"', page)
+        self.assertIn("not uploaded or shared", lowered)
+        self.assertIn("not a shared campaign save", lowered)
+        self.assertIn("textContent=note.kind", page)
+        self.assertNotIn("fetch(", lowered)
+        self.assertNotIn("gm-on", lowered)
+        self.assertNotIn("game master view", lowered)
+
 
 class MissingLedgerStoryGraphTests(unittest.TestCase):
     def setUp(self) -> None:
