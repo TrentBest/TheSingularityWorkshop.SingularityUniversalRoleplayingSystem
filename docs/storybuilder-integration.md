@@ -30,7 +30,7 @@ This is an architectural target, not a claim that the full exchange is implement
 
 ## First shared example: CORE Spying / The Missing Ledger
 
-SURPS already publishes the [CORE Spying sourcebook](core-spying.md), the [Missing Ledger scenario](experiences/missing-ledger/), and the [MicroBundle and rulebook-view contract](microbundles-and-views.md).
+SURPS already publishes the [CORE Spying sourcebook](books/core-spying.md), the [Missing Ledger scenario](experiences/missing-ledger/), and the [MicroBundle and rulebook-view contract](microbundles-and-views.md).
 
 These make a useful first proving ground. StoryBuilder can own the campaign's broader history, cast, locations, and continuity while referencing the exact SURPS book/view and revision used for roleplaying procedures. The first step should be a traceable source reference and a StoryBuilder campaign event linked to a participant choice—not a new parallel rulebook or a speculative runtime bridge.
 
