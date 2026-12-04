@@ -46,6 +46,12 @@ SURPS is not the sole producer of its content. **raWWar both produces SURPS cont
 
 CiAi's Autonomous Development Pipeline must coordinate this as a cross-repository dependency graph with exact revision provenance—not a simplistic one-way build order. SURPS owns canonical roleplaying content semantics; raWWar owns its Experience and its runtime/presentation. The ADP orchestrates the hand-offs and CI evidence without collapsing those ownership boundaries.
 
+## StoryBuilder integration
+
+[StoryBuilder](https://github.com/TrentBest/StoryBuilder) owns narrative construction: historical claims and sources, chronology, story characters and places, scenes, campaigns, participant choices, manuscripts, and continuity decisions. SURPS owns the shared roleplaying ontology, character/entity semantics, capabilities, behavior, rules, MicroBundles, and rulebook views. StoryBuilder campaigns should reference selected SURPS views and exact source revisions rather than copy canonical SURPS records. SURPS may consume scenario context without taking ownership of campaign canon. The intended handoff and current evidence boundary are recorded in [StoryBuilder integration](storybuilder-integration.md) and [StoryBuilder's integration contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/SURPS_INTEGRATION.md).
+
+This is a coordinated architectural boundary, not a claim of a completed end-to-end runtime integration. The first practical proving ground is the existing CORE Spying / Missing Ledger material; begin with traceable book/view references and campaign provenance before adding federated resolution or runtime composition.
+
 ## SURPS as a System Experience
 
 SURPS is itself a first-class Experience: a versioned composition request that selects the SURPS MicroBundles and external capabilities required by the roleplaying system. FSM_COS assembles that request through portable MicroBundle identities and exact revisions; it is not a recursive bootstrap because FSM_COS and the host are the composition machinery. See [SURPS and Lightweight Experience Composition](experience-composition.md).
