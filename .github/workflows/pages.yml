@@ -20,6 +20,25 @@ on:
       - 'AgentOnboarding.md'
       - '.github/workflows/pages.yml'
       - '.github/workflows/ciai-evidence.yml'
+  pull_request:
+    branches: [development]
+    paths:
+      - 'docs/**'
+      - 'experiences/**'
+      - 'tests/python/test_embassy_reception_boundary.py'
+      - 'tests/python/test_soviet_facility_opening.py'
+      - 'tests/python/test_cinematic_flow_integer_fsm.py'
+      - 'samples/SurpsGuiSvg/**'
+      - 'samples/SurpsCinematicFlow/**'
+      - '.surps/participation.json'
+      - '.surps/microbundles/**'
+      - 'scripts/generate_surps_book_assets.py'
+      - 'scripts/generate_surps_character_catalog.py'
+      - 'schemas/**'
+      - 'README.md'
+      - 'AgentOnboarding.md'
+      - '.github/workflows/pages.yml'
+      - '.github/workflows/ciai-evidence.yml'
   workflow_dispatch:
 
 permissions:
@@ -117,5 +136,6 @@ jobs:
           path: docs
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
