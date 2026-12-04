@@ -47,7 +47,7 @@ These make a useful first proving ground. StoryBuilder can own the campaign's br
 - [StoryBuilder Pages — The Archive](https://trentbest.github.io/StoryBuilder/) is the narrative entrance: worlds, histories, authorship, campaigns, and continuity.
 - [SURPS Pages — The Living Game](https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/) is the roleplaying entrance: rules, sourcebooks, characters, and playable scenarios.
 
-The two sites should feel like connected destinations in the Workshop, not copies of each other. Each remains independently owned, built, and published by its own repository. Static Pages links establish discoverability only; they do not establish runtime integration or authorize deployment.
+The two sites should feel like connected destinations in the Workshop, not copies of each other. Each remains independently owned, built, and published by its own repository. Static Pages links establish discoverability only; they do not establish runtime integration or authorize deployment. Both repositories use the same pinned CiAi artifact deployer and require an explicit manual dispatch on `development` with `deploy=true`; ordinary pushes and pull requests build and validate but do not publish. The build job has read-only repository permissions; Pages write/OIDC permissions belong only to the deploy job. This integration proposal does not authorize a merge, release, or deployment.
 
 ## Related material
 
