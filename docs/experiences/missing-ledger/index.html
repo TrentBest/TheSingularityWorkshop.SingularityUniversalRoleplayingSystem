@@ -35,6 +35,12 @@ button.secondary{background:#101a23;border-color:var(--line);color:var(--muted)}
 <p><strong>Your mission is not simply to steal a document.</strong> Separate what you observe from what you infer, what others claim, and what you can verify.</p>
 </section>
 <section class="panel">
+<h2>Session continuity</h2>
+<p class="small">Your character draft, action details, clocks, and information ledger are saved locally in this browser. They are not uploaded, shared with a referee, or treated as authoritative campaign state.</p>
+<p id="saveStatus" class="small" role="status" aria-live="polite">Checking for a local session…</p>
+<div class="actions"><button class="secondary" id="clearSession" type="button">Clear this browser's session</button></div>
+</section>
+<section class="panel">
 <h2>Prepare your operative</h2>
 <p class="small">Distribute eight points among the six approaches. Each rating must be between zero and three. These are this playtest book's character ratings, not a universal character schema.</p>
 <div class="grid">
@@ -82,7 +88,7 @@ button.secondary{background:#101a23;border-color:var(--line);color:var(--muted)}
 <div class="field"><label for="source">Source / evidence</label><input id="source" maxlength="120" placeholder="Who or what supports this?"></div>
 </div>
 <div class="field"><label for="entry">What did you learn?</label><textarea id="entry" maxlength="500" placeholder="Write the information without overstating what it proves."></textarea></div>
-<div class="actions"><button id="record">Record information</button><button class="secondary" id="export">Copy session notes</button></div>
+<div class="actions"><button id="record">Record information</button><button class="secondary" id="export">Copy session notes</button><button class="secondary" id="clearSessionInline" type="button">Clear local save</button></div>
 <ul class="list" id="entries" aria-live="polite"></ul>
 </section>
 <section class="panel warning">
@@ -97,20 +103,243 @@ button.secondary{background:#101a23;border-color:var(--line);color:var(--muted)}
 </main>
 <footer class="wrap">
 <p>SURPS · The Missing Ledger · Scenario Experience 0.1.0</p>
-<p class="small">Player-facing play aid. No persistent session storage; copy your notes before closing the page.</p>
+<p class="small">Player-facing play aid. Session drafts are stored only in this browser; copy notes for a separate backup or shared referee handoff.</p>
 <img class="footimg" src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop">
 </footer>
 <script>
-const $=id=>document.getElementById(id),names=["observe","deceive","infiltrate","analyze","influence","operate"],clocks={Opportunity:0,Suspicion:0,Response:0},notes=[];
-function allocation(){const values=names.map(n=>Math.max(0,Math.min(3,Number($(n).value)||0))),sum=values.reduce((a,b)=>a+b,0);$("pointStatus").textContent="Allocated: "+sum+" / 8"+(sum===8?" — ready": " — adjust ratings to total exactly eight");return {values,sum}}
-names.forEach(n=>$(n).addEventListener("input",allocation));allocation();
-function renderClocks(){document.querySelectorAll(".clock").forEach(el=>{const key=el.dataset.clock,wrap=el.querySelector(".ticks");wrap.replaceChildren();for(let i=0;i<4;i++){const node=document.createElement("span");node.className="tick"+(i<clocks[key]?" on":"");node.setAttribute("aria-label","Box "+(i+1)+(i<clocks[key]?" marked":" empty"));wrap.append(node)}});const full=Object.entries(clocks).filter(([,v])=>v===4).map(([k])=>k);$("clockStatus").textContent=full.length?"Clock complete: "+full.join(", ")+". Resolve its pre-agreed consequence with the referee.":"Opportunity "+clocks.Opportunity+"/4 · Suspicion "+clocks.Suspicion+"/4 · Response "+clocks.Response+"/4";}
-document.querySelectorAll(".clock").forEach(el=>el.querySelector("button").addEventListener("click",()=>{const key=el.dataset.clock;clocks[key]=Math.min(4,clocks[key]+1);renderClocks()}));
-function resolve(total){const allocationState=allocation();if(allocationState.sum!==8||allocationState.values.some(v=>v<0||v>3)){$("result").textContent="Adjust the six approaches to exactly eight points, with no rating above three, before resolving an action.";return}const target=Math.max(7,Math.min(13,Number($("target").value)||9)),approach=$("approach").value,rating=Number($(approach).value),score=total+rating,diff=score-target;let outcome,explain;if(diff>=3){outcome="Strong success";explain="Achieve the intent and gain a useful extra benefit or reduce exposure."}else if(diff>=0){outcome="Success";explain="Achieve the stated intent. Describe exactly what the character learns or changes."}else if(diff>=-2){outcome="Mixed result";explain="Make progress, but accept a cost, delay, complication, or increased exposure."}else{outcome="Miss";explain="The intent is not achieved. The situation changes; the referee determines a plausible consequence."}$("result").textContent=outcome+" — "+explain;$("math").textContent="2d6 "+total+" + "+rating+" ("+approach+") = "+score+" against target "+target+". Intent: "+$("intent").value+". No clock advances automatically."}
-$("roll").addEventListener("click",()=>{const total=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);$("dice").value=total;resolve(total)});$("resolve").addEventListener("click",()=>{const total=Number($("dice").value);if(!Number.isInteger(total)||total<2||total>12){$("result").textContent="Enter a valid physical dice total from 2 to 12.";return}resolve(total)});
-function renderNotes(){$("entries").replaceChildren();notes.forEach(n=>{const li=document.createElement("li");li.className="note";li.textContent=n.kind+": "+n.text+(n.source?" — Source: "+n.source:"");$("entries").append(li)})}
-$("record").addEventListener("click",()=>{const text=$("entry").value.trim();if(!text)return;notes.push({kind:$("kind").value,text,source:$("source").value.trim()});renderNotes();$("entry").value="";$("source").value=""});
-$("export").addEventListener("click",()=>{const lines=["The Missing Ledger — session notes","Operative: "+$("agent").value,"Cover: "+$("cover").value,"Approaches: "+names.map(n=>n[0].toUpperCase()+n.slice(1)+" "+$(n).value).join(", "),"Clocks: "+Object.entries(clocks).map(([k,v])=>k+" "+v+"/4").join("; "),...notes.map(n=>n.kind+": "+n.text+(n.source?" (Source: "+n.source+")":""))];const text=lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$("math").textContent="Session notes copied.").catch(()=>$("math").textContent="Clipboard unavailable; select and copy your notes manually.")}else{$("math").textContent="Clipboard unavailable in this browser context."}});
+const $=id=>document.getElementById(id);
+const names=["observe","deceive","infiltrate","analyze","influence","operate"];
+const clocks={Opportunity:0,Suspicion:0,Response:0};
+const notes=[];
+const STORAGE_KEY="surps.missing-ledger.session.v1";
+const EXPERIENCE_ID="surps.demo.missing-ledger";
+const sessionFieldIds=["agent","cover",...names,"intent","approach","target","dice","kind","source","entry"];
+const allowedValues={
+  intent:["Identify who Mara trusts","Learn where the handoff will happen","Find corroborating storehouse evidence","Protect Mara from exposure","Verify what the copied records prove","Get the evidence to safety"],
+  approach:names,
+  kind:["Observed","Inferred","Claimed","Verified","Reported"]
+};
+
+function setSaveStatus(message){
+  $("saveStatus").textContent=message;
+}
+
+function allocation(){
+  const values=names.map(name=>Math.max(0,Math.min(3,Number($(name).value)||0)));
+  const sum=values.reduce((a,b)=>a+b,0);
+  $("pointStatus").textContent="Allocated: "+sum+" / 8"+(sum===8?" — ready":" — adjust ratings to total exactly eight");
+  return {values,sum};
+}
+
+function renderClocks(){
+  document.querySelectorAll(".clock").forEach(element=>{
+    const key=element.dataset.clock;
+    const wrap=element.querySelector(".ticks");
+    wrap.replaceChildren();
+    for(let index=0;index<4;index++){
+      const node=document.createElement("span");
+      node.className="tick"+(index<clocks[key]?" on":"");
+      node.setAttribute("aria-label","Box "+(index+1)+(index<clocks[key]?" marked":" empty"));
+      wrap.append(node);
+    }
+  });
+  const full=Object.entries(clocks).filter(([,value])=>value===4).map(([key])=>key);
+  $("clockStatus").textContent=full.length
+    ?"Clock complete: "+full.join(", ")+". Resolve its pre-agreed consequence with the referee."
+    :"Opportunity "+clocks.Opportunity+"/4 · Suspicion "+clocks.Suspicion+"/4 · Response "+clocks.Response+"/4";
+}
+
+function renderNotes(){
+  $("entries").replaceChildren();
+  notes.forEach(note=>{
+    const item=document.createElement("li");
+    item.className="note";
+    item.textContent=note.kind+": "+note.text+(note.source?" — Source: "+note.source:"");
+    $("entries").append(item);
+  });
+}
+
+function persistSession(){
+  const state={
+    schemaVersion:1,
+    experienceId:EXPERIENCE_ID,
+    savedAt:new Date().toISOString(),
+    fields:Object.fromEntries(sessionFieldIds.map(id=>[id,$(id).value])),
+    clocks:{...clocks},
+    notes:notes.slice(0,200),
+    result:$("result").textContent,
+    math:$("math").textContent
+  };
+  try{
+    window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+    setSaveStatus("Saved in this browser only. Not uploaded or shared.");
+  }catch{
+    setSaveStatus("Local browser storage is unavailable. Use Copy session notes to keep a backup.");
+  }
+}
+
+function restoreSession(){
+  try{
+    const raw=window.localStorage.getItem(STORAGE_KEY);
+    if(!raw){
+      setSaveStatus("No saved session found. Your changes will be saved in this browser as you play.");
+      return;
+    }
+    const saved=JSON.parse(raw);
+    if(!saved||saved.schemaVersion!==1||saved.experienceId!==EXPERIENCE_ID)throw new Error("Unsupported local session");
+
+    if(saved.fields&&typeof saved.fields==="object"){
+      sessionFieldIds.forEach(id=>{
+        const element=$(id);
+        const value=saved.fields[id];
+        if(typeof value!=="string"&&typeof value!=="number")return;
+        const text=String(value);
+        if(element.tagName==="SELECT"){
+          if((allowedValues[id]||[]).includes(text))element.value=text;
+          return;
+        }
+        if(element.type==="number"){
+          if(text===""&&id==="dice"){element.value="";return;}
+          const number=Number(text);
+          const minimum=Number(element.min),maximum=Number(element.max);
+          if(Number.isFinite(number)&&number>=minimum&&number<=maximum)element.value=text;
+          return;
+        }
+        if(element.maxLength<0||text.length<=element.maxLength)element.value=text;
+      });
+    }
+
+    if(saved.clocks&&typeof saved.clocks==="object"){
+      Object.keys(clocks).forEach(key=>{
+        const value=saved.clocks[key];
+        if(Number.isInteger(value)&&value>=0&&value<=4)clocks[key]=value;
+      });
+    }
+    if(Array.isArray(saved.notes)){
+      saved.notes.slice(0,200).forEach(note=>{
+        if(!note||!allowedValues.kind.includes(note.kind)||typeof note.text!=="string"||note.text.length>500)return;
+        const source=typeof note.source==="string"?note.source.slice(0,120):"";
+        notes.push({kind:note.kind,text:note.text,source});
+      });
+    }
+    if(typeof saved.result==="string"&&saved.result.length<=1000)$("result").textContent=saved.result;
+    if(typeof saved.math==="string"&&saved.math.length<=1000)$("math").textContent=saved.math;
+    setSaveStatus("Restored your local session. This is a player-side draft, not a shared campaign save.");
+  }catch{
+    setSaveStatus("The saved session could not be read. Start a new local session or use a copied backup.");
+  }
+}
+
+function clearSession(){
+  try{window.localStorage.removeItem(STORAGE_KEY);}catch{}
+  sessionFieldIds.forEach(id=>{
+    const element=$(id);
+    if(element.tagName==="SELECT")element.selectedIndex=0;
+    else element.value=element.defaultValue;
+  });
+  Object.keys(clocks).forEach(key=>clocks[key]=0);
+  notes.length=0;
+  $("result").textContent="Your result will appear here. The referee remains the adjudicator.";
+  $("math").textContent="";
+  allocation();
+  renderClocks();
+  renderNotes();
+  setSaveStatus("Local session cleared. New changes will be saved in this browser.");
+}
+
+function resolve(total){
+  const allocationState=allocation();
+  if(allocationState.sum!==8||allocationState.values.some(value=>value<0||value>3)){
+    $("result").textContent="Adjust the six approaches to exactly eight points, with no rating above three, before resolving an action.";
+    persistSession();
+    return;
+  }
+  const target=Math.max(7,Math.min(13,Number($("target").value)||9));
+  const approach=$("approach").value;
+  const rating=Number($(approach).value);
+  const score=total+rating;
+  const difference=score-target;
+  let outcome,explain;
+  if(difference>=3){outcome="Strong success";explain="Achieve the intent and gain a useful extra benefit or reduce exposure.";}
+  else if(difference>=0){outcome="Success";explain="Achieve the stated intent. Describe exactly what the character learns or changes.";}
+  else if(difference>=-2){outcome="Mixed result";explain="Make progress, but accept a cost, delay, complication, or increased exposure.";}
+  else{outcome="Miss";explain="The intent is not achieved. The situation changes; the referee determines a plausible consequence.";}
+  $("result").textContent=outcome+" — "+explain;
+  $("math").textContent="2d6 "+total+" + "+rating+" ("+approach+") = "+score+" against target "+target+". Intent: "+$("intent").value+". No clock advances automatically.";
+  persistSession();
+}
+
+sessionFieldIds.forEach(id=>{
+  const element=$(id);
+  const changed=()=>{
+    if(names.includes(id))allocation();
+    persistSession();
+  };
+  element.addEventListener("input",changed);
+  element.addEventListener("change",changed);
+});
+
+document.querySelectorAll(".clock").forEach(element=>{
+  element.querySelector("button").addEventListener("click",()=>{
+    const key=element.dataset.clock;
+    clocks[key]=Math.min(4,clocks[key]+1);
+    renderClocks();
+    persistSession();
+  });
+});
+
+$("roll").addEventListener("click",()=>{
+  const total=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);
+  $("dice").value=total;
+  resolve(total);
+});
+$("resolve").addEventListener("click",()=>{
+  const total=Number($("dice").value);
+  if(!Number.isInteger(total)||total<2||total>12){
+    $("result").textContent="Enter a valid physical dice total from 2 to 12.";
+    persistSession();
+    return;
+  }
+  resolve(total);
+});
+
+$("record").addEventListener("click",()=>{
+  const text=$("entry").value.trim();
+  if(!text)return;
+  notes.push({kind:$("kind").value,text,source:$("source").value.trim()});
+  renderNotes();
+  $("entry").value="";
+  $("source").value="";
+  persistSession();
+});
+
+$("export").addEventListener("click",()=>{
+  const lines=[
+    "The Missing Ledger — session notes",
+    "Operative: "+$("agent").value,
+    "Cover: "+$("cover").value,
+    "Approaches: "+names.map(name=>name[0].toUpperCase()+name.slice(1)+" "+$(name).value).join(", "),
+    "Clocks: "+Object.entries(clocks).map(([key,value])=>key+" "+value+"/4").join("; "),
+    "Last result: "+$("result").textContent,
+    $("math").textContent,
+    ...notes.map(note=>note.kind+": "+note.text+(note.source?" (Source: "+note.source+")":""))
+  ];
+  const text=lines.join("\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+      .then(()=>$("math").textContent="Session notes copied.")
+      .catch(()=>$("math").textContent="Clipboard unavailable; select and copy your notes manually.");
+  }else{
+    $("math").textContent="Clipboard unavailable in this browser context.";
+  }
+});
+
+$("clearSession").addEventListener("click",clearSession);
+$("clearSessionInline").addEventListener("click",clearSession);
+
+restoreSession();
+allocation();
 renderClocks();
+renderNotes();
 </script>
 </body></html>
