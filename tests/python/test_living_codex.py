@@ -39,7 +39,7 @@ class LivingCodexTests(unittest.TestCase):
         self.assertIn("Human-first tracking", text)
         self.assertIn("FPS Pages destination", text)
         self.assertIn("pen-and-paper", text)
-        self.assertIn("not invent a damage ladder", text)
+        self.assertIn("never invent a damage ladder", text)
 
     def test_codex_links_existing_experience_and_character_assets(self) -> None:
         page = PAGE.read_text(encoding="utf-8")
