@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" role="img" aria-labelledby="title desc">
+<title id="title">The SURPS Game Store</title>
+<desc id="desc">A richly illustrated fantasy tabletop hobby shop with tall bookcases filled with colorful sourcebooks, glass miniature cabinets, terrain displays, warm hanging lanterns, and a large central gaming table prepared for an adventure.</desc>
+<defs>
+  <linearGradient id="room" x2="0" y2="1"><stop stop-color="#27352d"/><stop offset=".55" stop-color="#17241e"/><stop offset="1" stop-color="#0d1712"/></linearGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#956a42"/><stop offset=".35" stop-color="#573a27"/><stop offset="1" stop-color="#2b211a"/></linearGradient>
+  <linearGradient id="shelf" x2="0" y2="1"><stop stop-color="#815538"/><stop offset="1" stop-color="#38271d"/></linearGradient>
+  <linearGradient id="table" x2="0" y2="1"><stop stop-color="#63805a"/><stop offset="1" stop-color="#293e30"/></linearGradient>
+  <radialGradient id="lamp"><stop stop-color="#fff0bd" stop-opacity=".95"/><stop offset=".25" stop-color="#e8b86b" stop-opacity=".35"/><stop offset="1" stop-color="#e8b86b" stop-opacity="0"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="720" fill="url(#room)"/>
+<path d="M0 0H1600V88L800 180 0 88Z" fill="#1b2821"/>
+<path d="M0 88L800 180 1600 88" fill="none" stroke="#9b7951" stroke-width="8"/>
+<path d="M0 88V590H1600V88" fill="none" stroke="#34281f" stroke-width="24"/>
+<!-- warm lantern pools -->
+<ellipse cx="390" cy="270" rx="260" ry="210" fill="url(#lamp)" filter="url(#glow)"/>
+<ellipse cx="1210" cy="270" rx="260" ry="210" fill="url(#lamp)" filter="url(#glow)"/>
+<g stroke="#d7b276" stroke-width="5" fill="none"><path d="M390 0v74M1210 0v74"/></g>
+<g fill="#e6c27e" stroke="#543b25" stroke-width="8"><path d="M355 74h70l24 58-94 0zM1175 74h70l24 58-94 0z"/></g>
+<g fill="#fff0c2" opacity=".7"><ellipse cx="390" cy="132" rx="28" ry="9"/><ellipse cx="1210" cy="132" rx="28" ry="9"/></g>
+<!-- left bookcases -->
+<g transform="translate(45 165)">
+  <rect width="440" height="390" rx="10" fill="url(#wood)" stroke="#c59a62" stroke-width="9"/>
+  <rect x="17" y="17" width="406" height="356" fill="#201914" stroke="#281d16" stroke-width="5"/>
+  <g fill="url(#shelf)" stroke="#b48755" stroke-width="7"><path d="M17 112h406v18H17zM17 228h406v18H17zM17 344h406v18H17z"/></g>
+  <g stroke="#d9b47a" stroke-width="3">
+    <path d="M40 32v72m42-72v72m40-72v72m43-72v72m42-72v72m42-72v72m43-72v72m42-72v72m42-72v72"/>
+    <path d="M40 146v72m42-72v72m40-72v72m43-72v72m42-72v72m42-72v72m43-72v72m42-72v72m42-72v72"/>
+    <path d="M40 263v72m42-72v72m40-72v72m43-72v72m42-72v72m42-72v72m43-72v72m42-72v72m42-72v72"/>
+  </g>
+  <g>
+    <g fill="#345c5c"><rect x="31" y="35" width="28" height="68"/><rect x="64" y="43" width="35" height="60"/><rect x="104" y="29" width="27" height="74"/><rect x="137" y="40" width="34" height="63"/><rect x="178" y="32" width="27" height="71"/><rect x="212" y="39" width="34" height="64"/><rect x="253" y="28" width="27" height="75"/><rect x="286" y="39" width="34" height="64"/><rect x="326" y="31" width="29" height="72"/><rect x="361" y="41" width="49" height="62"/></g>
+    <g fill="#8a5436"><rect x="31" y="150" width="36" height="68"/><rect x="73" y="142" width="28" height="76"/><rect x="108" y="153" width="38" height="65"/><rect x="153" y="144" width="30" height="74"/><rect x="190" y="150" width="38" height="68"/><rect x="235" y="142" width="29" height="76"/><rect x="271" y="150" width="38" height="68"/><rect x="315" y="145" width="31" height="73"/><rect x="352" y="151" width="58" height="67"/></g>
+    <g fill="#5a476b"><rect x="31" y="267" width="30" height="68"/><rect x="67" y="259" width="40" height="76"/><rect x="113" y="267" width="28" height="68"/><rect x="147" y="258" width="38" height="77"/><rect x="191" y="267" width="31" height="68"/><rect x="229" y="259" width="40" height="76"/><rect x="275" y="266" width="29" height="69"/><rect x="310" y="258" width="39" height="77"/><rect x="355" y="267" width="55" height="68"/></g>
+  </g>
+  <g fill="none" stroke="#f0d7a2" opacity=".7" stroke-width="3"><path d="M45 47h15m22 12h12m32-20h15m25 18h12m38-18h14m27 17h12m35-19h14m26 17h13m29-18h16m25 17h16"/><path d="M43 164h20m30-8h14m24 18h17m27-12h13m27 15h17m26-18h14m29 16h17m24-12h17m29 15h18"/><path d="M42 280h16m27-11h17m26 19h16m25-14h18m23 17h15m27-19h17m27 17h16m28-18h17m25 16h17"/></g>
+</g>
+<!-- right display cases -->
+<g transform="translate(1115 165)">
+  <rect width="440" height="390" rx="10" fill="url(#wood)" stroke="#c59a62" stroke-width="9"/>
+  <rect x="17" y="17" width="406" height="356" fill="#1c211b" stroke="#281d16" stroke-width="5"/>
+  <g fill="#3a3024" stroke="#b48755" stroke-width="7"><path d="M17 128h406v17H17zM17 249h406v17H17z"/></g>
+  <g fill="#293c35" stroke="#9ab5a0" stroke-width="5"><rect x="34" y="31" width="112" height="88" rx="8"/><rect x="164" y="31" width="112" height="88" rx="8"/><rect x="294" y="31" width="112" height="88" rx="8"/><rect x="34" y="151" width="112" height="88" rx="8"/><rect x="164" y="151" width="112" height="88" rx="8"/><rect x="294" y="151" width="112" height="88" rx="8"/><rect x="34" y="273" width="112" height="88" rx="8"/><rect x="164" y="273" width="112" height="88" rx="8"/><rect x="294" y="273" width="112" height="88" rx="8"/></g>
+  <g fill="#d3b77f" stroke="#38271d" stroke-width="5">
+    <path d="M66 102l22-48 22 48zM197 102l23-51 23 51zM326 103l23-50 23 50z"/>
+    <circle cx="90" cy="197" r="25"/><path d="M65 231l10-32h30l10 32z"/>
+    <path d="M195 225l25-55 25 55zM320 224l30-56 30 56z"/>
+    <path d="M60 340l30-54 30 54zM190 340l30-54 30 54zM320 340l30-54 30 54z"/>
+  </g>
+</g>
+<!-- floor -->
+<path d="M0 555H1600V720H0Z" fill="#241d17"/>
+<path d="M0 575L800 640 1600 575" fill="none" stroke="#87613f" stroke-width="10"/>
+<g stroke="#8b6647" stroke-width="3" opacity=".6"><path d="M80 610l720 110M300 595l650 125M550 590l550 130M820 595l520 125M1100 590l420 105"/></g>
+<!-- central gaming table -->
+<ellipse cx="800" cy="584" rx="430" ry="72" fill="#000" opacity=".5" filter="url(#shadow)"/>
+<g transform="translate(405 310)">
+  <path d="M45 115Q395 45 750 115L715 360Q395 420 85 360Z" fill="url(#wood)" stroke="#bd8d56" stroke-width="16"/>
+  <path d="M75 133Q395 75 720 133L690 335Q395 388 110 335Z" fill="url(#table)" stroke="#dfc18a" stroke-width="8"/>
+  <path d="M395 103V363M83 235H708" stroke="#e7d3a1" stroke-width="3" opacity=".5" stroke-dasharray="8 10"/>
+  <g fill="#6e8760" opacity=".9"><path d="M155 180l50-48 52 48-52 50zM530 260l48-45 48 45-48 47zM290 285l37-35 42 35-42 38z"/></g>
+  <g fill="#8b8b79" stroke="#d2c49c" stroke-width="4"><path d="M115 280l55-80 52 80zM575 180l38-65 42 65zM430 310l42-65 45 65z"/></g>
+  <g fill="#c7a66f" stroke="#35271d" stroke-width="4"><circle cx="250" cy="215" r="19"/><path d="M231 255l19-31 20 31z"/><circle cx="365" cy="160" r="18"/><path d="M347 199l18-31 19 31z"/><circle cx="510" cy="240" r="20"/><path d="M490 280l20-34 20 34z"/></g>
+  <g fill="#a75e47" stroke="#3b2921" stroke-width="4"><circle cx="620" cy="300" r="15"/><path d="M605 333l15-28 16 28z"/></g>
+  <g fill="#e4ca91" font-family="Georgia,serif" font-size="21" text-anchor="middle"><text x="395" y="355">THE ADVENTURE TABLE</text></g>
+</g>
+<!-- hanging shop sign -->
+<g transform="translate(600 42)">
+  <path d="M20 0v36m360-36v36" stroke="#b88a55" stroke-width="6"/>
+  <path d="M0 34h400v84H0z" fill="#39271c" stroke="#d3ad70" stroke-width="7" rx="12"/>
+  <text x="200" y="88" fill="#f0d7a2" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="7">SURPS · THE LIVING GAME</text>
+</g>
+</svg>
