@@ -15,7 +15,7 @@ if (!File.Exists(backlogPath))
 using var document = JsonDocument.Parse(File.ReadAllText(backlogPath));
 var books = document.RootElement.GetProperty("books").EnumerateArray().ToArray();
 var owner = new EconomyEntityId(StableGuid("surps.economy.owner"));
-var products = new List<CommerceItem>(books.Length + Stock.Length);
+var products = new List<CommerceItem>(books.Length + CatalogData.Stock.Length);
 
 for (var index = 0; index < books.Length; index++)
 {
