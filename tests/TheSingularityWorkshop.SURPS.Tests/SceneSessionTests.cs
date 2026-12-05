@@ -36,6 +36,7 @@ public sealed class SceneSessionTests
 
         var result = session.Adjudicate(intent.Id, true, "referee", "The player can reach and lift the knife.");
         Assert.Equal(IntentStatus.Committed, result.Intent.Status);
+        Assert.Equal("referee", result.Intent.AdjudicatorId);
         Assert.Equal(1, session.Revision);
         var moved = session.Observe("player").Entities.Single(x => x.Id == "knife");
         Assert.Equal("knife", moved.Id);
@@ -49,7 +50,8 @@ public sealed class SceneSessionTests
         var session = CreateSession();
         Assert.Equal(IntentStatus.Stale, session.Propose(Guid.NewGuid(), "player", "knife", "take", 99, "inventory").Intent.Status);
         var pending = session.Propose(Guid.NewGuid(), "player", "knife", "take", 0, "inventory").Intent;
-        session.Adjudicate(pending.Id, false, "referee", "Scenario disallows it.");
+        var rejected = session.Adjudicate(pending.Id, false, "referee", "Scenario disallows it.");
+        Assert.Equal("referee", rejected.Intent.AdjudicatorId);
         var oldRevisionIntent = session.Propose(Guid.NewGuid(), "player", "knife", "take", session.Revision, "inventory").Intent;
         var advancingIntent = session.Propose(Guid.NewGuid(), "player", "knife", "take", session.Revision, "inventory").Intent;
         session.Adjudicate(advancingIntent.Id, true, "referee", "Accepted.");
