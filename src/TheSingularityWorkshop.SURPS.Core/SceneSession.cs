@@ -102,10 +102,35 @@ public sealed class SceneSession
         if (intent.ActionId == "take")
         {
             var entity = _entities[intent.EntityId];
-            _entities[entity.Id] = entity with { ParentId = intent.DestinationEntityId! };
+            var destinationId = intent.DestinationEntityId!;
+            if (WouldCreateParentCycle(entity.Id, destinationId))
+                return Replace(intent with
+                {
+                    Status = IntentStatus.Rejected,
+                    DecisionReason = "The destination is inside the entity being moved or has an invalid parent chain.",
+                    AdjudicatorId = adjudicatorId
+                });
+
+            _entities[entity.Id] = entity with { ParentId = destinationId };
         }
         Revision++;
         return Replace(intent with { Status = IntentStatus.Committed, DecisionReason = reason, AdjudicatorId = adjudicatorId });
+    }
+
+    private bool WouldCreateParentCycle(string entityId, string destinationId)
+    {
+        var currentId = destinationId;
+        var visited = new HashSet<string>(StringComparer.Ordinal);
+        while (visited.Add(currentId))
+        {
+            if (currentId == entityId) return true;
+            if (!_entities.TryGetValue(currentId, out var current)) return true;
+            if (current.ParentId == currentId) return false;
+            currentId = current.ParentId;
+        }
+
+        // Existing cycles or malformed chains fail closed rather than compounding corruption.
+        return true;
     }
 
     private IntentResult Record(Guid id, string actor, string entity, string action, string? destination,
