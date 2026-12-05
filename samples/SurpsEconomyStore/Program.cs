@@ -30,6 +30,7 @@ for (var index = 0; index < books.Length; index++)
     var ownerRepository = OptionalString(book, "ownerRepository");
     var sourcePath = OptionalString(book, "sourcePath");
     var descriptorPath = OptionalString(book, "descriptorPath");
+    var externalReference = !string.IsNullOrWhiteSpace(bookUrl) && Uri.TryCreate(bookUrl, UriKind.RelativeOrAbsolute, out var parsedReference) ? parsedReference : null;
     var slug = Slug(id);
     var coverPath = $"assets/game-store-art/books/{slug}.svg";
     WriteBookCover(Path.Combine(artRoot, "books", $"{slug}.svg"), title, category, lod, id);
@@ -60,13 +61,13 @@ for (var index = 0; index < books.Length; index++)
         owner,
         title,
         new Money(55m + lod * 25m + (index % 7) * 5m, "SCR"),
-        externalReference: bookUrl is not null && Uri.TryCreate(bookUrl, UriKind.Absolute, out var reference) ? reference : null,
+        externalReference: externalReference,
         kind: CommerceProductKind.Digital,
         description: scope,
         category: category,
         tags: tags,
         media: media,
-        catalogState: bookUrl is null ? CommerceCatalogEntryState.Draft : CommerceCatalogEntryState.Active));
+        catalogState: externalReference is null ? CommerceCatalogEntryState.Draft : CommerceCatalogEntryState.Active));
 }
 
 var shop = new EconomyShop(
