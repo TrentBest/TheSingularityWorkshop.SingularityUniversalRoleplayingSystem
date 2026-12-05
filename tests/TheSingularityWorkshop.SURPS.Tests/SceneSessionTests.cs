@@ -39,7 +39,8 @@ public sealed class SceneSessionTests
         Assert.Equal(1, session.Revision);
         var moved = session.Observe("player").Entities.Single(x => x.Id == "knife");
         Assert.Equal("knife", moved.Id);
-        Assert.Equal("inventory", moved.ParentId);
+        Assert.Null(moved.ParentId);
+        Assert.DoesNotContain(session.Observe("player").Entities, x => x.ParentId == "inventory");
     }
 
     [Fact]
