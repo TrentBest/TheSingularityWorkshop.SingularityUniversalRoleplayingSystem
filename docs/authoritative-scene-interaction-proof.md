@@ -5,7 +5,7 @@ This proof establishes a deliberately small host-side contract. It is not a pers
 ## Authority boundary
 
 - SceneSession owns authoritative entity relationships and a monotonically increasing scene revision for this in-memory proof.
-- SceneProjection is observer-scoped. Entities marked non-player-visible are omitted; available actions are filtered by the observer's capabilities.
+- SceneProjection is observer-scoped. Entities marked non-player-visible are omitted; available actions are filtered by the observer's capabilities. Parent links to hidden entities are redacted so a visible child cannot disclose a private container or location identifier.
 - A client submits a proposal against the revision it observed. A proposal never mutates the scene.
 - The host rejects unknown actors, hidden/unavailable entities, undeclared actions, missing capabilities, invalid destinations, and stale revisions.
 - An uncertain proposal remains pending until a referee adjudicates it.
