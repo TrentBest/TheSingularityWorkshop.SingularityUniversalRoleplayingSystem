@@ -5,9 +5,9 @@
 ## Ownership
 
 - **SURPS** owns the rulebook backlog, sourcebook meaning and publication status, roleplaying content, and the store's miniature/terrain selection as SURPS experience content. It also owns the tabletop adventure draft and its paper-reproducible play path.
-- **Economy** owns the shared commerce vocabulary and shop catalog contract: `CommerceItem`, `Money`, `EconomyShop`, `CommerceMediaReference`, `CreatorShopCatalog`, and immutable catalog editing through `CreatorShopCatalogEditor`.
-- **The Pages experience** owns the shop's visual arrangement, browse interactions, local demonstration basket, pretend-credit presentation, and tabletop editor. It does not redefine Economy product or shop serialization.
-- **A trusted host/runtime**, when introduced, must own authorized purchase requests, simulated ledger operations, durable state, stock/fulfillment policy, and consequential outcomes. StoryBuilder remains the authority for campaign narrative continuity.
+- **Economy** owns the shared commerce vocabulary and shop catalog contract: `CommerceItem`, `Money`, `EconomyShop`, `CommerceMediaReference`, `CreatorShopCatalog`, and immutable catalog editing through `CreatorShopCatalogEditor`. Shared cart, purchase, inventory, and checkout domain behaviors belong in Economy as those capabilities are introduced—not as a SURPS-specific commerce model.
+- **The Pages experience** owns the shop's visual arrangement, browse interactions, local demonstration basket, pretend-credit presentation, and tabletop editor. It does not redefine Economy product, shop, or future transaction serialization.
+- **A trusted host/runtime**, when introduced, supplies authorization, persistence, execution adapters, and verified outcomes around Economy's commerce and simulation contracts. Stock fulfillment may be an Economy capability with host-owned persistence/operations. StoryBuilder remains the authority for campaign narrative continuity.
 
 The Economy `CommerceCatalogEntryState` is the creator's catalog-presentation state. It is not a SURPS manuscript publication status. SURPS publication status and LOD remain explicit SURPS metadata tags, so a draft book can be listed without being represented as a published book.
 
@@ -29,7 +29,7 @@ The browser loads `assets/economy-shop-catalog.json`, which is Economy's version
 
 The virtual prices use `SCR` (SURPS Store Credit) and are play-money values. The browser basket, 1,000-credit demonstration balance, and owned-item list are local presentation state. They do **not** call Economy's `SimulationLedger`, create an authoritative account, or execute a transfer. The static Pages site has no trusted host process to run those operations.
 
-Economy's process-local `SimulationLedger` is the correct shared foundation for future fictional-currency issuance and transfers. It is not itself a cart, stock reservation, purchase coordinator, or durable account service. Do not implement a second authoritative ledger in JavaScript. When the SURPS store gains a trusted runtime host, that host should compose the Economy ledger and own the transaction/fulfillment boundary; the static page can then display verified outcomes.
+Economy's process-local `SimulationLedger` is the correct shared foundation for fictional-currency issuance and transfers. It is not itself a cart, stock reservation, purchase coordinator, or durable account service. Those missing shared commerce behaviors should be designed in Economy rather than recreated in SURPS. Do not implement a second authoritative ledger or purchase model in JavaScript. When the SURPS store gains a trusted runtime host, that host should compose Economy's commerce and ledger contracts with authorization and persistence, then display verified outcomes.
 
 Likewise, miniature placement and the adventure notebook currently serialize to versioned browser-local storage and downloadable JSON. They are a portable player draft, not shared campaign persistence, StoryBuilder continuity, or an authoritative SURPS rules runtime.
 
