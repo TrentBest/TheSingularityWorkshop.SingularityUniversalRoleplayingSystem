@@ -111,6 +111,7 @@
   const result=document.getElementById("result");
   rollButton.addEventListener("click",()=>{
     const approach=Number(document.getElementById("approach").value);
+    const approachName=document.getElementById("approach-name").value;
     const target=Number(document.getElementById("target").value);
     const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),total=a+b+approach;
     const band=total>=target+3?["Strong success","Achieve the intent and gain a useful extra benefit or reduce exposure."]:total>=target?["Success","Achieve the stated intent."]:total>=target-2?["Mixed result","Make progress, but accept a cost, delay, complication, or increased exposure."]:["Miss","The intent is not achieved; the situation changes."];
