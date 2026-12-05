@@ -33,16 +33,17 @@ SURPS should continue to own canonical book identity, rule meaning, and the dist
 - `Money`, `CommerceItem`, `EconomyShop`, `MarketplaceOffer`, `EconomyTransfer`, and `EconomicExecutionResult`.
 - `CreatorShopCatalog` and its editor/serialization path for creator-defined catalogue composition.
 - `SimulationLedger`: process-local fictional-currency issuance, account-to-account transfer, retirement, and balances derived from journal postings.
-- `ProductionInventory`: process-local recipe/resource inventory execution with operation-ID replay protection. This is production-resource inventory, not a shop's SKU/stock reservation service.
-
+- `SimulationPurchaseBook` (Economy `development`, exact source commit [`3c6472c`](https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/3c6472c79efac9d003f74f375ec73fe0cc30b7bc)): a single-item purchase coordinator that validates the registered seller account against the canonical item's seller, checks buyer funds and stock, posts a typed fictional-currency debit/credit, decrements private process-local stock, and returns an idempotent receipt. Its exact-head [.NET Tests run 537](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47477592638) passed; Economy Pages build run [439](https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/47477592888) also passed.
+- `ProductionInventory`: process-local recipe/resource inventory execution with operation-ID replay protection. This remains distinct from shop stock.
+  
 **Explicit gaps**
-- No shop cart or quantity-aware order lifecycle.
-- No product stock/reservation or buyer-owned item inventory service.
-- No purchase orchestration connecting eligibility, quoted price, stock, debit/credit, grant, receipt, and entitlement.
-- No shop-level idempotency/replay contract or durable/distributed transaction boundary.
+- No multi-line cart or order lifecycle; `SimulationPurchaseBook` accepts one listing per purchase operation.
+- No stock reservation/hold lifecycle or buyer-owned item inventory/entitlement service. The purchase book decrements its private listing quantity but does not grant a SURPS book or asset.
+- No SURPS-side adapter currently consumes `SimulationPurchaseBook`; the inspected SURPS solution has no Economy project/package reference. Do not copy the purchase logic into SURPS. Establish a reproducible development-branch dependency/build path before adding a concrete adapter.
+- No durable persistence, restart recovery, or distributed transaction boundary; the purchase book and ledger are process-local.
 - `EconomicExecutionResult` records an observation/value; it does not itself execute an operation, enforce idempotency, verify an external message, or reconcile settlement.
 
-The Economy guide `docs/GAME_STORE_PATTERNS.md` explicitly assigns inventory, purchase processing, pricing rules, and player balances to the Experience today. The broader Economy architecture documents a process-local simulated ledger, but also states that it is not checkout. Issue #18 deliberately assigns reusable simulated balances, inventory exchange, transactions, receipts, and idempotency semantics to Economy; that is a domain ownership decision to implement there before SURPS consumes it.
+The earlier audit's statement that Economy lacked any coordinated purchase primitive is now stale: `SimulationPurchaseBook` supplies a bounded single-item simulated purchase with stock decrement and replay protection. It does not complete the whole SURPS journey: SURPS still owns the entitlement/grant, campaign selection, and rule activation, and the Experience owns the basket and participant flow. Economy's GitHub release list is empty; no package publication was established during this audit, so this documentation update does not imply that SURPS can consume a published package today.
 
 **Boundary:** no real payment provider, card credentials, banking, or redeemable value is part of this vertical slice. The fictional card is only an in-world interaction prop. Never collect real card data.
 
@@ -79,7 +80,7 @@ The spatial-affordance document is an architectural direction and implementation
 1. **Catalogue identity:** keep SURPS book IDs and Economy commerce IDs linked explicitly; never infer identity from display names or artwork.
 2. **Spatial proof:** create one bounded shop scene with one shelf, one inspectable book, one selection affordance, and one tabletop destination. Label whether each stage is conceptual, generated, or connected to a runnable host.
 3. **Semantic request:** express inspect/select/place actions as host-neutral semantic requests. Validate actor, target, phase, and preconditions in the owning Experience/domain; reject invalid requests without mutation.
-4. **Economy transaction proof:** implement the smallest reusable Economy-owned simulation contracts for stock/availability, order lines, operation identity/idempotency, atomic value movement, item grant, and receipt. Keep persistence/distributed coordination explicitly out of scope unless separately implemented.
+4. **Economy transaction proof:** use Economy's existing `SimulationPurchaseBook` for the bounded single-item debit/credit, private stock decrement, operation identity, and receipt. Before SURPS adds a concrete adapter, establish how its build resolves the Economy `development` source reproducibly. Keep multi-line baskets, reservations, persistence, and distributed coordination explicitly out of scope until implemented. The successful purchase receipt is an input to SURPS-owned entitlement logic; it is not itself a grant.
 5. **Host result:** only display a completed simulated purchase after an authoritative Economy outcome. Distinguish rejected, failed, duplicate/replayed, and committed outcomes.
 6. **Campaign selection:** make owned/available books explicitly selectable for a session. Selection does not imply purchase; purchase does not activate rules. SURPS campaign composition owns activation.
 7. **Reproducibility:** every digital state change must have a paper/tabletop procedure or an exportable deterministic record sufficient to reproduce the scene.
@@ -99,4 +100,5 @@ The spatial-affordance document is an architectural direction and implementation
 - Economy: `docs/GAME_STORE_PATTERNS.md`, `docs/ARCHITECTURE.md`, `docs/SIMULATED_ECONOMIES_AND_CREATOR_COMMERCE.md`.
 - Experiences: `docs/EXPERIENCE_COMPOSITION_MODEL.md`, `docs/contracts/SEMANTIC_INTERACTION_REQUIREMENTS.md`, `experiences/CastleSiege/design/TABLETOP_VERTICAL_SLICE.md`.
 - Renderer: `docs/SPATIAL_SEMANTICS_AND_AFFORDANCES.md`, `docs/LIVING_RENDERER.md`, `docs/PRESENTATION_HANDOFF.md`.
-- SURPS: `docs/economy-store-integration.md`, `docs/living-experience-contract.md`, `docs/world-opportunities-and-economy.md`, and issue #18.
+- SURPS: `docs/world-opportunities-and-economy.md`, `docs/immersive-scene-experiences.md`, `docs/experience-composition.md`, `docs/Theory/tabletop-campaign-composition.md`, and issue #18.
+- Economy purchase primitive: [source](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/src/TheSingularityWorkshop.Economy/SimulationPurchaseBook.cs), [tests](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/TheSingularityWorkshop.Economy.Tests/SimulationPurchaseBookTests.cs), and [API boundary](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/SimulationPurchaseBook.md).
