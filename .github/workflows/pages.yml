@@ -33,6 +33,7 @@ on:
       - 'tests/python/test_game_store.py'
       - 'samples/SurpsGuiSvg/**'
       - 'samples/SurpsCinematicFlow/**'
+      - 'samples/SurpsEconomyStore/**'
       - '.surps/participation.json'
       - '.surps/microbundles/**'
       - 'scripts/generate_surps_book_assets.py'
