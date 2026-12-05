@@ -88,6 +88,15 @@ class GameStoreTests(unittest.TestCase):
         self.assertTrue((ART_ROOT / "store-interior.svg").is_file())
         self.assertIn("assets/economy-source-provenance.json", page)
         self.assertIn("economy-store-integration.md", page)
+        self.assertIn('class="store-map" aria-label="Explore the store floor"', page)
+        self.assertIn('href="#book-shelves"', page)
+        self.assertIn('href="#miniature-cases"', page)
+        self.assertIn('href="#adventure-table"', page)
+        self.assertIn('id="book-shelves"', page)
+        self.assertIn('id="miniature-cases"', page)
+        self.assertIn('id="adventure-table"', page)
+        self.assertIn("Keyboard accessible", page)
+        self.assertNotIn("</a>\\n        <a href=", landing)
         self.assertTrue((ROOT / "docs" / "economy-store-integration.md").is_file())
 
     def test_virtual_checkout_and_table_serialization_remain_local_only(self) -> None:
