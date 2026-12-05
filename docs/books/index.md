@@ -118,6 +118,18 @@ The internal anatomy and life of a stronghold: districts, access, governance, in
 
 [Read Dwarven Strongholds](dwarven-mountain-fortress.md) · [FSM_Dungeon scenario contract](https://github.com/TrentBest/FSM_Dungeon/blob/development/docs/DWARVEN_MOUNTAIN_FORTRESS.md) · [Physics mountain-volume brief](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/docs/GEOLOGY_MOUNTAIN_VOLUME_AND_FORTRESS.md)
 
+## Singularity City shadow-campaign bookshelf
+
+Singularity City already has the foundations for an urban-shadow campaign family. These are City-owned LOD 1/2 domain books; SURPS composes them with its setting-neutral CORE procedures rather than duplicating City people, places, institutions, or underworld models.
+
+- [Nonplayer Characters — LOD 1](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/docs/books/nonplayer-characters.md) supplies persistent people, identity, agency, relationships, and everyday city life.
+- [Thieves & Shadow Work — LOD 2](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/docs/books/thieves-and-shadow-work.md) specializes character roles, motives, affiliations, evidence, incidents, victims, and consequences.
+- [The Urban Underworld — LOD 2](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/docs/books/urban-underworld.md) describes crews, informal networks, disputed property, hidden power, and gray-market relationships.
+- [CORE Spying — LOD 0](core-spying.md) supplies a setting-neutral, paper-playable information, observation, evidence, and pressure procedure that can be selected by an urban-shadow campaign.
+- [Living World Opportunities and In-World Economy](../world-opportunities-and-economy.md) describes how jobs, contacts, markets, obligations, and consequences can emerge from the world. Economy remains the authority for balances, transfers, and transaction records.
+
+A useful campaign composition is therefore **City NPCs + City shadow-work + City underworld + SURPS CORE Spying + the selected setting/campaign books**. The same stack can support cyberpunk megacity intrigue, historical espionage, fantasy guild politics, or contemporary urban mysteries without making any one genre the universal ruleset. The City sourcebooks are authored drafts, not evidence of a completed criminal-network simulator or a finished cyberpunk campaign runtime.
+
 ## Cross-domain ownership
 
 The general people/resident/NPC ontology is owned by [Singularity City — Nonplayer Characters, LOD 1](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/docs/books/nonplayer-characters.md). SURPS consumes that domain for tabletop portrayal, encounters, campaigns, and play procedures. Dwarven culture and setting-specific portrayal belong to the Dwarves book; stronghold environments compose FSM_Dungeon and Physics rather than duplicating their authoritative models.
