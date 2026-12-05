@@ -87,6 +87,8 @@ class GameStoreTests(unittest.TestCase):
         self.assertIn('id="planned-shelf"', page)
         self.assertTrue((ART_ROOT / "store-interior.svg").is_file())
         self.assertIn("assets/economy-source-provenance.json", page)
+        self.assertIn("economy-store-integration.md", page)
+        self.assertTrue((ROOT / "docs" / "economy-store-integration.md").is_file())
 
     def test_virtual_checkout_and_table_serialization_remain_local_only(self) -> None:
         page = PAGE.read_text(encoding="utf-8")
