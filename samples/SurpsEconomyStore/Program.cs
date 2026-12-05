@@ -146,15 +146,18 @@ static void WriteBookCover(string path, string title, string category, int lod, 
     var motif = StableGuid(stableKey).ToByteArray();
     var cx = 160 + motif[0] % 25 - 12;
     var cy = 185 + motif[1] % 25 - 12;
-    var svg = $"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" role="img" aria-labelledby="title desc">
-<title id="title">{Xml(title)}</title><desc id="desc">An original illustrated SURPS sourcebook cover for {Xml(category)}, level of detail {lod}.</desc>
-<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="{shade}"/><stop offset="1" stop-color="#111a20"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f7e4ad"/><stop offset="1" stop-color="#b78a4c"/></linearGradient></defs>
-<rect width="320" height="440" rx="8" fill="url(#paper)"/><rect x="13" y="13" width="294" height="414" rx="5" fill="none" stroke="url(#gold)" stroke-width="2"/><path d="M28 28H292M28 412H292" stroke="#e8c98d" opacity=".65"/>
-<g fill="none" stroke="#e8c98d" opacity=".48"><circle cx="{cx}" cy="{cy}" r="76" stroke-width="2"/><circle cx="{cx}" cy="{cy}" r="60"/><circle cx="{cx}" cy="{cy}" r="42"/><path d="M{cx-86} {cy}h172M{cx} {cy-86}v172M{cx-62} {cy-62}l124 124M{cx+62} {cy-62}l-124 124"/></g>
-<path d="M42 55h236" stroke="#e8c98d" stroke-width="3"/><text x="48" y="84" fill="#f1d9a5" font-family="Georgia,serif" font-size="15" letter-spacing="4">SURPS · SOURCEBOOK</text>
-<text x="48" y="292" fill="#fff4d8" font-family="Georgia,serif" font-size="25" font-weight="bold">{titleMarkup}</text>
-<text x="48" y="375" fill="#e7c98f" font-family="system-ui,sans-serif" font-size="13" letter-spacing="2">{Xml(category.ToUpperInvariant())} · LOD {lod}</text>
-<text x="48" y="399" fill="#c4d2c4" font-family="system-ui,sans-serif" font-size="10" letter-spacing="3">THE SINGULARITY WORKSHOP</text></svg>""";
+    var svg = $"""
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" role="img" aria-labelledby="title desc">
+        <title id="title">{Xml(title)}</title><desc id="desc">An original illustrated SURPS sourcebook cover for {Xml(category)}, level of detail {lod}.</desc>
+        <defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="{shade}"/><stop offset="1" stop-color="#111a20"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f7e4ad"/><stop offset="1" stop-color="#b78a4c"/></linearGradient></defs>
+        <rect width="320" height="440" rx="8" fill="url(#paper)"/><rect x="13" y="13" width="294" height="414" rx="5" fill="none" stroke="url(#gold)" stroke-width="2"/><path d="M28 28H292M28 412H292" stroke="#e8c98d" opacity=".65"/>
+        <g fill="none" stroke="#e8c98d" opacity=".48"><circle cx="{cx}" cy="{cy}" r="76" stroke-width="2"/><circle cx="{cx}" cy="{cy}" r="60"/><circle cx="{cx}" cy="{cy}" r="42"/><path d="M{cx-86} {cy}h172M{cx} {cy-86}v172M{cx-62} {cy-62}l124 124M{cx+62} {cy-62}l-124 124"/></g>
+        <path d="M42 55h236" stroke="#e8c98d" stroke-width="3"/><text x="48" y="84" fill="#f1d9a5" font-family="Georgia,serif" font-size="15" letter-spacing="4">SURPS · SOURCEBOOK</text>
+        <text x="48" y="292" fill="#fff4d8" font-family="Georgia,serif" font-size="25" font-weight="bold">{titleMarkup}</text>
+        <text x="48" y="375" fill="#e7c98f" font-family="system-ui,sans-serif" font-size="13" letter-spacing="2">{Xml(category.ToUpperInvariant())} · LOD {lod}</text>
+        <text x="48" y="399" fill="#c4d2c4" font-family="system-ui,sans-serif" font-size="10" letter-spacing="3">THE SINGULARITY WORKSHOP</text>
+        </svg>
+        """;
     Directory.CreateDirectory(Path.GetDirectoryName(path)!);
     File.WriteAllText(path, svg, new UTF8Encoding(false));
 }
