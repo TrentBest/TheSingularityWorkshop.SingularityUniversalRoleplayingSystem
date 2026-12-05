@@ -8,7 +8,7 @@ public enum IntentStatus { PendingAdjudication, Committed, Rejected, Stale }
 
 public sealed record SceneIntent(Guid Id, string ActorId, string EntityId, string ActionId, string? DestinationEntityId,
     long ExpectedRevision, IntentStatus Status, string? DecisionReason = null);
-public sealed record ObservedEntity(string Id, string Name, string ParentId, IReadOnlyList<string> AvailableActions);
+public sealed record ObservedEntity(string Id, string Name, string? ParentId, IReadOnlyList<string> AvailableActions);
 public sealed record SceneProjection(long Revision, string ObserverId, IReadOnlyList<ObservedEntity> Entities);
 public sealed record IntentResult(SceneIntent Intent, long CurrentRevision);
 
@@ -51,13 +51,18 @@ public sealed class SceneSession
     public SceneProjection Observe(string actorId)
     {
         if (!_actors.TryGetValue(actorId, out var actor)) throw new KeyNotFoundException($"Unknown actor '{actorId}'.");
-        var visible = _entities.Values.Where(x => x.IsPlayerVisible).Select(entity =>
+        var visibleEntities = _entities.Values.Where(x => x.IsPlayerVisible).ToArray();
+        var visibleIds = visibleEntities.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        var visible = visibleEntities.Select(entity =>
         {
             var permitted = entity.AvailableActionIds
                 .Where(id => _actions.TryGetValue(id, out var action) &&
                     (action.RequiredCapability.Length == 0 || actor.Capabilities.Contains(action.RequiredCapability)))
                 .Order(StringComparer.Ordinal).ToArray();
-            return new ObservedEntity(entity.Id, entity.Name, entity.ParentId, permitted);
+
+            // Never reveal a hidden container/location through a visible entity's parent link.
+            var visibleParentId = visibleIds.Contains(entity.ParentId) ? entity.ParentId : null;
+            return new ObservedEntity(entity.Id, entity.Name, visibleParentId, permitted);
         }).ToArray();
         return new SceneProjection(Revision, actorId, visible);
     }
