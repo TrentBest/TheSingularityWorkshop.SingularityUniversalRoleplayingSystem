@@ -98,6 +98,43 @@ class MissingLedgerExperienceTests(unittest.TestCase):
 
 
 
+    def test_player_session_is_versioned_local_only_and_clearly_not_authoritative(self) -> None:
+        page = (ROOT / "docs" / "experiences" / "missing-ledger" / "index.html").read_text(encoding="utf-8")
+        lowered = page.lower()
+
+        self.assertIn("surps.missing-ledger.session.v1", page)
+        self.assertIn("schemaVersion:1", page)
+        self.assertIn('EXPERIENCE_ID="surps.demo.missing-ledger"', page)
+        self.assertIn("window.localStorage.setItem", page)
+        self.assertIn("window.localStorage.getItem", page)
+        self.assertIn("window.localStorage.removeItem", page)
+        self.assertIn('id="clearSession"', page)
+        self.assertIn("not uploaded or shared", lowered)
+        self.assertIn("not a shared campaign save", lowered)
+        self.assertIn("textContent=note.kind", page)
+        self.assertNotIn("fetch(", lowered)
+        self.assertNotIn("gm-on", lowered)
+        self.assertNotIn("game master view", lowered)
+
+
+
+    def test_pages_deployment_requires_manual_authorization_on_development(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        build_and_deploy = workflow.split("  deploy:", 1)
+        self.assertEqual(2, len(build_and_deploy))
+        build_job, deploy_job = build_and_deploy
+        self.assertIn("pull_request:", workflow)
+        self.assertIn("default: false", workflow)
+        self.assertIn("type: boolean", workflow)
+        self.assertIn(
+            "if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true",
+            deploy_job,
+        )
+        self.assertIn("deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf", deploy_job)
+        self.assertNotIn("pages: write", build_job)
+        self.assertNotIn("id-token: write", build_job)
+
+
 
 class MissingLedgerStoryGraphTests(unittest.TestCase):
     def setUp(self) -> None:
