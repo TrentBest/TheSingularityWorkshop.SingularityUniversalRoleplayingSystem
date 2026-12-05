@@ -150,6 +150,35 @@ The first useful end-to-end proof should exercise ordinary interaction rather th
 
 The proof is successful when the player can discover and pursue work through the world, economic state is consistent and auditable, and the visual layer never fabricates authoritative facts.
 
+## 9. Immersive shop and tabletop exchange
+
+The SURPS shop is a spatial Workshop Experience, not a conventional storefront page. A participant enters a first-person shop, approaches book racks and displays, inspects available sourcebooks and tabletop sets, selects items, and brings them to a table to arrange a game. Miniature collections and set inventories remain dependent on domain-owned identities and assets; they are not assumed to exist merely because the scene can render a display.
+
+The shop reuses the same world-interaction distinction described above:
+
+- **Presence:** shelves, books, sets, miniatures, shopkeepers, and the tabletop appear as scene entities when they actually exist in the shop state.
+- **Attention and inquiry:** approaching, looking at, reading, or inspecting an item reveals only the information the participant is permitted to know.
+- **Action:** selecting an item, adding it to a basket, moving it to the table, or requesting checkout is a semantic intent evaluated by the host against current state and policy.
+- **Consequence:** a successful simulated transaction produces explicit balance, inventory, receipt, and entitlement changes; presentation alone cannot claim a purchase occurred.
+
+The initial checkout is **simulation-only**. A virtual credit card is a fictional in-world prop and interaction. It does not connect to a card network, bank, payment processor, funding source, or real-money service. The Experience must never request or collect real card numbers, CVVs, expiry dates, or payment credentials. The receipt and all participant-facing feedback must clearly state that the transaction is simulated.
+
+Keep these states independent:
+
+1. A canonical product or book identity exists.
+2. An item/variant is offered and available.
+3. A simulated price is quoted.
+4. The participant selects the item or places it in a basket.
+5. Checkout is accepted or rejected.
+6. A simulated transaction is committed and receipted.
+7. The participant receives an ownership/entitlement record.
+8. A book or set is explicitly selected for a campaign/session.
+9. The selected book's rules are activated through campaign composition.
+
+Buying a book does not automatically activate its rules. Selecting a book for a campaign does not imply it was purchased. A simulated receipt does not imply that a real miniature or set was manufactured, shipped, or fulfilled.
+
+**Ownership:** SURPS owns book identity and campaign/rule composition; domain repositories own their sourcebook content and assets; Economy owns reusable balances, prices, inventory exchange, simulated transactions, receipts, and idempotency; the Experience/host owns the first-person journey and checkout policy; GUI/Renderer/Visualize own presentation and spatial interaction. StoryBuilder coordinates shared Workshop identity and continuity. The tracked implementation plan is [Build the immersive SURPS shop and tabletop destination](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/18).
+
 ## Implementation status
 
 This is a domain and integration target. The existing living settlement SVG is an ambient illustration, not an NPC or commerce simulation. The current SURPS repository does not yet claim an implemented emergent opportunity engine, job-board service, market simulator, or transaction ledger.
