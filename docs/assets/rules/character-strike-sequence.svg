@@ -2,11 +2,11 @@
 <title id="attack-title">A character performs a three-stage training strike</title>
 <desc id="attack-desc">An illustrated character winds up, extends an arm toward a padded training target, and the target rocks back. The sequence teaches action phases only; it does not calculate a hit or damage.</desc>
 <style>
-text{font-family:system-ui,sans-serif}.panel{fill:#0d1b25;stroke:#35515e;stroke-width:2}.figure{stroke:#a9d9f4;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}.head{fill:#a9d9f4;stroke:#d9f4ff;stroke-width:2}.target{fill:#7b6550;stroke:#e8c58b;stroke-width:3}.label{fill:#f0ca7a;font-size:15;font-weight:800;letter-spacing:2px}.sub{fill:#a7bdc8;font-size:12px}.motion{stroke:#85e0c8;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:7 9}.arm{transform-origin:180px 148px;animation:strike 3.2s ease-in-out infinite}.impact{opacity:0;animation:impact 3.2s ease-in-out infinite}.rock{transform-origin:760px 176px;animation:rock 3.2s ease-in-out infinite}
+text{font-family:system-ui,sans-serif}.panel{fill:#0d1b25;stroke:#35515e;stroke-width:2}.figure{stroke:#a9d9f4;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}.head{fill:#a9d9f4;stroke:#d9f4ff;stroke-width:2}.target{fill:#7b6550;stroke:#e8c58b;stroke-width:3}.label{fill:#f0ca7a;font-size:15;font-weight:800;letter-spacing:2px}.sub{fill:#a7bdc8;font-size:12px}.motion{stroke:#85e0c8;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:7 9}.arm{transform-origin:180px 148px;animation:strike 3.2s ease-in-out infinite}.impact{opacity:0;animation:impact 3.2s ease-in-out infinite}.rock{transform-box:fill-box;transform-origin:center;animation:rock 3.2s ease-in-out infinite}
 @keyframes strike{0%,22%{transform:rotate(-30deg)}48%,68%{transform:rotate(32deg)}100%{transform:rotate(-30deg)}}
 @keyframes impact{0%,43%,100%{opacity:0;transform:scale(.55)}52%,66%{opacity:1;transform:scale(1)}}
 @keyframes rock{0%,45%,100%{transform:rotate(0)}55%,75%{transform:rotate(9deg)}}
-@media(prefers-reduced-motion:reduce){.arm,.impact,.rock{animation:none}.arm{transform:rotate(25deg)}.impact{opacity:1}.rock{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.arm,.impact,.rock{animation:none}.arm{transform:rotate(25deg)}.impact{opacity:1}.rock{transform-box:fill-box;transform-origin:center;transform:rotate(5deg)}}
 </style>
 <rect width="960" height="360" rx="20" fill="#10212b"/>
 <g transform="translate(18 18)"><rect class="panel" width="294" height="324" rx="16"/><text class="label" x="22" y="34">01 · WIND-UP</text><text class="sub" x="22" y="58">Choose intent and prepare</text>
