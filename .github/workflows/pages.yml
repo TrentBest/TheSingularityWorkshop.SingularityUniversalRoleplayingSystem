@@ -23,15 +23,13 @@ on:
   workflow_dispatch:
     inputs:
       deploy:
-        description: "Deploy the built Pages artifact to the public site"
-        required: false
+        description: "Authorize publication of the validated SURPS Pages artifact"
+        required: true
         default: false
         type: boolean
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -123,6 +121,10 @@ jobs:
           path: docs
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
     needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
