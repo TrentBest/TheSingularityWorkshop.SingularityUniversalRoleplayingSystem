@@ -25,7 +25,7 @@ class GameStoreTests(unittest.TestCase):
     def test_catalogue_is_generated_from_the_single_backlog_authority(self) -> None:
         generator = (ROOT / "scripts" / "generate_surps_game_store_catalog.py").read_text(encoding="utf-8")
         self.assertIn('.surps" / "rulebook-backlog.json', generator)
-        self.assertIn("docs" / "assets" / "game-store-catalog.json", generator)
+        self.assertIn('"docs" / "assets" / "game-store-catalog.json"', generator)
         self.assertIn("Duplicate book id", generator)
 
     def test_store_is_linked_from_the_pages_entrypoint_and_loads_full_catalogue(self) -> None:
