@@ -7,7 +7,7 @@ public sealed record SceneAction(string Id, string RequiredCapability, bool Requ
 public enum IntentStatus { PendingAdjudication, Committed, Rejected, Stale }
 
 public sealed record SceneIntent(Guid Id, string ActorId, string EntityId, string ActionId, string? DestinationEntityId,
-    long ExpectedRevision, IntentStatus Status, string? DecisionReason = null);
+    long ExpectedRevision, IntentStatus Status, string? DecisionReason = null, string? AdjudicatorId = null);
 public sealed record ObservedEntity(string Id, string Name, string? ParentId, IReadOnlyList<string> AvailableActions);
 public sealed record SceneProjection(long Revision, string ObserverId, IReadOnlyList<ObservedEntity> Entities);
 public sealed record IntentResult(SceneIntent Intent, long CurrentRevision);
@@ -97,15 +97,15 @@ public sealed class SceneSession
         if (!_intents.TryGetValue(intentId, out var intent)) throw new KeyNotFoundException($"Unknown intent '{intentId}'.");
         if (intent.Status != IntentStatus.PendingAdjudication) throw new InvalidOperationException("Only pending intents may be adjudicated.");
         if (intent.ExpectedRevision != Revision)
-            return Replace(intent with { Status = IntentStatus.Stale, DecisionReason = "Scene revision changed before adjudication." });
-        if (!accepted) return Replace(intent with { Status = IntentStatus.Rejected, DecisionReason = reason });
+            return Replace(intent with { Status = IntentStatus.Stale, DecisionReason = "Scene revision changed before adjudication.", AdjudicatorId = adjudicatorId });
+        if (!accepted) return Replace(intent with { Status = IntentStatus.Rejected, DecisionReason = reason, AdjudicatorId = adjudicatorId });
         if (intent.ActionId == "take")
         {
             var entity = _entities[intent.EntityId];
             _entities[entity.Id] = entity with { ParentId = intent.DestinationEntityId! };
         }
         Revision++;
-        return Replace(intent with { Status = IntentStatus.Committed, DecisionReason = reason });
+        return Replace(intent with { Status = IntentStatus.Committed, DecisionReason = reason, AdjudicatorId = adjudicatorId });
     }
 
     private IntentResult Record(Guid id, string actor, string entity, string action, string? destination,
