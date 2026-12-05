@@ -6,7 +6,7 @@
 
 ## Executive finding
 
-The current SURPS shop is a useful catalogue and interaction prototype, but it is not yet a first-person spatial Experience. The repository already has a generated Economy-backed catalogue, illustrated shop interior, accessible destination links, browser-local basket/credit presentation, and a local tabletop draft. Those assets are reusable inputs, not proof of a spatial runtime, authoritative inventory, or completed transaction.
+At the inspected `development` head, SURPS has canonical book identity/catalogue contracts and a minimal authoritative scene-session proof, but the shop page and Economy-backed store projection are not present on that branch. The illustrated 2D store, generated catalogue, accessible destination links, browser-local basket/pretend-credit presentation, and local tabletop draft exist on draft PR #17's `feature/surps-storybuilder-pages` branch only. That branch is 68 commits ahead and 7 behind `development`; the PR's latest notes report it as not mergeable. Treat it as reusable draft work, not as implementation already integrated into `development`.
 
 The adjacent repositories contain important foundations, but no inspected source establishes a complete first-person shop → inspect → select → tabletop → simulated checkout path. The vertical slice must therefore be assembled through the existing ownership boundaries, not simulated by adding a second shop engine inside SURPS.
 
@@ -14,15 +14,19 @@ The adjacent repositories contain important foundations, but no inspected source
 
 ### SURPS — rules, book identity, and campaign composition
 
-**Present**
+**Present on `development`**
 - The rulebook backlog is the source for SURPS book identities and publication metadata.
-- The current Pages store projects the backlog into Economy's creator-shop catalogue and generates original covers and miniature/terrain artwork.
-- The illustrated floor has accessible destinations for book shelves, miniature/terrain cases, and the adventure table.
-- Browser basket/pretend-credit and tabletop state are explicitly local presentation drafts. The tabletop can be exported as JSON and reproduced physically.
+- Canonical book descriptors and the experience book-selection schema distinguish book availability from explicit campaign selection.
+- `SceneSession` is a minimal authoritative scene aggregate with revision-bound interaction proposals and adjudication; it is process-local proof code, not a durable shop host.
 
-**Not present**
+**Present only on draft PR #17's feature branch**
+- `docs/game-store.html`, the illustrated 2D hobby-store floor, destination markers, browser-local basket/pretend-credit, and browser-local tabletop draft.
+- `samples/SurpsEconomyStore` checks out Economy `development`, builds against its source project, and composes the canonical book backlog into an Economy `CreatorShopCatalog`. The sample uses catalog identities/prices/media and export/import round-trip; it does **not** call `SimulationPurchaseBook` or execute a purchase.
+- The PR branch is divergent from current `development` (68 ahead / 7 behind) and remains draft. Its work is not treated as active-branch implementation.
+
+**Not present on `development`**
 - First-person navigation, spatial object interaction, or a runnable host scene.
-- Authoritative shared basket, stock, ownership, entitlement, or checkout state.
+- An integrated Economy purchase adapter, authoritative shared basket, stock, ownership, or entitlement state.
 - A trusted campaign host that activates selected books/rules for a session.
 
 SURPS should continue to own canonical book identity, rule meaning, and the distinction between available, owned, selected, and active-in-session. It should not implement a parallel commerce ledger or claim the illustrated store is a walkable world.
