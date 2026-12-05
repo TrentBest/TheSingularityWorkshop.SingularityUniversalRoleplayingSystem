@@ -8,7 +8,7 @@ This proof establishes a deliberately small host-side contract. It is not a pers
 - SceneProjection is observer-scoped. Entities marked non-player-visible are omitted; available actions are filtered by the observer's capabilities. Parent links to hidden entities are redacted so a visible child cannot disclose a private container or location identifier.
 - A client submits a proposal against the revision it observed. A proposal never mutates the scene.
 - The host rejects unknown actors, hidden/unavailable entities, undeclared actions, missing capabilities, invalid destinations, and stale revisions.
-- An uncertain proposal remains pending until a referee adjudicates it.
+- An uncertain proposal remains pending until a referee adjudicates it. The adjudicator identity is retained on committed, rejected, and stale decisions so the host can persist a decision trail.
 - Adjudication compares the proposal's expected revision with the current revision. A stale decision cannot commit over newer state.
 - An accepted take changes the existing entity's parent relationship. It does not manufacture a replacement object. The scene revision advances exactly once.
 
