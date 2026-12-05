@@ -11,6 +11,7 @@ This proof establishes a deliberately small host-side contract. It is not a pers
 - An uncertain proposal remains pending until a referee adjudicates it. The adjudicator identity is retained on committed, rejected, and stale decisions so the host can persist a decision trail.
 - Adjudication compares the proposal's expected revision with the current revision. A stale decision cannot commit over newer state.
 - An accepted take changes the existing entity's parent relationship. It does not manufacture a replacement object. The scene revision advances exactly once.
+- A take is rejected if its destination is the entity itself, one of its descendants, or has a malformed/cyclic parent chain. Rejection preserves the original relationship and scene revision.
 
 ## Walkthrough
 
