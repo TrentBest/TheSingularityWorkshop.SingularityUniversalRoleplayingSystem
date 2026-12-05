@@ -49,6 +49,7 @@ class LivingCodexTests(unittest.TestCase):
         svg = asset.read_text(encoding="utf-8")
         self.assertIn("character performs a three-stage training strike", svg)
         self.assertIn("@media(prefers-reduced-motion:reduce)", svg)
+        self.assertIn("transform-box:fill-box;transform-origin:center", svg)
         self.assertIn("does not calculate a hit or damage", svg)
 
     def test_codex_links_existing_experience_and_character_assets(self) -> None:
