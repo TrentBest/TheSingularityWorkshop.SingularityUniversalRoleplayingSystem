@@ -17,7 +17,7 @@ This proof establishes a deliberately small host-side contract. It is not a pers
 
 The fixture contains one room, a counter, a knife, and a private inventory container. The player sees the knife and receives inspect and take because their actor has the required manipulate capability. The inventory container and world root are not included in the player projection.
 
-Selecting take creates a pending intent. The knife remains on the counter until a referee accepts the proposal. Acceptance moves the same knife identity to the player's inventory and increments the revision. An intent based on the previous revision is stale and cannot overwrite the new state.
+Selecting take creates a pending intent. The knife remains on the counter until a referee accepts the proposal. Acceptance moves the same knife identity to the player's inventory and increments the revision. An intent based on the previous revision is stale and cannot overwrite the new state. A separate regression scenario attempts to move a room into its own nested inventory; adjudication rejects the cycle and leaves both the original parent and revision unchanged.
 
 ## Deliberate limitations
 
