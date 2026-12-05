@@ -71,6 +71,11 @@ jobs:
           ref: development
           path: dependencies/Economy
           token: ${{ github.token }}
+      - name: Record exact Economy development revision
+        run: |
+          economy_sha="$(git -C dependencies/Economy rev-parse HEAD)"
+          printf '{"repository":"TrentBest/TheSingularityWorkshop.Economy","branch":"development","commit":"%s"}\\n' "$economy_sha" > docs/assets/economy-source-provenance.json
+          echo "Economy development source: $economy_sha" >> "$GITHUB_STEP_SUMMARY"
       - name: Checkout GUI development source
         uses: actions/checkout@v4
         with:
