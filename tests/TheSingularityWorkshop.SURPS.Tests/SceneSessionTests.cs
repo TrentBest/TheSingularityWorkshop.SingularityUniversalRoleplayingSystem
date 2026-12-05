@@ -63,7 +63,7 @@ public sealed class SceneSessionTests
     {
         var session = new SceneSession(
             [
-                new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+                new SceneEntity("world", "World", "world", new HashSet<string>(), true),
                 new SceneEntity("room", "Room", "world", new HashSet<string> { "take" }),
                 new SceneEntity("inventory", "Inventory", "room", new HashSet<string>(), false)
             ],
