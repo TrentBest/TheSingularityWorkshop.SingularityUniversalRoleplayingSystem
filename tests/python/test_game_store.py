@@ -10,6 +10,7 @@ BACKLOG_CATALOG = ROOT / "docs" / "assets" / "game-store-catalog.json"
 ECONOMY_CATALOG = ROOT / "docs" / "assets" / "economy-shop-catalog.json"
 BACKLOG = ROOT / ".surps" / "rulebook-backlog.json"
 ART_ROOT = ROOT / "docs" / "assets" / "game-store-art"
+ECONOMY_PROVENANCE = ROOT / "docs" / "assets" / "economy-source-provenance.json"
 
 
 def tags(product: dict) -> set[str]:
@@ -71,6 +72,10 @@ class GameStoreTests(unittest.TestCase):
         self.assertIn("repository: TrentBest/TheSingularityWorkshop.Economy", workflow)
         self.assertIn("ref: development", workflow)
         self.assertIn("samples/SurpsEconomyStore/SurpsEconomyStore.csproj", workflow)
+        provenance = json.loads(ECONOMY_PROVENANCE.read_text(encoding="utf-8"))
+        self.assertEqual(provenance["repository"], "TrentBest/TheSingularityWorkshop.Economy")
+        self.assertEqual(provenance["branch"], "development")
+        self.assertRegex(provenance["commit"], r"^[0-9a-f]{40}$")
 
     def test_store_is_linked_from_pages_and_consumes_the_economy_catalog(self) -> None:
         landing = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
@@ -81,6 +86,7 @@ class GameStoreTests(unittest.TestCase):
         self.assertIn('id="domain-shelf"', page)
         self.assertIn('id="planned-shelf"', page)
         self.assertTrue((ART_ROOT / "store-interior.svg").is_file())
+        self.assertIn("assets/economy-source-provenance.json", page)
 
     def test_virtual_checkout_and_table_serialization_remain_local_only(self) -> None:
         page = PAGE.read_text(encoding="utf-8")
