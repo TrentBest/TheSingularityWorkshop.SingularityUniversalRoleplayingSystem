@@ -21,6 +21,12 @@ on:
       - '.github/workflows/pages.yml'
       - '.github/workflows/ciai-evidence.yml'
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy the built Pages artifact to the public site"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -117,5 +123,6 @@ jobs:
           path: docs
 
   deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
     needs: build
     uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
