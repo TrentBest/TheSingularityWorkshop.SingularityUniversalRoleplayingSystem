@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": ".surps/rulebook-backlog.json",
-  "generatedFrom": "SURPS master rulebook backlog snapshot",
+  "generatedFrom": "SURPS master rulebook backlog",
   "books": [
     {
       "id": "surps.core.dwarves",
