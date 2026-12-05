@@ -59,6 +59,29 @@ public sealed class SceneSessionTests
     }
 
     [Fact]
+    public void TakingContainerIntoItsOwnDescendantIsRejectedWithoutMutation()
+    {
+        var session = new SceneSession(
+            [
+                new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+                new SceneEntity("room", "Room", "world", new HashSet<string> { "take" }),
+                new SceneEntity("inventory", "Inventory", "room", new HashSet<string>(), false)
+            ],
+            [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
+            [new SceneAction("take", "manipulate")]);
+
+        var proposal = session.Propose(Guid.NewGuid(), "player", "room", "take", 0, "inventory").Intent;
+        Assert.Equal(IntentStatus.PendingAdjudication, proposal.Status);
+
+        var result = session.Adjudicate(proposal.Id, true, "referee", "Attempted move into nested inventory.");
+
+        Assert.Equal(IntentStatus.Rejected, result.Intent.Status);
+        Assert.Equal("referee", result.Intent.AdjudicatorId);
+        Assert.Equal(0, session.Revision);
+        Assert.Equal("world", session.Observe("player").Entities.Single(x => x.Id == "room").ParentId);
+    }
+
+    [Fact]
     public void UnauthorizedActionIsRejectedWithoutChangingRevision()
     {
         var session = new SceneSession(
