@@ -75,7 +75,7 @@ var shop = new EconomyShop(
     "SURPS Game Store",
     products);
 
-foreach (var stock in Stock)
+foreach (var stock in CatalogData.Stock)
 {
     var artPath = $"assets/game-store-art/stock/{stock.Id}.svg";
     WriteStockArt(Path.Combine(artRoot, "stock", $"{stock.Id}.svg"), stock);
@@ -113,7 +113,7 @@ if (!ReferenceEquals(roundTrip, shop))
 
 Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
 File.WriteAllText(outputPath, json + Environment.NewLine, new UTF8Encoding(false));
-Console.WriteLine($"Exported Economy CreatorShopCatalog: {shop.Products.Count} products ({books.Length} SURPS books, {Stock.Length} miniature/terrain sets).");
+Console.WriteLine($"Exported Economy CreatorShopCatalog: {shop.Products.Count} products ({books.Length} SURPS books, {CatalogData.Stock.Length} miniature/terrain sets).");
 Console.WriteLine($"Shop ID: {shop.Id}; owner ID: {shop.Owner.Value}; schema: {CreatorShopCatalog.SchemaId} v{CreatorShopCatalog.CurrentSchemaVersion}.");
 
 static Guid StableGuid(string value) => new(SHA256.HashData(Encoding.UTF8.GetBytes(value)).AsSpan(0, 16));
@@ -196,8 +196,10 @@ static void WriteStockArt(string path, StockItem item)
 
 sealed record StockItem(string Id, string Title, string Kind, string Category, decimal Price, string Description, int Order);
 
-static readonly StockItem[] Stock =
+static class CatalogData
 {
+    public static readonly StockItem[] Stock =
+    {
     new("mini-party", "Adventuring Party", "miniature", "Miniatures", 65m, "Four ready-for-the-road heroes. Virtual miniature set.", 0),
     new("mini-goblin", "Goblin Raiders", "miniature", "Miniatures", 45m, "A small encounter group for the table.", 1),
     new("mini-dragon", "Ancient Dragon", "miniature", "Miniatures", 90m, "A large centrepiece creature miniature.", 2),
@@ -206,4 +208,5 @@ static readonly StockItem[] Stock =
     new("terrain-ruins", "Overgrown Ruins", "terrain", "Terrain", 55m, "Broken stonework and cover for an outdoor encounter.", 5),
     new("terrain-forest", "Forest Clearing", "terrain", "Terrain", 50m, "Trees, rocks, and a trail crossing.", 6),
     new("terrain-dice", "Dice & Token Set", "terrain", "Terrain", 35m, "A virtual dice tray and condition markers.", 7)
-};
+    };
+}
