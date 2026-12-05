@@ -19,7 +19,7 @@ class GameStoreTests(unittest.TestCase):
             [book["id"] for book in catalogue["books"]],
             [book["id"] for book in source["books"]],
         )
-        self.assertGreaterEqual(len(catalogue["books"]), 100)
+        self.assertEqual(len(catalogue["books"]), len(source["books"]))
         self.assertTrue(all(book["title"] and book["category"] for book in catalogue["books"]))
 
     def test_catalogue_is_generated_from_the_single_backlog_authority(self) -> None:
