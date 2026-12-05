@@ -12,6 +12,7 @@ on:
       - 'tests/python/test_game_store.py'
       - 'samples/SurpsGuiSvg/**'
       - 'samples/SurpsCinematicFlow/**'
+      - 'samples/SurpsEconomyStore/**'
       - '.surps/participation.json'
       - '.surps/microbundles/**'
       - 'scripts/generate_surps_book_assets.py'
@@ -62,6 +63,13 @@ jobs:
     steps:
       - name: Checkout SURPS
         uses: actions/checkout@v4
+      - name: Checkout Economy development source for the SURPS storefront
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Economy
+          ref: development
+          path: dependencies/Economy
+          token: ${{ github.token }}
       - name: Checkout GUI development source
         uses: actions/checkout@v4
         with:
@@ -105,8 +113,6 @@ jobs:
         run: python scripts/generate_surps_character_catalog.py
       - name: Generate complete SURPS game store catalogue from master backlog
         run: python scripts/generate_surps_game_store_catalog.py
-      - name: Validate virtual game store and tabletop serialization
-        run: python tests/python/test_game_store.py
       - name: Validate character sheet SVG catalog and studio integration
         run: python tests/python/test_character_sheet_assets.py
       - name: Validate Embassy Reception player/referee boundary and composition
@@ -119,6 +125,10 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Generate Economy-backed SURPS shop catalog and original store artwork
+        run: dotnet run --project samples/SurpsEconomyStore/SurpsEconomyStore.csproj --configuration Release
+      - name: Validate Economy-backed game store and tabletop serialization
+        run: python tests/python/test_game_store.py
       - name: Generate opted-in SURPS publication assets
         run: python scripts/generate_surps_book_assets.py
       - name: Generate SURPS living diagram through GUI.Core and GUI.SVG
