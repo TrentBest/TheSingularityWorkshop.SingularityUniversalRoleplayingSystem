@@ -41,6 +41,16 @@ class LivingCodexTests(unittest.TestCase):
         self.assertIn("pen-and-paper", text)
         self.assertIn("never invent a damage ladder", text)
 
+    def test_living_character_action_asset_is_accessible_and_motion_aware(self) -> None:
+        page = PAGE.read_text(encoding="utf-8")
+        asset = ROOT / "docs" / "assets" / "rules" / "character-strike-sequence.svg"
+        self.assertTrue(asset.is_file())
+        self.assertIn('src="assets/rules/character-strike-sequence.svg"', page)
+        svg = asset.read_text(encoding="utf-8")
+        self.assertIn("character performs a three-stage training strike", svg)
+        self.assertIn("@media(prefers-reduced-motion:reduce)", svg)
+        self.assertIn("does not calculate a hit or damage", svg)
+
     def test_codex_links_existing_experience_and_character_assets(self) -> None:
         page = PAGE.read_text(encoding="utf-8")
         self.assertIn('href="experiences/missing-ledger/"', page)
