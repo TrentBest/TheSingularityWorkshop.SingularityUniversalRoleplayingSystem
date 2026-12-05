@@ -9,6 +9,7 @@ on:
       - 'tests/python/test_embassy_reception_boundary.py'
       - 'tests/python/test_soviet_facility_opening.py'
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
+      - 'tests/python/test_game_store.py'
       - 'samples/SurpsGuiSvg/**'
       - 'samples/SurpsCinematicFlow/**'
       - '.surps/participation.json'
@@ -101,6 +102,10 @@ jobs:
           python-version: "3.x"
       - name: Generate SURPS character picker catalog from registered MicroBundles
         run: python scripts/generate_surps_character_catalog.py
+      - name: Generate complete SURPS game store catalogue from master backlog
+        run: python scripts/generate_surps_game_store_catalog.py
+      - name: Validate virtual game store and tabletop serialization
+        run: python tests/python/test_game_store.py
       - name: Validate character sheet SVG catalog and studio integration
         run: python tests/python/test_character_sheet_assets.py
       - name: Validate Embassy Reception player/referee boundary and composition
