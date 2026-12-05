@@ -29,6 +29,18 @@ class LivingCodexTests(unittest.TestCase):
         self.assertIn("not a universal SURPS mechanic", page)
         self.assertIn('aria-live="polite"', page)
 
+    def test_codex_links_the_living_experience_contract(self) -> None:
+        page = PAGE.read_text(encoding="utf-8")
+        contract = ROOT / "docs" / "living-experience-contract.md"
+        self.assertTrue(contract.is_file())
+        self.assertIn('href="living-experience-contract.md"', page)
+        text = contract.read_text(encoding="utf-8")
+        self.assertIn("Three presentation fidelities", text)
+        self.assertIn("Human-first tracking", text)
+        self.assertIn("FPS Pages destination", text)
+        self.assertIn("pen-and-paper", text)
+        self.assertIn("not invent a damage ladder", text)
+
     def test_codex_links_existing_experience_and_character_assets(self) -> None:
         page = PAGE.read_text(encoding="utf-8")
         self.assertIn('href="experiences/missing-ledger/"', page)
