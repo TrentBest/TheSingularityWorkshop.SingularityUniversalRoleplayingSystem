@@ -20,6 +20,13 @@ class GameShopTests(unittest.TestCase):
             self.assertIn(token,page)
         self.assertNotRegex(page,re.compile(r"card number|CVV|payment form|payment provider",re.I))
         self.assertTrue(ART.is_file())
+    def test_cinematic_opening_is_skippable_and_honest_about_its_medium(self):
+        page=(ROOT/"docs"/"game-store-opening.html").read_text(encoding="utf-8")
+        for token in ("The Adventure", "animation-duration:24s", "prefers-reduced-motion:reduce", "Replay opening", "Enter the shop", "Skip intro", "store-interior.svg", "Silent by design", "illustrated 2D opening"):
+            self.assertIn(token,page)
+        self.assertIn("href=\"game-store-opening.html\"", (ROOT/"docs"/"game-store.html").read_text(encoding="utf-8"))
+        self.assertNotRegex(page,re.compile(r"<audio|autoplay|<video",re.I))
+
     def test_shop_art_is_accessibly_described(self):
         art=ART.read_text(encoding="utf-8")
         self.assertIn("<title",art)
