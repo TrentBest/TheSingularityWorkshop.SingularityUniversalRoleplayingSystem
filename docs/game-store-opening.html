@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="A short illustrated arrival at the SURPS tabletop game shop.">
+<title>The Adventure Is Waiting · SURPS</title>
+<style>
+:root{color-scheme:dark;--ink:#f5eedf;--muted:#d3c8b1;--gold:#e6c17c;--mint:#a8e5ca;--line:#9a7952}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:#080d0a;color:var(--ink);font:16px/1.5 Georgia,serif}
+a,button{font:inherit}
+a{color:var(--mint)}
+button{cursor:pointer}
+.stage{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#314333 0,#101914 56%,#080d0a 100%)}
+.art{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.82;filter:saturate(.82) brightness(.82);transform:scale(1.08);animation:camera 24s cubic-bezier(.42,0,.22,1) both}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080d0ad9,#080d0a55 48%,#080d0ac9),linear-gradient(0deg,#080d0ae8,transparent 48%,#080d0a55)}
+.frame{width:min(1100px,calc(100% - 40px));min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,5vw,64px) 0}
+.topline,.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand,.eyebrow,.time{font:800 .72rem/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand:before{content:"";width:24px;height:1px;background:var(--gold)}
+.pill{border:1px solid #c7a16d88;border-radius:999px;padding:7px 12px;color:var(--muted);font: .7rem system-ui,sans-serif;background:#10171399}
+.copy{max-width:760px;padding:34px 0 22px}
+.eyebrow{margin-bottom:14px}
+h1{font-size:clamp(2.7rem,8vw,7rem);line-height:.92;letter-spacing:-.055em;margin:0 0 20px;text-wrap:balance;text-shadow:0 4px 35px #000}
+.lead{font-size:clamp(1.05rem,2.2vw,1.45rem);color:var(--muted);max-width:650px;margin:0}
+.beat{position:absolute;left:0;right:0;top:0;opacity:0;pointer-events:none;animation-duration:24s;animation-timing-function:linear;animation-fill-mode:both}
+.beat p{margin:0;color:var(--muted);font:700 clamp(.9rem,1.5vw,1.1rem)/1.4 system-ui,sans-serif;letter-spacing:.035em;text-shadow:0 2px 14px #000}
+.beat-1{animation-name:beat1}.beat-2{animation-name:beat2}.beat-3{animation-name:beat3}.beat-4{animation-name:beat4}.beat-5{animation-name:beat5}
+@keyframes beat1{0%,12%{opacity:1}16%,100%{opacity:0}}
+@keyframes beat2{0%,16%{opacity:0}20%,29%{opacity:1}33%,100%{opacity:0}}
+@keyframes beat3{0%,33%{opacity:0}37%,46%{opacity:1}50%,100%{opacity:0}}
+@keyframes beat4{0%,50%{opacity:0}54%,63%{opacity:1}67%,100%{opacity:0}}
+@keyframes beat5{0%,66%{opacity:0}70%,83%{opacity:1}87%,100%{opacity:0}}
+@keyframes camera{0%{transform:scale(1.08) translate(0,0)}18%{transform:scale(1.22) translate(-2%,1%)}38%{transform:scale(1.32) translate(-7%,0)}58%{transform:scale(1.32) translate(7%,0)}78%{transform:scale(1.16) translate(0,1%)}100%{transform:scale(1.08) translate(0,0)}}
+.final-title{opacity:0;animation:finalTitle 24s linear both}
+@keyframes finalTitle{0%,82%{opacity:0;transform:translateY(12px)}90%,100%{opacity:1;transform:translateY(0)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:999px;border:1px solid var(--gold);background:#a77a3b;color:#16120b;text-decoration:none;font:800 .82rem system-ui,sans-serif}
+.action.secondary{background:#101713b8;color:var(--ink);border-color:#b7aa91}
+.action:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.controls{border-top:1px solid #c6a16b55;padding-top:18px}
+.small{font: .72rem/1.5 system-ui,sans-serif;color:var(--muted)}
+.progress{height:2px;background:#ffffff35;position:absolute;left:0;right:0;bottom:0}
+.progress span{display:block;height:100%;width:0;background:var(--gold);animation:progress 24s linear both}
+@keyframes progress{to{width:100%}}
+@media(max-width:640px){.art img{object-position:50% 50%}.shade{background:linear-gradient(90deg,#080d0adf,#080d0a66),linear-gradient(0deg,#080d0af0,transparent 70%)}.frame{width:calc(100% - 28px)}.copy{padding:28px 0}}
+@media(prefers-reduced-motion:reduce){.art img,.beat,.final-title,.progress span{animation:none!important}.art img{transform:none;opacity:.72}.beat{display:none}.final-title{opacity:1;transform:none}.progress{display:none}}
+</style>
+</head>
+<body>
+<main class="stage" aria-labelledby="title">
+  <div class="art" aria-hidden="true"><img src="assets/game-store-art/store-interior.svg" alt=""></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="frame">
+    <div class="topline">
+      <div class="brand">The Singularity Workshop <span aria-hidden="true">·</span> SURPS</div>
+      <span class="pill">An illustrated 2D opening · 24 seconds</span>
+    </div>
+    <section class="copy" aria-label="Shop introduction">
+      <div class="eyebrow">A place for worlds</div>
+      <div class="beat beat-1"><p>Step into a place built for imagination.</p></div>
+      <div class="beat beat-2"><p>Every shelf holds another world to discover.</p></div>
+      <div class="beat beat-3"><p>Find the books that give an adventure its shape.</p></div>
+      <div class="beat beat-4"><p>Bring your chosen worlds to the central table.</p></div>
+      <div class="beat beat-5"><p>Make a place for the story to begin.</p></div>
+      <div class="final-title">
+        <h1 id="title">The Adventure<br>Is Waiting.</h1>
+        <p class="lead">Every world begins with an idea. Every adventure begins around a table.</p>
+      </div>
+    </section>
+    <div class="controls">
+      <div class="small">Silent by design · No voice or music plays automatically</div>
+      <div class="actions">
+        <button class="action secondary" id="replay" type="button">Replay opening</button>
+        <a class="action secondary" href="index.html">Back to SURPS</a>
+        <a class="action" href="game-store.html">Enter the shop</a>
+        <a class="action secondary" href="game-store.html">Skip intro ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</main>
+<script>
+(()=>{"use strict";
+const replay=document.getElementById("replay");
+replay.addEventListener("click",()=>{
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.querySelectorAll(".art img,.beat,.final-title,.progress span").forEach(el=>{
+    el.style.animation="none";
+    void el.offsetWidth;
+    el.style.animation="";
+  });
+});
+})();
+</script>
+</body>
+</html>
