@@ -6,9 +6,15 @@
 
 ## Executive finding
 
-At the inspected `development` head, SURPS has canonical book identity/catalogue contracts and a minimal authoritative scene-session proof, but the shop page and Economy-backed store projection are not present on that branch. The illustrated 2D store, generated catalogue, accessible destination links, browser-local basket/pretend-credit presentation, and local tabletop draft exist on draft PR #17's `feature/surps-storybuilder-pages` branch only. That branch is 68 commits ahead and 7 behind `development`; the PR's latest notes report it as not mergeable. Treat it as reusable draft work, not as implementation already integrated into `development`.
+At the inspected `development` head, SURPS has canonical book identity/catalogue contracts, a minimal authoritative scene-session proof, and a newly integrated interactive shop-floor prototype. The active-branch prototype reads a generated projection of the canonical 103-book backlog, supports category filtering and sourcebook inspection, lets participants bring selected books to a central tabletop, and saves/restores/exports a versioned browser-local session draft. It deliberately has no prices, checkout, authoritative stock, ownership, or miniatures. The illustrated shop interior is not a walkable 3D/FPS runtime. Draft PR #17 still contains a separate, broader illustrated storefront and Economy build-time catalogue composition; it remains divergent and is not merged. Treat its additional assets and Economy integration as reference material, not active-branch implementation.
 
 The adjacent repositories contain important foundations, but no inspected source establishes a complete first-person shop → inspect → select → tabletop → simulated checkout path. The vertical slice must therefore be assembled through the existing ownership boundaries, not simulated by adding a second shop engine inside SURPS.
+
+## Development follow-up — first shop-floor slice
+
+The first active-branch presentation slice is now committed on `development`: `docs/game-store.html`, `docs/assets/game-store-catalog.json`, `docs/assets/game-store-art/store-interior.svg`, `scripts/generate_surps_game_shop_catalog.py`, and `tests/python/test_game_shop.py`. The SURPS Pages landing page links to the shop. The Pages build checks the generated catalogue and the shop's local tabletop/payment boundary. The catalogue generator projects book identity/status/scope from `.surps/rulebook-backlog.json`; it does not create a second catalogue authority.
+
+The table currently composes books only. Miniatures/terrain remain withheld until domain-owned identities/assets are ready. Selecting a book for a session is not purchase, entitlement, or rule activation. No checkout UI is exposed in this slice. The next commerce milestone remains a verified Economy-backed purchase-to-entitlement adapter, after the spatial/host path is established.
 
 ## Findings by owner
 
