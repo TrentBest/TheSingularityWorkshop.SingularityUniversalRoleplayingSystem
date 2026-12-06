@@ -14,6 +14,16 @@ class GameShopTests(unittest.TestCase):
         self.assertEqual(catalog["schemaVersion"],1)
         self.assertEqual([x["id"] for x in catalog["books"]],[x["id"] for x in source["books"]])
         self.assertEqual(len({x["id"] for x in catalog["books"]}),len(catalog["books"]))
+    def test_catalogue_filters_cover_every_declared_category(self):
+        catalog=json.loads(CATALOG.read_text(encoding="utf-8"))
+        categories={book["category"] for book in catalog["books"] if book.get("category")}
+        page=PAGE.read_text(encoding="utf-8")
+        self.assertGreater(len(categories),5)
+        self.assertIn("function renderFilters()",page)
+        self.assertIn("new Set(catalogue.map(b=>b.category)",page)
+        self.assertIn('id="catalog-filters"',page)
+        self.assertNotIn('data-filter="Campaign"',page)
+
     def test_shop_has_tabletop_and_local_draft_without_fake_checkout(self):
         page=PAGE.read_text(encoding="utf-8")
         for token in ("data-filter","Bring to table","SURPS.TabletopDraft","localStorage","Export JSON","Economy remains the authority"):
