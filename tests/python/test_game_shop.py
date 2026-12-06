@@ -1,0 +1,27 @@
+from __future__ import annotations
+import json
+import re
+import unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+PAGE=ROOT/"docs"/"game-store.html"
+CATALOG=ROOT/"docs"/"assets"/"game-store-catalog.json"
+ART=ROOT/"docs"/"assets"/"game-store-art"/"store-interior.svg"
+class GameShopTests(unittest.TestCase):
+    def test_catalogue_is_a_unique_projection_of_the_master_backlog(self):
+        source=json.loads((ROOT/".surps"/"rulebook-backlog.json").read_text(encoding="utf-8"))
+        catalog=json.loads(CATALOG.read_text(encoding="utf-8"))
+        self.assertEqual(catalog["schemaVersion"],1)
+        self.assertEqual([x["id"] for x in catalog["books"]],[x["id"] for x in source["books"]])
+        self.assertEqual(len({x["id"] for x in catalog["books"]}),len(catalog["books"]))
+    def test_shop_has_tabletop_and_local_draft_without_fake_checkout(self):
+        page=PAGE.read_text(encoding="utf-8")
+        for token in ("data-filter","Bring to table","SURPS.TabletopDraft","localStorage","Export JSON","Economy remains the authority"):
+            self.assertIn(token,page)
+        self.assertNotRegex(page,re.compile(r"credit.?card|checkout|payment provider",re.I))
+        self.assertTrue(ART.is_file())
+    def test_shop_art_is_accessibly_described(self):
+        art=ART.read_text(encoding="utf-8")
+        self.assertIn("<title",art)
+        self.assertIn("<desc",art)
+if __name__=="__main__":unittest.main()
