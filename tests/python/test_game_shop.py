@@ -24,6 +24,11 @@ class GameShopTests(unittest.TestCase):
         self.assertIn('id="catalog-filters"',page)
         self.assertNotIn('data-filter="Campaign"',page)
 
+    def test_shop_documentation_matches_dynamic_catalogue_and_local_draft(self):
+        brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
+        for token in ("category controls are generated", "not a shared campaign service", "export it as JSON"):
+            self.assertIn(token,brief)
+
     def test_shop_has_tabletop_and_local_draft_without_fake_checkout(self):
         page=PAGE.read_text(encoding="utf-8")
         for token in ("data-filter","Bring to table","SURPS.TabletopDraft","localStorage","Export JSON","Economy remains the authority"):
