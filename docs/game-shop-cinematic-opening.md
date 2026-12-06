@@ -1,6 +1,6 @@
 # SURPS Game Shop — Cinematic Opening Brief
 
-**Status:** authored production brief; not yet an implemented cinematic  
+**Status:** first 2D browser cut implemented on `development`; Visualize/Renderer-backed 3D production remains future work  
 **Owner:** SURPS Experience presentation  
 **Narrative coordination:** StoryBuilder  
 **Presentation targets:** Visualize for scene composition, Renderer for representation/execution, CreatorNetwork for rights-cleared music/SFX/voice assets  
@@ -16,22 +16,22 @@ The shop is the visitor's first tangible invitation into tabletop roleplaying. D
 
 The opening is a short, skippable, diegetic arrival. It should explain the shop's purpose without taking control away from the visitor. The last frame must hand off cleanly into the existing shelf/table experience.
 
-## Opening sequence — proposed 24-second cut
+## Opening sequence — implemented 24-second 2D cut
 
 | Time | Picture / camera | Sound / narration | Narrative purpose |
 |---|---|---|---|
-| 0–3s | Fade up from near-black on the shop sign and warm light spilling through the doorway. Slow, deliberate push toward the entrance. | Quiet room tone; distant page turn; a soft door chime. | Establish arrival, not a menu. |
-| 3–7s | Door opens; camera crosses the threshold. Shelves emerge from shadow in layers. | Door and floor ambience; restrained musical motif begins if rights-cleared audio exists. | Invite the visitor inside. |
-| 7–11s | Glide past sourcebook spines; pause on a few distinct covers, then reveal the wider shelves. | A page riffle; subtle shelf/room ambience. | Show that the catalogue is a collection of authored worlds, not generic products. |
-| 11–15s | Pass the miniature/terrain display as a clearly staged future-facing glimpse; do not imply unimplemented inventory is selectable or for sale. | Music opens slightly; no fabricated character dialogue. | Hint at the wider tabletop destination while preserving implementation truth. |
-| 15–20s | Camera arrives above the central table. A map, a few dice, and selected sourcebooks resolve into a composed tabletop arrangement. | Narration: “Every world begins with an idea. Every adventure begins around a table.” | Explain the transformation from source material to play. |
-| 20–24s | Camera settles at participant eye level facing the shelves/table. Title resolves: “The Adventure Is Waiting.” A clear “Enter the shop” affordance appears. | Music resolves; ambience remains alive after the cut. | Hand control to the visitor. |
+| 0–4s | Fade from near-black into the existing illustrated shop interior; establish the room and its warm lantern pools. | Silent; no automatic voice or music. | Establish place and mood using the asset that actually exists. |
+| 4–8s | A restrained 2D pan/zoom begins across the sourcebook shelves. | Silent caption: “Every shelf holds another world to discover.” | Connect the room to SURPS sourcebook discovery. |
+| 8–12s | The view sweeps across the illustrated display cases and shelves. | Silent caption: “Find the books that give an adventure its shape.” | Introduce the real catalogue interaction without implying selectable miniatures. |
+| 12–16s | The composition travels toward the room's center. | Silent caption: “Bring your chosen worlds to the central table.” | Preview the implemented tabletop draft workflow. |
+| 16–21s | The illustration settles into a wider view. | Silent caption: “Make a place for the story to begin.” | Shift from browsing to preparation. |
+| 21–24s | “The Adventure Is Waiting” resolves with visible Enter the shop and Skip intro links. | Silent title card. | Hand control to the visitor. |
 
-The sequence may be shortened by skip at any point. Respect reduced-motion preferences, mute settings, keyboard navigation, and touch. Never autoplay voice at a disruptive volume.
+The first cut is a silent 2D browser composition using the existing `store-interior.svg`, with CSS camera-style pan/zoom, five timed caption beats, a visible shop handoff, and replay. Skip/Enter controls remain available throughout. Reduced-motion disables the camera and timed captions and presents the final title directly. There is no audio element, autoplay voice, 3D camera, or GPU rendering in this cut.
 
 ## Handoff into play
 
-The final camera composition becomes the initial shop presentation state. The visitor can then:
+The final illustrated composition hands off to the existing shop page. The visitor can then:
 - browse the canonical SURPS sourcebook projection;
 - inspect a sourcebook and follow its source link;
 - bring a selected book to the central tabletop;
