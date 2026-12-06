@@ -82,6 +82,10 @@ jobs:
           python-version: "3.x"
       - name: Generate SURPS character picker catalog from registered MicroBundles
         run: python scripts/generate_surps_character_catalog.py
+      - name: Verify the canonical SURPS game-shop catalogue
+        run: python scripts/generate_surps_game_shop_catalog.py --check
+      - name: Validate the game-shop and tabletop draft boundary
+        run: python tests/python/test_game_shop.py
       - name: Validate character sheet SVG catalog and studio integration
         run: python tests/python/test_character_sheet_assets.py
       - name: Validate Embassy Reception player/referee boundary and composition
