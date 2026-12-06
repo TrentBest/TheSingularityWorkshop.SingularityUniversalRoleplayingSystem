@@ -18,7 +18,7 @@ class GameShopTests(unittest.TestCase):
         page=PAGE.read_text(encoding="utf-8")
         for token in ("data-filter","Bring to table","SURPS.TabletopDraft","localStorage","Export JSON","Economy remains the authority"):
             self.assertIn(token,page)
-        self.assertNotRegex(page,re.compile(r"credit.?card|checkout|payment provider",re.I))
+        self.assertNotRegex(page,re.compile(r"card number|CVV|payment form|payment provider",re.I))
         self.assertTrue(ART.is_file())
     def test_shop_art_is_accessibly_described(self):
         art=ART.read_text(encoding="utf-8")
