@@ -30,6 +30,7 @@ class GameShopTests(unittest.TestCase):
         self.assertIn(".final-title{opacity:1;transform:none}",page)
         brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
         self.assertIn("first 2D browser cut implemented",brief)
+        self.assertIn("Opening sequence — implemented 24-second 2D cut",brief)
         self.assertIn("**Yes — the first cut now exists",brief)
         self.assertNotIn("**Not yet.**",brief)
         self.assertNotRegex(page,re.compile(r"<audio|autoplay|<video",re.I))
