@@ -25,6 +25,13 @@ class GameShopTests(unittest.TestCase):
         for token in ("The Adventure", "animation-duration:24s", "prefers-reduced-motion:reduce", "Replay opening", "Enter the shop", "Skip intro", "store-interior.svg", "Silent by design", "illustrated 2D opening"):
             self.assertIn(token,page)
         self.assertIn("href=\"game-store-opening.html\"", (ROOT/"docs"/"game-store.html").read_text(encoding="utf-8"))
+        self.assertIn("href=\"game-store-opening.html\"", (ROOT/"docs"/"index.html").read_text(encoding="utf-8"))
+        self.assertIn(".copy{position:relative",page)
+        self.assertIn(".final-title{opacity:1;transform:none}",page)
+        brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
+        self.assertIn("first 2D browser cut implemented",brief)
+        self.assertIn("**Yes — the first cut now exists",brief)
+        self.assertNotIn("**Not yet.**",brief)
         self.assertNotRegex(page,re.compile(r"<audio|autoplay|<video",re.I))
 
     def test_shop_art_is_accessibly_described(self):
