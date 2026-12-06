@@ -71,4 +71,4 @@ Keep the engineering build record separate from fictional canon. Label every sho
 
 ## Current answer to “do we have an opening cinematic?”
 
-**Not yet.** We have an illustrated shop interior and a working catalogue/tabletop preparation slice. This brief is the authored direction for the missing shop-specific opening. The Site K-17 cinematic opening is a separate SURPS experience and does not serve as the game shop's introduction.
+**Yes — the first cut now exists on `development` as a silent, illustrated 2D browser sequence.** It is not a walkable 3D scene, a Visualize/Renderer-backed cinematic, or a deployed public route. The Site K-17 cinematic remains a separate SURPS experience.
