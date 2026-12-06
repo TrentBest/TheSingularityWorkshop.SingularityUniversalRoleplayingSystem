@@ -39,4 +39,9 @@ class GameShopTests(unittest.TestCase):
         art=ART.read_text(encoding="utf-8")
         self.assertIn("<title",art)
         self.assertIn("<desc",art)
+    def test_index_experience_links_have_no_literal_escape_artifacts(self):
+        page=(ROOT/"docs"/"index.html").read_text(encoding="utf-8")
+        self.assertNotIn(r"\\n",page)
+        self.assertIn('href="game-store-opening.html"',page)
+        self.assertIn('href="game-store.html"',page)
 if __name__=="__main__":unittest.main()
