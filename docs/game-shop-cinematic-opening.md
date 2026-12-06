@@ -52,12 +52,12 @@ Keep the engineering build record separate from fictional canon. Label every sho
 
 ## Production stages
 
-1. **StoryBuilder narrative package:** stable Experience/scene identity, ordered beats, timing, authored copy, visual intent, sound cues, provenance, and explicit proposal status.
-2. **Visualize scene proof:** deterministic camera/scene timeline using stable object and beat identities. First target can use the existing shop illustration and layered SVG/HTML composition; label it as a 2D cinematic proof, not 3D.
-3. **Renderer handoff:** map the same scene semantics to available representations without changing story meaning.
-4. **CreatorNetwork media pass:** attach rights-cleared music/SFX/voice only when asset identity, creator attribution, license, and intended use are verified.
-5. **Host integration:** skip, reduced-motion, mute, keyboard/touch access, deterministic timing, and seamless handoff into the shop.
-6. **Evidence:** test beat ordering, timing bounds, skip behavior, reduced-motion behavior, missing-media fallback, and truthful capability labels.
+1. **2D browser cut — implemented:** deterministic CSS timeline over the existing shop illustration, five timed caption beats, visible skip/enter links, replay, reduced-motion fallback, and silent operation.
+2. **StoryBuilder narrative package:** stable Experience/scene identity and a shared destination/beat declaration once the cross-repository schema is settled. The current HTML is not yet a StoryBuilder-importable composition package.
+3. **Visualize scene proof:** replace or augment the 2D pan with a deterministic structured scene/camera timeline when the supported scene contract is proven. Do not call the current HTML cut GPU or 3D.
+4. **Renderer handoff:** select a supported output representation and document exactly which renderer path is exercised.
+5. **CreatorNetwork media:** acquire rights-cleared original music/SFX/voice only after rights and attribution are recorded.
+6. **Evidence:** automated tests and a reproducible Pages build; public deployment remains a separate human-authorized step.
 
 ## Acceptance criteria
 
