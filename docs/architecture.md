@@ -54,6 +54,10 @@ A quest, mission, adventure, or campaign is a lightweight scenario Experience. I
 
 A host may make SURPS optional for a scenario. When disabled, that scenario need not discover SURPS books or rule dependencies; FSM_API, FSM_COS, and FSM_Execution remain independently usable. When enabled, the scenario declares its SURPS dependency and selected book views. This host choice does not replace the SURPS System Experience or its own manifest.
 
+## Maps and nested Experiences
+
+Maps have stable SURPS identities and retain their own detailed features and coordinate spaces. A parent map may host a child map through a separate link whose placement describes only the child's representation on the parent surface. HostedMapGraph validates references and rejects recursive nesting; the parent projection retains the child map ID so a host can enter or inspect the full child Experience. See [Nested Map Experiences](nested-map-experiences.md) for the implemented contract and its limits.
+
 ## Ontology, microbundles, and books
 
 Ontology is the organizing authority: concepts, entities, attributes, capabilities, relationships, constraints, behaviors, events, and consequences are identified and related as structured knowledge. A rulebook is not the authority that creates those facts. It is a curated view over them.
