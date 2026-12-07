@@ -44,6 +44,11 @@ class GameShopTests(unittest.TestCase):
         for token in ("category controls are generated", "not a shared campaign service", "export it as JSON"):
             self.assertIn(token,brief)
 
+    def test_workshop_handoff_documents_real_capabilities_and_limits(self):
+        brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
+        for token in ("RenderSceneSnapshot", "SvgVisualizerBackend", "creator-network.channel/1", "loopback-only", "not a finalized importable scene schema", "not a claim that SURPS currently references Renderer/Visualize"):
+            self.assertIn(token,brief)
+
     def test_shop_has_tabletop_and_local_draft_without_fake_checkout(self):
         page=PAGE.read_text(encoding="utf-8")
         for token in ("data-filter","Bring to table","SURPS.TabletopDraft","localStorage","Export JSON","Economy remains the authority"):
