@@ -23,7 +23,7 @@ The table currently composes books only. Miniatures/terrain remain withheld unti
 **Present on `development`**
 - The rulebook backlog is the source for SURPS book identities and publication metadata.
 - Canonical book descriptors and the experience book-selection schema distinguish book availability from explicit campaign selection.
-- `SceneSession` is a minimal authoritative scene aggregate with revision-bound interaction proposals and adjudication; it is process-local proof code, not a durable shop host.
+- `SceneSession` is a minimal authoritative scene aggregate with revision-bound interaction proposals and adjudication. Construction now rejects cyclic parent graphs while allowing self-parented world roots; tests cover both cases. It remains process-local proof code, not a durable shop host.
 
 **Present only on draft PR #17's feature branch**
 - `docs/game-store.html`, the illustrated 2D hobby-store floor, destination markers, browser-local basket/pretend-credit, and browser-local tabletop draft.
