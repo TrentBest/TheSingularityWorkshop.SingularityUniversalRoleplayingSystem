@@ -12,6 +12,8 @@ on:
       - 'tests/python/test_game_shop.py'
       - 'tests/python/test_catalogue_scene_proof.py'
       - 'samples/SurpsCatalogueSceneProof/**'
+      - 'src/TheSingularityWorkshop.SURPS.Core/**'
+      - 'tests/TheSingularityWorkshop.SURPS.Tests/**'
       - 'scripts/generate_surps_game_shop_catalog.py'
       - 'samples/SurpsGuiSvg/**'
       - 'samples/SurpsCinematicFlow/**'
