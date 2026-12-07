@@ -73,6 +73,13 @@ jobs:
           ref: development
           path: dependencies/FSM_API
           token: ${{ github.token }}
+      - name: Checkout Site K-17 FSM_API compatibility path
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: dependencies/Visualize/FSM_API
+          token: ${{ github.token }}
       - name: Checkout Visualize ProtocolAi development dependency
         uses: actions/checkout@v4
         with:
