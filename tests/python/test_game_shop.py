@@ -46,7 +46,7 @@ class GameShopTests(unittest.TestCase):
 
     def test_workshop_handoff_documents_real_capabilities_and_limits(self):
         brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
-        for token in ("RenderSceneSnapshot", "SvgVisualizerBackend", "creator-network.channel/1", "loopback-only", "not yet a finalized importable scene schema", "not a claim that SURPS currently references Renderer/Visualize"):
+        for token in ("RenderSceneSnapshot", "RendererFrameAdapter.Adapt", "VisualizerFrame", "VisualizerResourceCatalog", "SvgVisualizerBackend", "creator-network.channel/1", "loopback-only", "not yet a finalized importable scene schema", "not a claim that SURPS currently references Renderer/Visualize"):
             self.assertIn(token,brief)
 
     def test_shop_has_tabletop_and_local_draft_without_fake_checkout(self):
