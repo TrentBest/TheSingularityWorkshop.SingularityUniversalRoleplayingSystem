@@ -16,6 +16,29 @@ public sealed class SceneSessionTests
         [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
         [new SceneAction("inspect", "", true), new SceneAction("take", "manipulate", true)]);
 
+
+    [Fact]
+    public void ConstructorRejectsParentCyclesWhileAllowingSelfParentWorldRoots()
+    {
+        var cyclicEntities = new[]
+        {
+            new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+            new SceneEntity("left", "Left", "right", new HashSet<string>()),
+            new SceneEntity("right", "Right", "left", new HashSet<string>())
+        };
+
+        Assert.Throws<ArgumentException>(() => new SceneSession(
+            cyclicEntities,
+            [new SceneActor("visitor", "world", new HashSet<string>())],
+            Array.Empty<SceneAction>()));
+
+        var validRoot = new SceneSession(
+            [new SceneEntity("world", "World", "world", new HashSet<string>(), false)],
+            [new SceneActor("visitor", "world", new HashSet<string>())],
+            Array.Empty<SceneAction>());
+        Assert.Equal(0, validRoot.Observe("visitor").Revision);
+    }
+
     [Fact]
     public void ProjectionOmitsHiddenEntitiesAndFiltersActionsByCapability()
     {
