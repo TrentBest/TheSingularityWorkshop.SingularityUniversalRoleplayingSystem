@@ -58,6 +58,10 @@ A host may make SURPS optional for a scenario. When disabled, that scenario need
 
 Maps have stable SURPS identities and retain their own detailed features and coordinate spaces. A parent map may host a child map through a separate link whose placement describes only the child's representation on the parent surface. HostedMapGraph validates references and rejects recursive nesting; the parent projection retains the child map ID so a host can enter or inspect the full child Experience. See [Nested Map Experiences](nested-map-experiences.md) for the implemented contract and its limits.
 
+## Interactive tabletop scene authority
+
+SceneSession is the in-memory authority for revisioned scene entities, observer-scoped projections, and adjudicated interaction intents. The implemented object lifecycle supports take/place transitions and open/close/paired-page-turn state for books. The host adjudicates actions against an expected revision; renderers consume projections and never mutate the aggregate. This remains separate from purchase entitlement, durable storage, transport, and physical input. See [Interactive tabletop object lifecycle](interactive-tabletop-lifecycle.md).
+
 ## Ontology, microbundles, and books
 
 Ontology is the organizing authority: concepts, entities, attributes, capabilities, relationships, constraints, behaviors, events, and consequences are identified and related as structured knowledge. A rulebook is not the authority that creates those facts. It is a curated view over them.
