@@ -60,7 +60,7 @@ Maps have stable SURPS identities and retain their own detailed features and coo
 
 ## Interactive tabletop scene authority
 
-SceneSession is the in-memory authority for revisioned scene entities, observer-scoped projections, and adjudicated interaction intents. The implemented object lifecycle supports take/place transitions and open/close/paired-page-turn state for books. The host adjudicates actions against an expected revision; renderers consume projections and never mutate the aggregate. This remains separate from purchase entitlement, durable storage, transport, and physical input. See [Interactive tabletop object lifecycle](interactive-tabletop-lifecycle.md).
+SceneSession is the in-memory authority for revisioned scene entities, observer-scoped projections, and adjudicated interaction intents. The implemented object lifecycle supports take/place transitions and open/close/paired-page-turn state for books. MiniatureCatalog groups reusable miniature types into bins; MapMiniatureBoard creates stable instances and places them in map-local coordinates, including independently identified nested maps. The host adjudicates scene actions against an expected revision; renderers consume projections and never mutate the aggregate. These contracts remain separate from purchase entitlement, durable storage, transport, terrain snapping, and physical input. See [Interactive tabletop object lifecycle](interactive-tabletop-lifecycle.md).
 
 ## Ontology, microbundles, and books
 
