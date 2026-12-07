@@ -128,7 +128,7 @@ public sealed class SceneSessionTests
                 new SceneEntity("inventory", "Player inventory", "world", new HashSet<string>(), false),
                 new SceneEntity("book", "SURPS Core Manual", "shelf", bookActions, true, false, 0, 10)
             ],
-            [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
+            [new SceneActor("player", "inventory", new HashSet<string> { "manipulate", "read" })],
             bookActions.Select(id => new SceneAction(id, id == "open" || id == "close" || id == "turn-page" ? "read" : "manipulate")).ToArray());
 
         IntentResult Commit(string action, string? destination = null, int? pageDelta = null)
