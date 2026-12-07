@@ -24,6 +24,14 @@ class GameShopTests(unittest.TestCase):
         self.assertIn('id="catalog-filters"',page)
         self.assertNotIn('data-filter="Campaign"',page)
 
+    def test_local_draft_storage_errors_and_restore_use_canonical_catalogue(self):
+        page=PAGE.read_text(encoding="utf-8")
+        self.assertIn("Could not save this draft in this browser",page)
+        self.assertIn("could not restore this draft",page.lower())
+        self.assertIn("s.selectedBooks.map(entry=>",page)
+        self.assertIn("catalogue.find(x=>x.id===entry.id)",page)
+        self.assertNotIn("selected=s.selectedBooks",page)
+
     def test_shop_documentation_matches_dynamic_catalogue_and_local_draft(self):
         brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
         for token in ("category controls are generated", "not a shared campaign service", "export it as JSON"):
