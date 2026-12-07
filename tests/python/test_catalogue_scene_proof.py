@@ -10,6 +10,7 @@ class CatalogueSceneProofTests(unittest.TestCase):
         for token in (
             "docs/assets/game-store-catalog.json",
             "SceneSession",
+            "ValidateParentGraph",
             'Observe("visitor")',
             "RenderSceneSnapshot",
             "CreateFrame",
