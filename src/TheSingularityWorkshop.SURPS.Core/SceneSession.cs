@@ -39,6 +39,7 @@ public sealed class SceneSession
                 if (!_actions.ContainsKey(actionId))
                     throw new ArgumentException($"Entity '{entity.Id}' references unknown action '{actionId}'.", nameof(entities));
         }
+        ValidateParentGraph();
         foreach (var actor in _actors.Values)
             if (!_entities.ContainsKey(actor.InventoryContainerId))
                 throw new ArgumentException($"Actor '{actor.Id}' references missing inventory container.", nameof(actors));
@@ -115,6 +116,28 @@ public sealed class SceneSession
         }
         Revision++;
         return Replace(intent with { Status = IntentStatus.Committed, DecisionReason = reason, AdjudicatorId = adjudicatorId });
+    }
+
+
+    /// <summary>Rejects cyclic parent relationships while allowing self-parented world roots.</summary>
+    private void ValidateParentGraph()
+    {
+        foreach (var entity in _entities.Values)
+        {
+            var visited = new HashSet<string>(StringComparer.Ordinal);
+            var currentId = entity.Id;
+            while (true)
+            {
+                if (!visited.Add(currentId))
+                    throw new ArgumentException($"Scene hierarchy contains a parent cycle involving '{currentId}'.", nameof(_entities));
+
+                var current = _entities[currentId];
+                if (current.ParentId == current.Id)
+                    break;
+
+                currentId = current.ParentId;
+            }
+        }
     }
 
     private bool WouldCreateParentCycle(string entityId, string destinationId)
