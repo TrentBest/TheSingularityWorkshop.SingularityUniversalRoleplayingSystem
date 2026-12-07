@@ -115,4 +115,66 @@ public sealed class SceneSessionTests
         Assert.Equal(IntentStatus.Rejected, result.Intent.Status);
         Assert.Equal(0, session.Revision);
     }
+
+    [Fact]
+    public void BookLifecycleSupportsTakePlaceOpenAndPairedPageTurning()
+    {
+        var bookActions = new HashSet<string> { "take", "place", "open", "close", "turn-page" };
+        var session = new SceneSession(
+            [
+                new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+                new SceneEntity("shelf", "Shelf", "world", new HashSet<string>()),
+                new SceneEntity("table", "Table", "world", new HashSet<string>()),
+                new SceneEntity("inventory", "Player inventory", "world", new HashSet<string>(), false),
+                new SceneEntity("book", "SURPS Core Manual", "shelf", bookActions, true, false, 0, 10)
+            ],
+            [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
+            bookActions.Select(id => new SceneAction(id, id == "open" || id == "close" || id == "turn-page" ? "read" : "manipulate")).ToArray());
+
+        IntentResult Commit(string action, string? destination = null, int? pageDelta = null)
+        {
+            var proposal = session.Propose(Guid.NewGuid(), "player", "book", action, session.Revision, destination, pageDelta);
+            Assert.Equal(IntentStatus.PendingAdjudication, proposal.Intent.Status);
+            return session.Adjudicate(proposal.Intent.Id, true, "referee", $"Approved {action}.");
+        }
+
+        Assert.Equal(IntentStatus.Committed, Commit("take", "inventory").Intent.Status);
+        Assert.Equal("inventory", session.Observe("player").Entities.Single(x => x.Id == "book").ParentId);
+        Assert.Equal(IntentStatus.Committed, Commit("place", "table").Intent.Status);
+        Assert.Equal("table", session.Observe("player").Entities.Single(x => x.Id == "book").ParentId);
+        Assert.Equal(IntentStatus.Committed, Commit("open").Intent.Status);
+        Assert.True(session.Observe("player").Entities.Single(x => x.Id == "book").IsOpen);
+        Assert.Equal(IntentStatus.Committed, Commit("turn-page", pageDelta: 2).Intent.Status);
+        Assert.Equal(2, session.Observe("player").Entities.Single(x => x.Id == "book").CurrentPage);
+        Assert.Equal(IntentStatus.Committed, Commit("turn-page", pageDelta: -2).Intent.Status);
+        Assert.Equal(0, session.Observe("player").Entities.Single(x => x.Id == "book").CurrentPage);
+        Assert.Equal(IntentStatus.Committed, Commit("close").Intent.Status);
+        Assert.False(session.Observe("player").Entities.Single(x => x.Id == "book").IsOpen);
+        Assert.Equal(6, session.Revision);
+    }
+
+    [Fact]
+    public void BookLifecycleRejectsInvalidSpreadAndOpeningNonBooks()
+    {
+        var session = new SceneSession(
+            [
+                new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+                new SceneEntity("book", "Book", "world", new HashSet<string> { "open", "turn-page" }, true, false, 0, 2),
+                new SceneEntity("token", "Token", "world", new HashSet<string> { "open" })
+            ],
+            [new SceneActor("player", "world", new HashSet<string> { "read" })],
+            [new SceneAction("open", "read"), new SceneAction("turn-page", "read")]);
+
+        var nonBook = session.Propose(Guid.NewGuid(), "player", "token", "open", session.Revision);
+        Assert.Equal(IntentStatus.Rejected, nonBook.Intent.Status);
+        var open = session.Propose(Guid.NewGuid(), "player", "book", "open", session.Revision);
+        Assert.Equal(IntentStatus.PendingAdjudication, open.Intent.Status);
+        session.Adjudicate(open.Intent.Id, true, "referee", "Open.");
+        var pastEnd = session.Propose(Guid.NewGuid(), "player", "book", "turn-page", session.Revision, pageDelta: 2);
+        Assert.Equal(IntentStatus.Rejected, pastEnd.Intent.Status);
+        var wrongStride = session.Propose(Guid.NewGuid(), "player", "book", "turn-page", session.Revision, pageDelta: 1);
+        Assert.Equal(IntentStatus.Rejected, wrongStride.Intent.Status);
+        Assert.Equal(1, session.Revision);
+    }
+
 }
