@@ -34,7 +34,7 @@ This map graph is the identity and composition foundation for later table intera
 - A SURPS experience can reference a campaign/world map by ID.
 - A parent map can show a nested dungeon, encounter, building, region, or other map as a placed portal/region.
 - Entering the child switches the active map context without flattening its detailed data into the parent.
-- Books, character sheets, miniatures, and other tabletop resources can later reference map/entity IDs and be placed through revision-checked SURPS intents.
+- Books and character sheets can reference SURPS entity IDs. MiniatureCatalog and MapMiniatureBoard now provide typed selection bins and stable miniature instances placed in a referenced map's own coordinate space, without flattening nested map data. SceneSession separately governs adjudicated object handling and book spread state.
 - The parent surface's display size and rotation are not the child's local measurement system.
 
 The existing SceneSession remains the separate authority for revisioned scene entities and adjudicated take interactions. The map graph does not yet implement map switching, persistence, map editing, grid snapping, line-of-sight, miniature selection, character-sheet editing, or physical hand tracking.
