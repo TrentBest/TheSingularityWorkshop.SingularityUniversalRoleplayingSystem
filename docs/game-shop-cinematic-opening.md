@@ -33,6 +33,8 @@ The first cut is a silent 2D browser composition using the existing `store-inter
 
 The browser shop loads the generated docs/assets/game-store-catalog.json projection of .surps/rulebook-backlog.json. Its category controls are generated from the category values actually present in that catalogue; the page does not maintain a second, hard-coded category list. The shelf count and category results therefore follow the canonical projection as it evolves.
 
+JSON export creates a browser download from the current draft, removes its temporary link after activation, and defers object-URL revocation so the browser has time to consume the download. Export setup failures are surfaced in the shop status area; the page does not claim that a download completed when the browser only accepted the request.
+
 Bringing a book to the table records its catalogue identity and descriptive fields in a local tabletop draft. The visitor can name a campaign/session, describe an opening scene, add notes, save and restore the draft in the current browser, or export it as JSON. This is local browser persistence, not a shared campaign service or authoritative book ownership.
 
 Draft persistence is defensive: storage quota/security failures are reported in the page instead of escaping as unhandled errors. Restore resolves saved book IDs against the currently loaded canonical catalogue and rebuilds the selected entries from current catalogue data; stale or unknown IDs are rejected rather than trusted as presentation data.
