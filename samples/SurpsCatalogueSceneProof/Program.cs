@@ -73,6 +73,7 @@ var sceneResources = new List<RenderSceneResource>
 var entityIds = new HashSet<ulong>();
 var resourceIds = new HashSet<ulong> { geometryId.Value };
 var labels = new List<string>(books.Length);
+var coverDetails = new List<string>(books.Length);
 
 for (var index = 0; index < books.Length; index++)
 {
@@ -100,6 +101,14 @@ for (var index = 0; index < books.Length; index++)
 
     var screenX = (x + 1f) * width / 2f;
     var screenY = (1f - (y - 0.105f)) * height / 2f;
+    var halfWidth = 0.064f * width / 2f;
+    var halfHeight = 0.080f * height / 2f;
+    var left = screenX - halfWidth;
+    var right = screenX + halfWidth;
+    var top = screenY - halfHeight - 46f;
+    var bottom = screenY - halfHeight + 26f;
+    var colorHex = ColorHex(color);
+    coverDetails.Add($"<line x1=\"{left.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y1=\"{bottom.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" x2=\"{right.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y2=\"{top.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" stroke=\"{colorHex}\" stroke-width=\"1.8\"/><line x1=\"{(left + 4).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y1=\"{(top + 2).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" x2=\"{(left + 4).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y2=\"{(bottom - 2).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" stroke=\"#253447\" stroke-width=\"1.2\"/>");
     var label = book.Title.Length > 19 ? book.Title[..18] + "…" : book.Title;
     labels.Add($"<text x=\"{screenX.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y=\"{screenY.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#d8e1ee\">{SecurityElement.Escape(label)}</text>");
 }
@@ -132,7 +141,7 @@ var legend = categories.Select((category, index) =>
     var shortName = category.Length > 11 ? category[..10] + "…" : category;
     return $"<rect x=\"{x}\" y=\"846\" width=\"7\" height=\"7\" rx=\"1\" fill=\"{color}\"/><text x=\"{x + 11}\" y=\"853\" font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#aebbd0\">{SecurityElement.Escape(shortName)}</text>";
 });
-var overlay = $"<g id=\"surps-scene-frame\"><text x=\"24\" y=\"25\" font-family=\"system-ui,sans-serif\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#f1f5fb\">SURPS / THE SOURCEBOOK ARCHIVE</text><text x=\"24\" y=\"42\" font-family=\"system-ui,sans-serif\" font-size=\"8\" letter-spacing=\"1.5\" fill=\"#9eafc7\">CANONICAL REGISTRY · PARTICIPANT-VISIBLE SCENE · RENDERER → VISUALIZE</text><g id=\"surps-book-labels\">{string.Concat(labels)}</g><g id=\"surps-category-legend\">{string.Concat(legend)}</g><text x=\"1416\" y=\"853\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#8292a8\">{books.Length} VOLUMES · {categories.Length} CATEGORIES</text></g>";
+var overlay = $"<g id=\"surps-scene-frame\"><text x=\"24\" y=\"25\" font-family=\"system-ui,sans-serif\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#f1f5fb\">SURPS / THE SOURCEBOOK ARCHIVE</text><text x=\"24\" y=\"42\" font-family=\"system-ui,sans-serif\" font-size=\"8\" letter-spacing=\"1.5\" fill=\"#9eafc7\">{books.Length} VOLUMES · {categories.Length} CATEGORIES · PARTICIPANT-VISIBLE SCENE · RENDERER → VISUALIZE</text><g id=\"surps-cover-details\">{string.Concat(coverDetails)}</g><g id=\"surps-book-labels\">{string.Concat(labels)}</g><g id=\"surps-category-legend\">{string.Concat(legend)}</g></g>";
 svgOutput = svgOutput.Replace("</svg>", overlay + "</svg>", StringComparison.Ordinal);
 await File.WriteAllTextAsync(outputPath, svgOutput);
 
