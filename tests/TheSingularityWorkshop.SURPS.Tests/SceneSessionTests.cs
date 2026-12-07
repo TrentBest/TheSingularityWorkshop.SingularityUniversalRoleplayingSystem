@@ -13,7 +13,7 @@ public sealed class SceneSessionTests
             new SceneEntity("inventory", "Player inventory", "room", new HashSet<string>(), false),
             new SceneEntity("knife", "Knife", "counter", new HashSet<string> { "inspect", "take" })
         ],
-        [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
+        [new SceneActor("player", "inventory", new HashSet<string> { "manipulate", "read" })],
         [new SceneAction("inspect", "", true), new SceneAction("take", "manipulate", true)]);
 
 
