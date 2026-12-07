@@ -90,8 +90,8 @@ for (var index = 0; index < books.Length; index++)
     var row = index / columns;
     var column = index % columns;
     var x = -0.91f + column * 0.165f;
-    var y = 0.84f - row * 0.22f;
-    var transform = Matrix4x4.CreateScale(0.064f, 0.092f, 1f) *
+    var y = 0.78f - row * 0.18f;
+    var transform = Matrix4x4.CreateScale(0.064f, 0.080f, 1f) *
                     Matrix4x4.CreateTranslation(x, y, 0);
     sceneEntities.Add(new RenderSceneEntity(
         entityId, $"surps.book.{book.Category.ToLowerInvariant()}", transform,
@@ -99,7 +99,7 @@ for (var index = 0; index < books.Length; index++)
         RendererRepresentation.Interactive));
 
     var screenX = (x + 1f) * width / 2f;
-    var screenY = (1f - (y - 0.115f)) * height / 2f;
+    var screenY = (1f - (y - 0.105f)) * height / 2f;
     var label = book.Title.Length > 19 ? book.Title[..18] + "…" : book.Title;
     labels.Add($"<text x=\"{screenX.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y=\"{screenY.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#d8e1ee\">{SecurityElement.Escape(label)}</text>");
 }
@@ -124,8 +124,16 @@ await using (var visualizer = new Visualizer(backend, resources))
     if (result.SubmittedDrawCount != books.Length)
         throw new InvalidOperationException("Visualize did not submit every canonical sourcebook.");
 }
-svgOutput = svgOutput.Replace("</svg>",
-    $"<g id=\"surps-book-labels\">{string.Concat(labels)}</g></svg>", StringComparison.Ordinal);
+var categories = books.Select(book => book.Category).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+var legend = categories.Select((category, index) =>
+{
+    var x = 24 + index * 92;
+    var color = ColorHex(CategoryColor(category));
+    var shortName = category.Length > 11 ? category[..10] + "…" : category;
+    return $"<rect x=\"{x}\" y=\"846\" width=\"7\" height=\"7\" rx=\"1\" fill=\"{color}\"/><text x=\"{x + 11}\" y=\"853\" font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#aebbd0\">{SecurityElement.Escape(shortName)}</text>";
+});
+var overlay = $"<g id=\"surps-scene-frame\"><text x=\"24\" y=\"25\" font-family=\"system-ui,sans-serif\" font-size=\"17\" font-weight=\"700\" letter-spacing=\"2\" fill=\"#f1f5fb\">SURPS / THE SOURCEBOOK ARCHIVE</text><text x=\"24\" y=\"42\" font-family=\"system-ui,sans-serif\" font-size=\"8\" letter-spacing=\"1.5\" fill=\"#9eafc7\">CANONICAL REGISTRY · PARTICIPANT-VISIBLE SCENE · RENDERER → VISUALIZE</text><g id=\"surps-book-labels\">{string.Concat(labels)}</g><g id=\"surps-category-legend\">{string.Concat(legend)}</g><text x=\"1416\" y=\"853\" text-anchor=\"end\" font-family=\"system-ui,sans-serif\" font-size=\"8\" fill=\"#8292a8\">{books.Length} VOLUMES · {categories.Length} CATEGORIES</text></g>";
+svgOutput = svgOutput.Replace("</svg>", overlay + "</svg>", StringComparison.Ordinal);
 await File.WriteAllTextAsync(outputPath, svgOutput);
 
 var manifest = new
@@ -135,6 +143,15 @@ var manifest = new
     projection = "docs/assets/game-store-catalog.json",
     sourceId,
     sourceRevision = projection.Revision,
+    sourceCommits = new
+    {
+        surps = RequiredEnvironment("SURPS_SOURCE_REVISION"),
+        renderer = RequiredEnvironment("RENDERER_SOURCE_REVISION"),
+        visualize = RequiredEnvironment("VISUALIZE_SOURCE_REVISION"),
+        fsmApi = RequiredEnvironment("FSM_API_SOURCE_REVISION"),
+        protocolAi = RequiredEnvironment("PROTOCOL_AI_SOURCE_REVISION"),
+        microBundleDomain = RequiredEnvironment("MICROBUNDLE_DOMAIN_SOURCE_REVISION")
+    },
     sceneEntityCount = snapshot.Entities.Count,
     resourceCount = snapshot.Resources.Count,
     commandCount = adapted.Frame.Commands.Count,
@@ -164,6 +181,14 @@ Console.WriteLine($"Renderer source snapshot: {snapshot.SourceId}@{snapshot.Sour
 Console.WriteLine($"Adapted Visualize commands: {adapted.Frame.Commands.Count}");
 Console.WriteLine($"Visualize SVG/CPU artifact: {outputPath}");
 Console.WriteLine($"Identity and resource manifest: {manifestPath}");
+
+static string RequiredEnvironment(string name) =>
+    Environment.GetEnvironmentVariable(name) is { Length: > 0 } value
+        ? value
+        : throw new InvalidOperationException($"Missing exact source revision environment value '{name}'.");
+
+static string ColorHex(Vector4 color) =>
+    $"#{(int)(color.X * 255):X2}{(int)(color.Y * 255):X2}{(int)(color.Z * 255):X2}";
 
 static VisualizerVertex Vertex(Vector3 position) =>
     new(position, Vector3.UnitZ, Vector2.Zero, Vector4.One);
