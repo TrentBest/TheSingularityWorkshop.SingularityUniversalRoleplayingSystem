@@ -6,6 +6,7 @@ using System.Text.Json;
 using TheSingularityWorkshop.Renderer;
 using TheSingularityWorkshop.Renderer.VisualizeAdapter;
 using TheSingularityWorkshop.Visualize;
+using TheSingularityWorkshop.SURPS.Core;
 
 const int width = 1440;
 const int height = 900;
@@ -150,7 +151,7 @@ var manifest = new
         geometryResourceId = sceneEntities[index].Geometry.Value,
         materialResourceId = sceneEntities[index].Material.Value,
         representation = sceneEntities[index].Representation.ToString(),
-        book.bookUrl
+        book.BookUrl
     }).ToArray()
 };
 await File.WriteAllTextAsync(manifestPath,
