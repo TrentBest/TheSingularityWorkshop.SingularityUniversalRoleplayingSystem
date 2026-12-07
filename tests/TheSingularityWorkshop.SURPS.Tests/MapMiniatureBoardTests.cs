@@ -49,9 +49,10 @@ public sealed class MapMiniatureBoardTests
     [Fact]
     public void PlacementRejectsUnknownInstancesMapsAndNonFiniteCoordinates()
     {
-        var board = new MapMiniatureBoard(CreateMaps(), CreateCatalog());
+        var catalog = CreateCatalog();
+        var board = new MapMiniatureBoard(CreateMaps(), catalog);
         Assert.Throws<KeyNotFoundException>(() => board.Place("missing", "campaign", 0, 0));
-        var instance = board.Instantiate("hero-01", board is not null ? CreateCatalog().Select("hero") : null!);
+        var instance = board.Instantiate("hero-01", catalog.Select("hero"));
         Assert.Throws<KeyNotFoundException>(() => board.Place(instance.Id, "missing-map", 0, 0));
         Assert.Throws<ArgumentException>(() => board.Place(instance.Id, "campaign", double.NaN, 0));
         board.Place(instance.Id, "campaign", 0, 0);
