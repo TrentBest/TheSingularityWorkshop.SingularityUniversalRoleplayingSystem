@@ -25,6 +25,8 @@ class CatalogueSceneProofTests(unittest.TestCase):
         for token in (
             "TrentBest/TheSingularityWorkshop.Renderer",
             "path: dependencies/TheSingularityWorkshop.Renderer",
+            "path: dependencies/FSM_API",
+            "path: dependencies/Visualize/FSM_API",
             "WorkshopSourceRoot:",
             "samples/SurpsCatalogueSceneProof/SurpsCatalogueSceneProof.csproj",
             "docs/assets/generated/surps-catalogue-shop.svg",
