@@ -94,6 +94,15 @@ jobs:
           ref: development
           path: dependencies/TheSingularityWorkshop.MicroBundleDomain
           token: ${{ github.token }}
+      - name: Record exact development source revisions for the scene manifest
+        shell: bash
+        run: |
+          echo "SURPS_SOURCE_REVISION=$GITHUB_SHA" >> "$GITHUB_ENV"
+          echo "RENDERER_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.Renderer rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "VISUALIZE_SOURCE_REVISION=$(git -C dependencies/Visualize rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "FSM_API_SOURCE_REVISION=$(git -C dependencies/FSM_API rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "PROTOCOL_AI_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.ProtocolAi rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "MICROBUNDLE_DOMAIN_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.MicroBundleDomain rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Set up Python for publication generation
         uses: actions/setup-python@v5
         with:
