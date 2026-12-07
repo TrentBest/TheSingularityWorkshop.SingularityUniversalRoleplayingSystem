@@ -129,7 +129,7 @@ public sealed class SceneSession
             while (true)
             {
                 if (!visited.Add(currentId))
-                    throw new ArgumentException($"Scene hierarchy contains a parent cycle involving '{currentId}'.", nameof(_entities));
+                    throw new ArgumentException($"Scene hierarchy contains a parent cycle involving '{currentId}'.");
 
                 var current = _entities[currentId];
                 if (current.ParentId == current.Id)
