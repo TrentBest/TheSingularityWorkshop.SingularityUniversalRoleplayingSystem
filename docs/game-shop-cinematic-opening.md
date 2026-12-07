@@ -49,6 +49,33 @@ The final illustrated composition hands off to the existing shop page. The visit
 
 The current implementation does **not** support walkable 3D navigation, authoritative inventory, checkout, purchase, ownership, multiplayer, or persistent shared campaigns. The cinematic must not imply those capabilities are live.
 
+## Workshop technology handoff — evidence-backed integration path
+
+The shop should become a domain-owned scene that composes Workshop capabilities, not a second renderer or media platform. The following is the verified boundary from the current development sources inspected for this handoff:
+
+| Capability | What exists in its owner repository | How SURPS can use it | What must not be claimed |
+|---|---|---|---|
+| StoryBuilder | A proposed five-beat Cinematic Pages contract, destination continuity, skip/replay/accessibility and audio/rights guidance | Keep the shop arrival in the shared visitor journey and publish the destination's exact source/evidence links | The proposed declaration is not yet a finalized importable scene schema |
+| Renderer | Immutable, source-revisioned `RenderSceneSnapshot`, stable subject identity, semantic roles, typed resource catalog, and conversion to an ordered CPU-side `RenderFrame` | Represent shop-owned scene subjects and sourcebook identities with stable IDs; let observer context choose representation/detail | A frame is not GPU submission, resource lifetime management, or presented pixels |
+| Visualize | `SvgVisualizerBackend` turns a `VisualizerFrame` plus geometry/material resources into deterministic CPU SVG; separate native Vulkan and browser WebGPU work has its own proof path | Generate inspectable scene artifacts from structured scene/frame data; later evaluate a real GPU path independently | Static SVG is not GPU rendering; software-Vulkan correctness is not physical-GPU performance or a SURPS end-to-end integration |
+| CreatorNetwork | Existing `creator-network.channel/1`, provenance/rights declarations, `MediaAssetDescriptor`, `ContentReference`, and a loopback-only media Node/client | Carry finalized, versioned, rights-described original music, ambience, transition cues, voice, and attribution; Pages should consume approved immutable static media references directly | CreatorNetwork is not an audio authoring/playback engine; its current local Node is not a public media host and must remain loopback-only |
+
+### Proposed SURPS scene proof
+
+The next meaningful visual proof should be built from SURPS-owned data, not a hand-authored decorative scene that merely resembles the shop:
+
+1. Project the canonical sourcebook catalogue into a small scene specimen: shelves, book volumes, the central table, and a visitor/observer viewpoint. Each volume keeps its canonical catalogue ID and status; no fabricated inventory or purchase state.
+2. Give the scene a source identity and revision. Preserve book/subject identity independently from geometry and material resource IDs.
+3. Produce a Renderer snapshot and frame using the actual supported source contracts. Record the selected representations and work counts so the visitor can inspect why the scene changed.
+4. Feed the proven frame/resource shape into Visualize. Start with its deterministic CPU/SVG artifact path; treat browser WebGPU or native Vulkan as separate device-backed proofs with their own capability checks and output evidence.
+5. Attach exact source SHA, workflow run, artifact link, and evidence classification to the Pages exhibit. The artifact should be a generated view of the SURPS specimen, not a substitute for SURPS authority.
+
+This is a proposed integration sequence, not a claim that SURPS currently references Renderer/Visualize or that a shop scene has been rendered by them. The current page remains the illustrated 2D cut until the cross-repository proof exists.
+
+### CreatorNetwork media path
+
+The opening remains silent until a real creator-produced cue set is available and rights are declared. The intended first set is an identity motif, ambient bed, and transition cue. CreatorNetwork's current media boundary can describe and transport finalized bytes; it does not create the music or play it in the browser. Keep the final Pages media files immutable and versioned, require explicit attribution and rights scope, start playback only after visitor action, expose mute/volume/replay, and preserve a complete silent experience. Do not call the loopback Node from a public Pages visitor's browser.
+
 ## Authorship and authority
 
 - **StoryBuilder:** owns the authored narrative spine, beat order, copy/voice script, continuity, provenance, and proposal-versus-canon status. This shop introduction is an Experience introduction, not an assertion that the fictional shop has a canonical history.
