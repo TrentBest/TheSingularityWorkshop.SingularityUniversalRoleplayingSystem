@@ -10,6 +10,8 @@ on:
       - 'tests/python/test_soviet_facility_opening.py'
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
       - 'tests/python/test_game_shop.py'
+      - 'tests/python/test_catalogue_scene_proof.py'
+      - 'samples/SurpsCatalogueSceneProof/**'
       - 'scripts/generate_surps_game_shop_catalog.py'
       - 'samples/SurpsGuiSvg/**'
       - 'samples/SurpsCinematicFlow/**'
@@ -57,26 +59,33 @@ jobs:
           ref: development
           path: dependencies/Visualize
           token: ${{ github.token }}
+      - name: Checkout Renderer development source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Renderer
+          ref: development
+          path: dependencies/TheSingularityWorkshop.Renderer
+          token: ${{ github.token }}
       - name: Checkout Visualize FSM_API development dependency
         uses: actions/checkout@v4
         with:
           repository: TrentBest/FSM_API
           ref: development
-          path: dependencies/Visualize/FSM_API
+          path: dependencies/FSM_API
           token: ${{ github.token }}
       - name: Checkout Visualize ProtocolAi development dependency
         uses: actions/checkout@v4
         with:
           repository: TrentBest/TheSingularityWorkshop.ProtocolAi
           ref: development
-          path: dependencies/Visualize/TheSingularityWorkshop.ProtocolAi
+          path: dependencies/TheSingularityWorkshop.ProtocolAi
           token: ${{ github.token }}
       - name: Checkout Visualize MicroBundleDomain development dependency
         uses: actions/checkout@v4
         with:
           repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
           ref: development
-          path: dependencies/Visualize/TheSingularityWorkshop.MicroBundleDomain
+          path: dependencies/TheSingularityWorkshop.MicroBundleDomain
           token: ${{ github.token }}
       - name: Set up Python for publication generation
         uses: actions/setup-python@v5
@@ -96,6 +105,8 @@ jobs:
         run: python tests/python/test_soviet_facility_opening.py
       - name: Validate integer-backed cinematic flow integration
         run: python tests/python/test_cinematic_flow_integer_fsm.py
+      - name: Validate the catalogue-driven Renderer and Visualize scene contract
+        run: python tests/python/test_catalogue_scene_proof.py
       - name: Set up .NET for GUI.SVG publication
         uses: actions/setup-dotnet@v4
         with:
@@ -108,13 +119,18 @@ jobs:
         run: dotnet run --project samples/SurpsCinematicFlow/SurpsCinematicFlow.csproj --configuration Release -- docs/assets/generated/surps-cinematic-flow
       - name: Generate SURPS tactical map through Visualize
         env:
-          WorkshopUseFsmApiRepositorySource: "true"
-          WorkshopSourceRoot: ${{ github.workspace }}/dependencies/Visualize
+          WorkshopUseRepositorySources: "true"
+          WorkshopSourceRoot: ${{ github.workspace }}/dependencies
         run: |
           mkdir -p docs/assets/generated
           dotnet run --project dependencies/Visualize/samples/TacticalMapProof/TacticalMapProof.csproj --configuration Release -- docs/assets/generated/visualize-tactical-map
           cp docs/assets/generated/visualize-tactical-map/tactical-map.svg docs/assets/generated/surps-tactical-map.svg
           cp docs/assets/generated/visualize-tactical-map/tactical-map-manifest.json docs/assets/generated/surps-tactical-map-manifest.json
+      - name: Generate catalogue-driven SURPS shop scene through Renderer and Visualize
+        env:
+          WorkshopUseRepositorySources: "true"
+          WorkshopSourceRoot: ${{ github.workspace }}/dependencies
+        run: dotnet run --project samples/SurpsCatalogueSceneProof/SurpsCatalogueSceneProof.csproj --configuration Release -- docs/assets/generated/surps-catalogue-shop.svg
       - name: Stage public schemas for the documentation site
         run: |
           mkdir -p docs/schemas
