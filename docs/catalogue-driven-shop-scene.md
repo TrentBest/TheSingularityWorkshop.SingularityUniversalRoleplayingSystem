@@ -5,7 +5,7 @@ This exhibit closes the first real scene-data handoff for the sourcebook shop. I
 ## Proven path
 
 1. .surps/rulebook-backlog.json remains the identity authority. The Pages build verifies docs/assets/game-store-catalog.json against that source before scene generation.
-2. SceneSession creates an authoritative, revisioned shop-floor projection. Each visible book retains its canonical book ID and an inspect affordance; the visitor sees only the participant-facing projection.
+2. SceneSession validates an acyclic parent graph (while allowing a self-parented world root) and creates an authoritative, revisioned shop-floor projection. Each visible book retains its canonical book ID and an inspect affordance; the visitor sees only the participant-facing projection.
 3. Renderer receives a RenderSceneSnapshot containing one stable entity per observed book, source-owned geometry/material resource IDs, the shop coordinate frame, and the source revision. It creates the immutable RenderFrame.
 4. Visualize's RendererFrameAdapter maps that frame to VisualizerFrame, preserving entity identity, resource mapping, command order, representation, and source provenance.
 5. Visualizer validates the referenced resources and submits the adapted frame to SvgVisualizerBackend. The output is a generated CPU/static SVG plus a JSON manifest mapping every catalogue book to its scene entity and resources.
