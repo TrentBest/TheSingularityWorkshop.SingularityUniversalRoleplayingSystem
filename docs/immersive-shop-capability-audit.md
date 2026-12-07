@@ -1,6 +1,6 @@
 # Immersive SURPS shop — capability audit
 
-**Audit date:** 2026-12-05  
+**Audit date:** 2026-12-07  
 **Scope:** SURPS, Economy, Experiences, and Renderer development branches  
 **Purpose:** Complete the discovery gate for issue #18 before adding runtime or commerce primitives.
 
@@ -8,13 +8,13 @@
 
 At the inspected `development` head, SURPS has canonical book identity/catalogue contracts, a minimal authoritative scene-session proof, and a newly integrated interactive shop-floor prototype. The active-branch prototype reads a generated projection of the canonical 103-book backlog, supports category filtering and sourcebook inspection, lets participants bring selected books to a central tabletop, and saves/restores/exports a versioned browser-local session draft. It deliberately has no prices, checkout, authoritative stock, ownership, or miniatures. The illustrated shop interior is not a walkable 3D/FPS runtime. Draft PR #17 still contains a separate, broader illustrated storefront and Economy build-time catalogue composition; it remains divergent and is not merged. Treat its additional assets and Economy integration as reference material, not active-branch implementation.
 
-The adjacent repositories contain important foundations, but no inspected source establishes a complete first-person shop → inspect → select → tabletop → simulated checkout path. The vertical slice must therefore be assembled through the existing ownership boundaries, not simulated by adding a second shop engine inside SURPS.
+The adjacent repositories contain important foundations. SURPS now has an authored catalogue-driven scene-generation sample that connects its participant-visible SceneSession projection to Renderer and Visualize; its exact-head Pages build is the validation gate for the generated artifacts. This is a bounded CPU/SVG proof, not a complete first-person shop → inspect → select → tabletop → simulated checkout path. The vertical slice must continue through the existing ownership boundaries, not by adding a second shop engine inside SURPS.
 
 ## Development follow-up — first shop-floor slice
 
 The first active-branch presentation slice is now committed on `development`: `docs/game-store.html`, `docs/assets/game-store-catalog.json`, `docs/assets/game-store-art/store-interior.svg`, `scripts/generate_surps_game_shop_catalog.py`, and `tests/python/test_game_shop.py`. The SURPS Pages landing page links to the shop. The Pages build checks the generated catalogue and the shop's local tabletop/payment boundary. The catalogue generator projects book identity/status/scope from `.surps/rulebook-backlog.json`; it does not create a second catalogue authority.
 
-The table currently composes books only. Miniatures/terrain remain withheld until domain-owned identities/assets are ready. Selecting a book for a session is not purchase, entitlement, or rule activation. No checkout UI is exposed in this slice. The next commerce milestone remains a verified Economy-backed purchase-to-entitlement adapter, after the spatial/host path is established.
+The table currently composes books only. Miniatures/terrain remain withheld until domain-owned identities/assets are ready. Selecting a book for a session is not purchase, entitlement, or rule activation. No checkout UI is exposed in this slice. A new sample at samples/SurpsCatalogueSceneProof projects the generated catalogue through SceneSession → RenderSceneSnapshot → RenderFrame → RendererFrameAdapter → Visualizer → SvgVisualizerBackend and emits an SVG plus an identity/resource manifest. It is authored but not yet exact-head validated at this audit snapshot; the Pages artifact workflow must pass before its generated output is described as proven. This does not establish a walkable host or GPU presentation. The next milestones remain a real spatial/host path and a verified Economy-backed purchase-to-entitlement adapter.
 
 ## Findings by owner
 
@@ -31,7 +31,7 @@ The table currently composes books only. Miniatures/terrain remain withheld unti
 - The PR branch is divergent from current `development` (68 ahead / 7 behind) and remains draft. Its work is not treated as active-branch implementation.
 
 **Not present on `development`**
-- First-person navigation, spatial object interaction, or a runnable host scene.
+- First-person navigation, a spatial input host, or a runnable interactive shop scene. The new console sample is a build-time scene projection/artifact generator, not a player host.
 - An integrated Economy purchase adapter, authoritative shared basket, stock, ownership, or entitlement state.
 - A trusted campaign host that activates selected books/rules for a session.
 
@@ -88,8 +88,8 @@ The spatial-affordance document is an architectural direction and implementation
 ## Proposed vertical slice and dependency order
 
 1. **Catalogue identity:** keep SURPS book IDs and Economy commerce IDs linked explicitly; never infer identity from display names or artwork.
-2. **Spatial proof:** create one bounded shop scene with one shelf, one inspectable book, one selection affordance, and one tabletop destination. Label whether each stage is conceptual, generated, or connected to a runnable host.
-3. **Semantic request:** express inspect/select/place actions as host-neutral semantic requests. Validate actor, target, phase, and preconditions in the owning Experience/domain; reject invalid requests without mutation.
+2. **Spatial proof:** the first bounded generated scene is now authored: canonical book identities become participant-visible SceneSession entities and then Renderer/Visualize draw commands. Validate the exact-head Pages build and generated SVG/manifest first. The next increment is a real host scene with shelf navigation, inspect/select affordances, and a tabletop destination; keep generated, interactive, and host-connected stages explicitly distinguished.
+3. **Semantic request:** SceneSession currently projects book visibility and an inspect affordance, and its existing tests cover revision-bound proposals/adjudication. The sample does not yet submit spatial inspect/select/place intents from a host. Add host-neutral semantic requests only when a host can supply actor, target, phase, and preconditions; reject invalid requests without mutation.
 4. **Economy transaction proof:** use Economy's existing `SimulationPurchaseBook` for the bounded single-item debit/credit, private stock decrement, operation identity, and receipt. Port the direct-source checkout pattern already demonstrated by draft PR #17 (checkout Economy `development` to `dependencies/Economy`, reference its project, and record the exact checked-out SHA) onto `development`; then add the narrow purchase-to-entitlement adapter. Keep multi-line baskets, reservations, persistence, and distributed coordination explicitly out of scope until implemented. The successful purchase receipt is an input to SURPS-owned entitlement logic; it is not itself a grant.
 5. **Host result:** only display a completed simulated purchase after an authoritative Economy outcome. Distinguish rejected, failed, duplicate/replayed, and committed outcomes.
 6. **Campaign selection:** make owned/available books explicitly selectable for a session. Selection does not imply purchase; purchase does not activate rules. SURPS campaign composition owns activation.
@@ -110,5 +110,5 @@ The spatial-affordance document is an architectural direction and implementation
 - Economy: `docs/GAME_STORE_PATTERNS.md`, `docs/ARCHITECTURE.md`, `docs/SIMULATED_ECONOMIES_AND_CREATOR_COMMERCE.md`.
 - Experiences: `docs/EXPERIENCE_COMPOSITION_MODEL.md`, `docs/contracts/SEMANTIC_INTERACTION_REQUIREMENTS.md`, `experiences/CastleSiege/design/TABLETOP_VERTICAL_SLICE.md`.
 - Renderer: `docs/SPATIAL_SEMANTICS_AND_AFFORDANCES.md`, `docs/LIVING_RENDERER.md`, `docs/PRESENTATION_HANDOFF.md`.
-- SURPS: `docs/world-opportunities-and-economy.md`, `docs/immersive-scene-experiences.md`, `docs/experience-composition.md`, `docs/Theory/tabletop-campaign-composition.md`, and issue #18.
+- SURPS: `samples/SurpsCatalogueSceneProof/Program.cs`, `docs/catalogue-driven-shop-scene.md`, `docs/world-opportunities-and-economy.md`, `docs/immersive-scene-experiences.md`, `docs/experience-composition.md`, `docs/Theory/tabletop-campaign-composition.md`, and issue #18.
 - Economy purchase primitive: [source](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/src/TheSingularityWorkshop.Economy/SimulationPurchaseBook.cs), [tests](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/TheSingularityWorkshop.Economy.Tests/SimulationPurchaseBookTests.cs), and [API boundary](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/SimulationPurchaseBook.md).
