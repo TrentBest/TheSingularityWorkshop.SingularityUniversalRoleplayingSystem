@@ -177,4 +177,18 @@ public sealed class SceneSessionTests
         Assert.Equal(1, session.Revision);
     }
 
+
+    [Fact]
+    public void ConstructorRejectsMalformedPairedPageMetadata()
+    {
+        var actor = new SceneActor("reader", "world", new HashSet<string>());
+        var actions = Array.Empty<SceneAction>();
+        Assert.Throws<ArgumentException>(() => new SceneSession(
+            [new SceneEntity("world", "World", "world", new HashSet<string>(), false), new SceneEntity("odd", "Odd book", "world", new HashSet<string>(), true, false, 0, 5)],
+            [actor], actions));
+        Assert.Throws<ArgumentException>(() => new SceneSession(
+            [new SceneEntity("world", "World", "world", new HashSet<string>(), false), new SceneEntity("closed", "Closed book", "world", new HashSet<string>(), true, false, 2, 2)],
+            [actor], actions));
+    }
+
 }
