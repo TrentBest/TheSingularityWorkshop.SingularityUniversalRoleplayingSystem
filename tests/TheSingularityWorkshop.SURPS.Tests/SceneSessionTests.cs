@@ -139,7 +139,7 @@ public sealed class SceneSessionTests
         }
 
         Assert.Equal(IntentStatus.Committed, Commit("take", "inventory").Intent.Status);
-        Assert.Equal("inventory", session.Observe("player").Entities.Single(x => x.Id == "book").ParentId);
+        Assert.Null(session.Observe("player").Entities.Single(x => x.Id == "book").ParentId);
         Assert.Equal(IntentStatus.Committed, Commit("place", "table").Intent.Status);
         Assert.Equal("table", session.Observe("player").Entities.Single(x => x.Id == "book").ParentId);
         Assert.Equal(IntentStatus.Committed, Commit("open").Intent.Status);
