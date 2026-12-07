@@ -36,13 +36,14 @@ if (books.Select(book => book.Id).Distinct(StringComparer.Ordinal).Count() != bo
 var entities = new List<SceneEntity>
 {
     new("world", "SURPS world", "world", new HashSet<string>(), false),
-    new("shop-floor", "SURPS sourcebook shop", "world", new HashSet<string> { "inspect" })
+    new("shop-floor", "SURPS sourcebook shop", "world", new HashSet<string> { "inspect" }),
+    new("visitor-inventory", "Visitor inventory", "shop-floor", new HashSet<string>(), false)
 };
 entities.AddRange(books.Select(book => new SceneEntity(
     book.Id, book.Title, "shop-floor", new HashSet<string> { "inspect" })));
 var session = new SceneSession(
     entities,
-    [new SceneActor("visitor", "shop-floor", new HashSet<string>())],
+    [new SceneActor("visitor", "visitor-inventory", new HashSet<string>())],
     [new SceneAction("inspect", string.Empty)]);
 var projection = session.Observe("visitor");
 var observedBooks = projection.Entities
