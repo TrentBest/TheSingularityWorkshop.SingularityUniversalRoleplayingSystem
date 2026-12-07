@@ -10,7 +10,6 @@ class CatalogueSceneProofTests(unittest.TestCase):
         for token in (
             "docs/assets/game-store-catalog.json",
             "SceneSession",
-            "ValidateParentGraph",
             'Observe("visitor")',
             "RenderSceneSnapshot",
             "CreateFrame",
@@ -23,6 +22,13 @@ class CatalogueSceneProofTests(unittest.TestCase):
             "VISUALIZE_SOURCE_REVISION",
         ):
             self.assertIn(token, program)
+
+
+    def test_scene_session_rejects_parent_cycles_but_allows_world_roots(self):
+        core = (ROOT / "src" / "TheSingularityWorkshop.SURPS.Core" / "SceneSession.cs").read_text(encoding="utf-8")
+        tests = (ROOT / "tests" / "TheSingularityWorkshop.SURPS.Tests" / "SceneSessionTests.cs").read_text(encoding="utf-8")
+        self.assertIn("ValidateParentGraph", core)
+        self.assertIn("ConstructorRejectsParentCyclesWhileAllowingSelfParentWorldRoots", tests)
 
     def test_pages_builds_the_scene_from_development_sources_and_publishes_evidence(self):
         workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
