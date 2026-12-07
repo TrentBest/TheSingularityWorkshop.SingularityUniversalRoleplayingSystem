@@ -100,13 +100,14 @@ for (var index = 0; index < books.Length; index++)
         RendererRepresentation.Interactive));
 
     var screenX = (x + 1f) * width / 2f;
-    var screenY = (1f - (y - 0.105f)) * height / 2f;
+    var screenCenterY = (1f - y) * height / 2f;
+    var screenY = screenCenterY + 0.105f * height / 2f;
     var halfWidth = 0.064f * width / 2f;
     var halfHeight = 0.080f * height / 2f;
     var left = screenX - halfWidth;
     var right = screenX + halfWidth;
-    var top = screenY - halfHeight - 46f;
-    var bottom = screenY - halfHeight + 26f;
+    var top = screenCenterY - halfHeight;
+    var bottom = screenCenterY + halfHeight;
     var colorHex = ColorHex(color);
     coverDetails.Add($"<line x1=\"{left.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y1=\"{bottom.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" x2=\"{right.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y2=\"{top.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" stroke=\"{colorHex}\" stroke-width=\"1.8\"/><line x1=\"{(left + 4).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y1=\"{(top + 2).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" x2=\"{(left + 4).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" y2=\"{(bottom - 2).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)}\" stroke=\"#253447\" stroke-width=\"1.2\"/>");
     var label = book.Title.Length > 19 ? book.Title[..18] + "…" : book.Title;
