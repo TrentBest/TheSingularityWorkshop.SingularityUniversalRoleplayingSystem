@@ -1,14 +1,14 @@
 namespace TheSingularityWorkshop.SURPS.Core;
 
-public sealed record SceneEntity(string Id, string Name, string ParentId, IReadOnlySet<string> AvailableActionIds, bool IsPlayerVisible = true);
+public sealed record SceneEntity(string Id, string Name, string ParentId, IReadOnlySet<string> AvailableActionIds, bool IsPlayerVisible = true, bool IsOpen = false, int CurrentPage = 0, int PageCount = 0);
 public sealed record SceneActor(string Id, string InventoryContainerId, IReadOnlySet<string> Capabilities);
 public sealed record SceneAction(string Id, string RequiredCapability, bool RequiresReferee = true);
 
 public enum IntentStatus { PendingAdjudication, Committed, Rejected, Stale }
 
 public sealed record SceneIntent(Guid Id, string ActorId, string EntityId, string ActionId, string? DestinationEntityId,
-    long ExpectedRevision, IntentStatus Status, string? DecisionReason = null, string? AdjudicatorId = null);
-public sealed record ObservedEntity(string Id, string Name, string? ParentId, IReadOnlyList<string> AvailableActions);
+    long ExpectedRevision, IntentStatus Status, string? DecisionReason = null, string? AdjudicatorId = null, int? PageDelta = null);
+public sealed record ObservedEntity(string Id, string Name, string? ParentId, IReadOnlyList<string> AvailableActions, bool IsOpen = false, int CurrentPage = 0, int PageCount = 0);
 public sealed record SceneProjection(long Revision, string ObserverId, IReadOnlyList<ObservedEntity> Entities);
 public sealed record IntentResult(SceneIntent Intent, long CurrentRevision);
 
@@ -33,6 +33,8 @@ public sealed class SceneSession
         Revision = initialRevision;
         foreach (var entity in _entities.Values)
         {
+            if (entity.PageCount < 0 || entity.CurrentPage < 0 || entity.CurrentPage % 2 != 0 || (entity.PageCount == 0 && (entity.IsOpen || entity.CurrentPage != 0)) || (entity.PageCount > 0 && (entity.PageCount < 2 || entity.PageCount % 2 != 0 || entity.CurrentPage > entity.PageCount - 2)))
+                throw new ArgumentException($"Entity '{entity.Id}' has invalid paired-page state.", nameof(entities));
             if (!_entities.ContainsKey(entity.ParentId))
                 throw new ArgumentException($"Entity '{entity.Id}' references missing parent '{entity.ParentId}'.", nameof(entities));
             foreach (var actionId in entity.AvailableActionIds)
@@ -63,14 +65,14 @@ public sealed class SceneSession
 
             // Never reveal a hidden container/location through a visible entity's parent link.
             var visibleParentId = visibleIds.Contains(entity.ParentId) ? entity.ParentId : null;
-            return new ObservedEntity(entity.Id, entity.Name, visibleParentId, permitted);
+            return new ObservedEntity(entity.Id, entity.Name, visibleParentId, permitted, entity.IsOpen, entity.CurrentPage, entity.PageCount);
         }).ToArray();
         return new SceneProjection(Revision, actorId, visible);
     }
 
     /// <summary>Records a proposal only. No world state changes until adjudication.</summary>
     public IntentResult Propose(Guid intentId, string actorId, string entityId, string actionId,
-        long expectedRevision, string? destinationEntityId = null)
+        long expectedRevision, string? destinationEntityId = null, int? pageDelta = null)
     {
         if (intentId == Guid.Empty) throw new ArgumentException("Intent identity must be non-empty.", nameof(intentId));
         if (_intents.ContainsKey(intentId)) throw new InvalidOperationException($"Intent '{intentId}' already exists.");
@@ -84,10 +86,20 @@ public sealed class SceneSession
             return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Action is not available for this entity.");
         if (action.RequiredCapability.Length > 0 && !actor.Capabilities.Contains(action.RequiredCapability))
             return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Actor lacks the required capability.");
-        if (actionId == "take" && (destinationEntityId != actor.InventoryContainerId || !_entities.ContainsKey(destinationEntityId)))
-            return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Taking must target the actor's own inventory container.");
+        if (actionId == "take" && (destinationEntityId != actor.InventoryContainerId || entity.ParentId == actor.InventoryContainerId))
+            return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Taking must move an available object into the actor's own inventory.");
+        if (actionId == "place" && (entity.ParentId != actor.InventoryContainerId || string.IsNullOrWhiteSpace(destinationEntityId) || !_entities.TryGetValue(destinationEntityId, out var surface) || !surface.IsPlayerVisible || destinationEntityId == actor.InventoryContainerId))
+            return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Placing requires an object held in the actor's inventory and a visible destination surface.");
+        if (actionId == "open" && (entity.PageCount == 0 || entity.IsOpen))
+            return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Only a closed, page-bearing book can be opened.");
+        if (actionId == "close" && (entity.PageCount == 0 || !entity.IsOpen))
+            return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Only an open, page-bearing book can be closed.");
+        if (actionId == "turn-page" && (entity.PageCount == 0 || !entity.IsOpen || pageDelta is not (2 or -2) || entity.CurrentPage + pageDelta < 0 || entity.CurrentPage + pageDelta > entity.PageCount - 2))
+            return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Turning pages requires an open book and a valid adjacent two-page spread.");
+        if (actionId != "turn-page" && pageDelta is not null)
+            return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision, IntentStatus.Rejected, "Page movement is valid only for the turn-page action.");
         return Record(intentId, actorId, entityId, actionId, destinationEntityId, expectedRevision,
-            IntentStatus.PendingAdjudication, action.RequiresReferee ? null : "Automatic resolution is not enabled in this proof.");
+            IntentStatus.PendingAdjudication, action.RequiresReferee ? null : "Automatic resolution is not enabled in this proof.", pageDelta);
     }
 
     /// <summary>Adjudicates against the exact revision on which the proposal was made.</summary>
@@ -100,20 +112,17 @@ public sealed class SceneSession
         if (intent.ExpectedRevision != Revision)
             return Replace(intent with { Status = IntentStatus.Stale, DecisionReason = "Scene revision changed before adjudication.", AdjudicatorId = adjudicatorId });
         if (!accepted) return Replace(intent with { Status = IntentStatus.Rejected, DecisionReason = reason, AdjudicatorId = adjudicatorId });
-        if (intent.ActionId == "take")
+        var target = _entities[intent.EntityId];
+        if (intent.ActionId is "take" or "place")
         {
-            var entity = _entities[intent.EntityId];
             var destinationId = intent.DestinationEntityId!;
-            if (WouldCreateParentCycle(entity.Id, destinationId))
-                return Replace(intent with
-                {
-                    Status = IntentStatus.Rejected,
-                    DecisionReason = "The destination is inside the entity being moved or has an invalid parent chain.",
-                    AdjudicatorId = adjudicatorId
-                });
-
-            _entities[entity.Id] = entity with { ParentId = destinationId };
+            if (WouldCreateParentCycle(target.Id, destinationId))
+                return Replace(intent with { Status = IntentStatus.Rejected, DecisionReason = "The destination is inside the entity being moved or has an invalid parent chain.", AdjudicatorId = adjudicatorId });
+            _entities[target.Id] = target with { ParentId = destinationId };
         }
+        else if (intent.ActionId == "open") _entities[target.Id] = target with { IsOpen = true };
+        else if (intent.ActionId == "close") _entities[target.Id] = target with { IsOpen = false };
+        else if (intent.ActionId == "turn-page") _entities[target.Id] = target with { CurrentPage = target.CurrentPage + intent.PageDelta!.Value };
         Revision++;
         return Replace(intent with { Status = IntentStatus.Committed, DecisionReason = reason, AdjudicatorId = adjudicatorId });
     }
@@ -157,9 +166,9 @@ public sealed class SceneSession
     }
 
     private IntentResult Record(Guid id, string actor, string entity, string action, string? destination,
-        long expected, IntentStatus status, string? reason)
+        long expected, IntentStatus status, string? reason, int? pageDelta = null)
     {
-        var intent = new SceneIntent(id, actor, entity, action, destination, expected, status, reason);
+        var intent = new SceneIntent(id, actor, entity, action, destination, expected, status, reason, null, pageDelta);
         _intents.Add(id, intent);
         return new IntentResult(intent, Revision);
     }
