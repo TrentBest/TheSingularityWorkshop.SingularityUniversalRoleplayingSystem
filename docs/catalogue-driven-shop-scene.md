@@ -20,6 +20,6 @@ The proof intentionally uses the Interactive representation because every source
 
 ## Scope and limits
 
-This is now a SURPS-owned, catalogue-driven Renderer → Visualize integration proof, rather than the generic Visualize tactical-map fixture standing in for a SURPS scene. It is still a bounded CPU/static SVG artifact. It is not GPU execution, a walkable 3D shop, a live spatial input host, checkout, stock, ownership, multiplayer, or durable session persistence. The browser shop remains the interactive catalogue/tabletop-draft experience; this generated scene is its inspectable rendering proof.
+This sample is authored as a SURPS-owned, catalogue-driven Renderer → Visualize integration proof, rather than treating the generic Visualize tactical-map fixture as a SURPS scene. Its exact-head Pages workflow is the validation gate; do not call the generated artifact verified until that run succeeds. It is designed to emit a bounded CPU/static SVG artifact. It is not GPU execution, a walkable 3D shop, a live spatial input host, checkout, stock, ownership, multiplayer, or durable session persistence. The browser shop remains the interactive catalogue/tabletop-draft experience; this generated scene is its inspectable rendering proof.
 
 The proof uses the current development source projects for Renderer and Visualize, plus the shared development dependencies. The Pages artifact workflow records the exact source commit through its normal workflow provenance. Deployment remains a separate explicit action.
