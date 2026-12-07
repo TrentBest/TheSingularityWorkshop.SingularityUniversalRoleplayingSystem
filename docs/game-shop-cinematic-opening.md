@@ -70,6 +70,8 @@ The next meaningful visual proof should be built from SURPS-owned data, not a ha
 4. Feed the proven frame/resource shape into Visualize. Start with its deterministic CPU/SVG artifact path; treat browser WebGPU or native Vulkan as separate device-backed proofs with their own capability checks and output evidence.
 5. Attach exact source SHA, workflow run, artifact link, and evidence classification to the Pages exhibit. The artifact should be a generated view of the SURPS specimen, not a substitute for SURPS authority.
 
+The concrete Renderer-to-Visualize handoff pattern is already demonstrated in Visualize's `integrations/RendererAdapter/Proof/Program.cs`: a platform-neutral Renderer `RenderFrame` is adapted by `RendererFrameAdapter.Adapt` into a `VisualizerFrame`; the proof checks command count, entity identity, geometry/material resource IDs, representation, and order before submitting the same frame to `Visualizer` with `SvgVisualizerBackend` and a `VisualizerResourceCatalog`. The generated Renderer JSON and SVG are inspectable artifacts. This is a proven cross-repository adapter pattern, not yet a SURPS-owned scene or a GPU presentation path. The SURPS scene should adopt this pattern only after its own stable sourcebook identities and resources are defined.
+
 This is a proposed integration sequence, not a claim that SURPS currently references Renderer/Visualize or that a shop scene has been rendered by them. The current page remains the illustrated 2D cut until the cross-repository proof exists.
 
 ### CreatorNetwork media path
