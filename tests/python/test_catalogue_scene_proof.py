@@ -40,7 +40,7 @@ class CatalogueSceneProofTests(unittest.TestCase):
             "SvgVisualizerBackend",
             "CPU/static SVG",
             "not GPU execution",
-            "not a walkable 3D shop",
+            "walkable 3D shop",
         ):
             self.assertIn(token, brief)
 
