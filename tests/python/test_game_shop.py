@@ -32,6 +32,13 @@ class GameShopTests(unittest.TestCase):
         self.assertIn("catalogue.find(x=>x.id===entry.id)",page)
         self.assertNotIn("selected=s.selectedBooks",page)
 
+    def test_json_export_defers_object_url_release_and_reports_failures(self):
+        page=PAGE.read_text(encoding="utf-8")
+        self.assertIn("window.setTimeout(()=>URL.revokeObjectURL(url),1000)",page)
+        self.assertIn("Could not export this draft",page)
+        self.assertIn("JSON export requested. Check your browser downloads.",page)
+        self.assertIn("a.hidden=true;document.body.appendChild(a);a.click();a.remove()",page)
+
     def test_shop_documentation_matches_dynamic_catalogue_and_local_draft(self):
         brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
         for token in ("category controls are generated", "not a shared campaign service", "export it as JSON"):
