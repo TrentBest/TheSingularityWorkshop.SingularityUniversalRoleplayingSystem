@@ -17,6 +17,9 @@ class CatalogueSceneProofTests(unittest.TestCase):
             "AdaptWithProvenance",
             "SvgVisualizerBackend",
             "surps.catalogue-scene-proof.v1",
+            "sourceCommits",
+            "RENDERER_SOURCE_REVISION",
+            "VISUALIZE_SOURCE_REVISION",
         ):
             self.assertIn(token, program)
 
@@ -28,6 +31,7 @@ class CatalogueSceneProofTests(unittest.TestCase):
             "path: dependencies/FSM_API",
             "path: dependencies/Visualize/FSM_API",
             "WorkshopSourceRoot:",
+            "Record exact development source revisions for the scene manifest",
             "samples/SurpsCatalogueSceneProof/SurpsCatalogueSceneProof.csproj",
             "docs/assets/generated/surps-catalogue-shop.svg",
         ):
