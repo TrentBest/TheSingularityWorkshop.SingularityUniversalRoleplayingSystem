@@ -10,9 +10,10 @@ PROGRAM = SAMPLE / "Program.cs"
 
 
 class CinematicFlowIntegerFsmTests(unittest.TestCase):
-    def test_sample_references_fsm_api_development_source(self) -> None:
+    def test_sample_references_the_direct_fsm_api_development_checkout(self) -> None:
         project = PROJECT.read_text(encoding="utf-8")
-        self.assertIn("dependencies/Visualize/FSM_API/FSM_API/FSM_API.csproj", project)
+        self.assertIn("dependencies/FSM_API/FSM_API/FSM_API.csproj", project)
+        self.assertNotIn("dependencies/Visualize/FSM_API/", project)
 
     def test_runtime_uses_native_integer_backed_api_and_integer_state_ids(self) -> None:
         source = PROGRAM.read_text(encoding="utf-8")
