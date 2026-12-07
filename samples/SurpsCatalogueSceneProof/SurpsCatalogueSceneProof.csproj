@@ -7,6 +7,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/TheSingularityWorkshop.SURPS.Core/TheSingularityWorkshop.SURPS.Core.csproj" />
     <ProjectReference Include="../../dependencies/TheSingularityWorkshop.Renderer/TheSingularityWorkshop.Renderer.csproj"
                       AdditionalProperties="WorkshopUseRepositorySources=true;WorkshopSourceRoot=$(MSBuildThisFileDirectory)../../dependencies" />
     <ProjectReference Include="../../dependencies/Visualize/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj"
