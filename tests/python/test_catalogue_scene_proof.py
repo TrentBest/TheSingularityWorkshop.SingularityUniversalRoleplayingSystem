@@ -33,6 +33,8 @@ class CatalogueSceneProofTests(unittest.TestCase):
             "WorkshopSourceRoot:",
             "Record exact development source revisions for the scene manifest",
             "samples/SurpsCatalogueSceneProof/SurpsCatalogueSceneProof.csproj",
+            "src/TheSingularityWorkshop.SURPS.Core/**",
+            "tests/TheSingularityWorkshop.SURPS.Tests/**",
             "docs/assets/generated/surps-catalogue-shop.svg",
         ):
             self.assertIn(token, workflow)
