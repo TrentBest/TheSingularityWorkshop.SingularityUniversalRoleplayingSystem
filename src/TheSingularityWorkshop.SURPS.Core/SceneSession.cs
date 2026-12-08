@@ -24,9 +24,11 @@ public sealed class SceneSession
     private readonly Dictionary<Guid, SceneIntent> _intents = [];
 
     public SceneSession(IEnumerable<SceneEntity> entities, IEnumerable<SceneActor> actors,
-        IEnumerable<SceneAction> actions, long initialRevision = 0)
+        IEnumerable<SceneAction> actions, long initialRevision = 0, Guid? sessionId = null)
     {
         if (initialRevision < 0) throw new ArgumentOutOfRangeException(nameof(initialRevision));
+        SessionId = sessionId ?? Guid.NewGuid();
+        if (SessionId == Guid.Empty) throw new ArgumentException("Session identity must be non-empty.", nameof(sessionId));
         _entities = UniqueById(entities, x => x.Id, nameof(entities));
         _actors = UniqueById(actors, x => x.Id, nameof(actors));
         _actions = UniqueById(actions, x => x.Id, nameof(actions));
@@ -47,8 +49,39 @@ public sealed class SceneSession
                 throw new ArgumentException($"Actor '{actor.Id}' references missing inventory container.", nameof(actors));
     }
 
+    public Guid SessionId { get; }
     public long Revision { get; private set; }
-    public IReadOnlyCollection<SceneIntent> Intents => _intents.Values.ToArray();
+    public IReadOnlyCollection<SceneIntent> Intents => _intents.Values.OrderBy(x => x.Id).ToArray();
+
+    /// <summary>Captures the complete in-memory aggregate state for a trusted host to persist.</summary>
+    public SceneSessionSnapshot CaptureSnapshot() => new(
+        SessionId,
+        Revision,
+        _entities.Values.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray(),
+        _actors.Values.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray(),
+        _actions.Values.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray(),
+        _intents.Values.OrderBy(x => x.Id).ToArray());
+
+    /// <summary>Restores a validated aggregate snapshot without changing its identity or revision.</summary>
+    public static SceneSession Restore(SceneSessionSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        if (snapshot.SessionId == Guid.Empty) throw new ArgumentException("Snapshot session identity must be non-empty.", nameof(snapshot));
+        ArgumentNullException.ThrowIfNull(snapshot.Entities);
+        ArgumentNullException.ThrowIfNull(snapshot.Actors);
+        ArgumentNullException.ThrowIfNull(snapshot.Actions);
+        ArgumentNullException.ThrowIfNull(snapshot.Intents);
+
+        var session = new SceneSession(snapshot.Entities, snapshot.Actors, snapshot.Actions, snapshot.Revision, snapshot.SessionId);
+        foreach (var intent in snapshot.Intents)
+        {
+            if (intent.Id == Guid.Empty) throw new ArgumentException("Snapshot intent identity must be non-empty.", nameof(snapshot));
+            if (!Enum.IsDefined(intent.Status)) throw new ArgumentException($"Snapshot intent '{intent.Id}' has an unknown status.", nameof(snapshot));
+            if (!session._intents.TryAdd(intent.Id, intent))
+                throw new ArgumentException($"Snapshot contains duplicate intent '{intent.Id}'.", nameof(snapshot));
+        }
+        return session;
+    }
 
     /// <summary>Creates an observer-scoped projection; non-player-visible entities are omitted.</summary>
     public SceneProjection Observe(string actorId)
