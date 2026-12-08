@@ -26,7 +26,7 @@ public sealed class SceneSessionEventJournalTests
         Assert.Equal(1, proposed.Sequence);
         Assert.Equal(2, decided.Sequence);
         Assert.NotEqual(proposed.EventId, decided.EventId);
-        Assert.Equal(1, journal.LastSequence);
+        Assert.Equal(2, journal.LastSequence);
         Assert.Equal(2, journal.Events.Count);
         Assert.Equal("human-referee", decided.DecisionAuthority);
     }
