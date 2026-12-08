@@ -7,6 +7,63 @@ namespace TheSingularityWorkshop.SURPS.Tests;
 public sealed class SceneSessionEventJournalTests
 {
     [Fact]
+    public void AppendProposalAndAdjudicationBindTheActualSceneResults()
+    {
+        var session = new SceneSession(
+            [
+                new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+                new SceneEntity("room", "Room", "world", new HashSet<string>()),
+                new SceneEntity("inventory", "Inventory", "room", new HashSet<string>(), false),
+                new SceneEntity("token", "Token", "room", new HashSet<string> { "take" })
+            ],
+            [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
+            [new SceneAction("take", "manipulate")]);
+        var journal = new SceneSessionEventJournal(session.SessionId);
+        var intentId = Guid.NewGuid();
+        var proposed = session.Propose(intentId, "player", "token", "take", session.Revision, "inventory");
+        var proposalEvent = journal.AppendProposal(proposed, "fsm-userio", DateTimeOffset.Parse("2026-12-08T01:00:00Z"));
+
+        Assert.Equal(SceneSessionEventType.ProposalRecorded, proposalEvent.Type);
+        Assert.Equal("player", proposalEvent.ActorId);
+        Assert.Equal(intentId, proposalEvent.IntentId);
+        Assert.Equal("PendingAdjudication", proposalEvent.Outcome);
+        Assert.Equal("none", proposalEvent.DecisionAuthority);
+        Assert.Equal(0, proposalEvent.ObservedRevision);
+        Assert.Equal(0, proposalEvent.ResultingRevision);
+
+        var decided = session.Adjudicate(intentId, true, "referee", "The token is within reach.");
+        var decisionEvent = journal.AppendAdjudication(decided, "scene-host",
+            DateTimeOffset.Parse("2026-12-08T01:00:01Z"), "human-referee");
+
+        Assert.Equal(SceneSessionEventType.AdjudicationRecorded, decisionEvent.Type);
+        Assert.Equal("referee", decisionEvent.ActorId);
+        Assert.Equal(intentId, decisionEvent.IntentId);
+        Assert.Equal("Committed", decisionEvent.Outcome);
+        Assert.Equal("human-referee", decisionEvent.DecisionAuthority);
+        Assert.Equal(0, decisionEvent.ObservedRevision);
+        Assert.Equal(1, decisionEvent.ResultingRevision);
+        Assert.Equal(2, journal.LastSequence);
+    }
+
+    [Fact]
+    public void ResultAdaptersRejectTheWrongLifecycleStage()
+    {
+        var session = new SceneSession(
+            [new SceneEntity("world", "World", "world", new HashSet<string> { "wait" })],
+            [new SceneActor("player", "world", new HashSet<string>())],
+            [new SceneAction("wait", "")]);
+        var journal = new SceneSessionEventJournal(session.SessionId);
+        var pending = session.Propose(Guid.NewGuid(), "player", "world", "wait", 0);
+
+        Assert.Throws<ArgumentException>(() => journal.AppendAdjudication(
+            pending, "host", DateTimeOffset.UtcNow, "human-referee"));
+        var decided = session.Adjudicate(pending.Intent.Id, false, "referee", "Not permitted.");
+        Assert.Throws<ArgumentException>(() => journal.AppendProposal(
+            decided, "host", DateTimeOffset.UtcNow));
+        Assert.Single(journal.Events);
+    }
+
+    [Fact]
     public void AppendAssignsStableSessionBindingAndMonotonicSequence()
     {
         var sessionId = Guid.NewGuid();
