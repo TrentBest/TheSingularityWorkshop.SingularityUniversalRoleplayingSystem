@@ -146,7 +146,7 @@ public sealed class SceneSessionEventJournalTests
             DateTimeOffset.UtcNow, 0, 0, intentId, "none", "pending")));
         Assert.Throws<ArgumentException>(() => journal.Append(new SceneSessionEventDraft(
             SceneSessionEventType.ProposalRecorded, "host", "player",
-            DateTimeOffset.Now, 0, 0, intentId, "none", "pending")));
+            DateTimeOffset.Parse("2026-12-08T01:00:00+02:00"), 0, 0, intentId, "none", "pending")));
         Assert.Throws<ArgumentException>(() => journal.Append(new SceneSessionEventDraft(
             SceneSessionEventType.ProposalRecorded, "host", "player",
             DateTimeOffset.UtcNow, 0, 0, intentId, "", "pending")));
