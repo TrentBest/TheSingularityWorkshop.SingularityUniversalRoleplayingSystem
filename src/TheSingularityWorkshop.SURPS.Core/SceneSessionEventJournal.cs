@@ -70,8 +70,8 @@ public sealed class SceneSessionEventJournal
     {
         ArgumentNullException.ThrowIfNull(result);
         var intent = result.Intent ?? throw new ArgumentException("Intent result must contain an intent.", nameof(result));
-        if (intent.Status is not (IntentStatus.PendingAdjudication or IntentStatus.Rejected or IntentStatus.Stale))
-            throw new ArgumentException("A proposal event must describe a pending, rejected, or stale proposal.", nameof(result));
+        if (intent.Status is not (IntentStatus.PendingAdjudication or IntentStatus.Rejected or IntentStatus.Stale) || intent.AdjudicatorId is not null)
+            throw new ArgumentException("A proposal event must describe an undecided pending, rejected, or stale proposal.", nameof(result));
 
         return Append(new SceneSessionEventDraft(
             SceneSessionEventType.ProposalRecorded,
