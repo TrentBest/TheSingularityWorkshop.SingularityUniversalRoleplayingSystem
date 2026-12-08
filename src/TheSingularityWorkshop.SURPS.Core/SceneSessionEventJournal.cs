@@ -65,6 +65,58 @@ public sealed class SceneSessionEventJournal
     public long LastSequence => _events.Count == 0 ? 0 : _events[^1].Sequence;
     public IReadOnlyList<SceneSessionEvent> Events => _events.ToArray();
 
+    /// <summary>Appends a validated result returned by <see cref="SceneSession.Propose"/>.</summary>
+    public SceneSessionEvent AppendProposal(IntentResult result, string source, DateTimeOffset occurredAtUtc)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+        var intent = result.Intent ?? throw new ArgumentException("Intent result must contain an intent.", nameof(result));
+        if (intent.Status is not (IntentStatus.PendingAdjudication or IntentStatus.Rejected or IntentStatus.Stale))
+            throw new ArgumentException("A proposal event must describe a pending, rejected, or stale proposal.", nameof(result));
+
+        return Append(new SceneSessionEventDraft(
+            SceneSessionEventType.ProposalRecorded,
+            source,
+            intent.ActorId,
+            occurredAtUtc,
+            intent.ExpectedRevision,
+            result.CurrentRevision,
+            intent.Id,
+            "none",
+            intent.Status.ToString(),
+            intent.DecisionReason));
+    }
+
+    /// <summary>Appends a validated result returned by <see cref="SceneSession.Adjudicate"/>.</summary>
+    /// <remarks>
+    /// The caller supplies the asserted decision authority. This records provenance; it does
+    /// not authenticate the adjudicator or prove that the authority is genuine.
+    /// </remarks>
+    public SceneSessionEvent AppendAdjudication(
+        IntentResult result,
+        string source,
+        DateTimeOffset occurredAtUtc,
+        string decisionAuthority)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+        var intent = result.Intent ?? throw new ArgumentException("Intent result must contain an intent.", nameof(result));
+        if (intent.Status is not (IntentStatus.Committed or IntentStatus.Rejected or IntentStatus.Stale))
+            throw new ArgumentException("An adjudication event must describe a decided, rejected, or stale intent.", nameof(result));
+        if (string.IsNullOrWhiteSpace(intent.AdjudicatorId))
+            throw new ArgumentException("An adjudicated intent must identify its adjudicator.", nameof(result));
+
+        return Append(new SceneSessionEventDraft(
+            SceneSessionEventType.AdjudicationRecorded,
+            source,
+            intent.AdjudicatorId,
+            occurredAtUtc,
+            intent.ExpectedRevision,
+            result.CurrentRevision,
+            intent.Id,
+            decisionAuthority,
+            intent.Status.ToString(),
+            intent.DecisionReason));
+    }
+
     /// <summary>Appends one event, assigning its stable identity and next sequence.</summary>
     public SceneSessionEvent Append(SceneSessionEventDraft draft)
     {
