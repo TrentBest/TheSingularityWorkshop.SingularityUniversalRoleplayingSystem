@@ -26,7 +26,7 @@ SURPS owns the roleplaying ontology: what entities are, what properties and capa
 - **Physics** — physical laws and interactions.
 - **GrammarAi / ProtocolAi** — structured language and communication concepts.
 - **GUI / GUI.SVG** — presentation, interfaces, and living illustrations.
-- **StoryBuilder** — narrative construction.
+- **StoryBuilder** — narrative construction, campaign canon, and continuity. See the [StoryBuilder integration boundary](docs/storybuilder-integration.md) for the source-backed campaign/rules handoff and current runtime limits.
 - **FSM_Dungeon** — dungeon environments and their environmental behavior.
 - **FSM_COS / FSM_Execution** — composition and execution of experiences.
 - **Gauntlet** — integrated adversarial proving ground and evidence-producing campaign harness for MicroBundles and SURPS-enabled experiences.
