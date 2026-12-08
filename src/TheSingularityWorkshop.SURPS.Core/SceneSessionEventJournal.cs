@@ -21,7 +21,8 @@ public sealed record SceneSessionEventDraft(
     Guid IntentId,
     string DecisionAuthority,
     string Outcome,
-    string? Reason = null);
+    string? Reason = null,
+    string? AdjudicatorId = null);
 
 /// <summary>A stable, ordered, provenance-bearing scene-session event.</summary>
 public sealed record SceneSessionEvent(
@@ -37,7 +38,8 @@ public sealed record SceneSessionEvent(
     Guid IntentId,
     string DecisionAuthority,
     string Outcome,
-    string? Reason);
+    string? Reason,
+    string? AdjudicatorId = null);
 
 /// <summary>Portable snapshot of an in-memory event journal.</summary>
 public sealed record SceneSessionEventJournalSnapshot(
@@ -107,14 +109,15 @@ public sealed class SceneSessionEventJournal
         return Append(new SceneSessionEventDraft(
             SceneSessionEventType.AdjudicationRecorded,
             source,
-            intent.AdjudicatorId,
+            intent.ActorId,
             occurredAtUtc,
             intent.ExpectedRevision,
             result.CurrentRevision,
             intent.Id,
             decisionAuthority,
             intent.Status.ToString(),
-            intent.DecisionReason));
+            intent.DecisionReason,
+            intent.AdjudicatorId));
     }
 
     /// <summary>Appends one event, assigning its stable identity and next sequence.</summary>
@@ -126,7 +129,7 @@ public sealed class SceneSessionEventJournal
             Guid.NewGuid(), SessionId, LastSequence + 1, draft.Type, draft.Source,
             draft.ActorId, draft.OccurredAtUtc, draft.ObservedRevision,
             draft.ResultingRevision, draft.IntentId, draft.DecisionAuthority,
-            draft.Outcome, draft.Reason);
+            draft.Outcome, draft.Reason, draft.AdjudicatorId);
         _eventIds.Add(entry.EventId);
         _events.Add(entry);
         return entry;
@@ -156,7 +159,7 @@ public sealed class SceneSessionEventJournal
             ValidateDraft(new SceneSessionEventDraft(
                 entry.Type, entry.Source, entry.ActorId, entry.OccurredAtUtc,
                 entry.ObservedRevision, entry.ResultingRevision, entry.IntentId,
-                entry.DecisionAuthority, entry.Outcome, entry.Reason));
+                entry.DecisionAuthority, entry.Outcome, entry.Reason, entry.AdjudicatorId));
             journal._events.Add(entry);
             expectedSequence++;
         }
@@ -181,5 +184,9 @@ public sealed class SceneSessionEventJournal
             throw new ArgumentException("Decision authority must be explicit; use 'none' when no decision was made.", nameof(draft));
         if (string.IsNullOrWhiteSpace(draft.Outcome))
             throw new ArgumentException("Event outcome is required.", nameof(draft));
+        if (draft.Type == SceneSessionEventType.ProposalRecorded && draft.AdjudicatorId is not null)
+            throw new ArgumentException("A proposal event cannot identify an adjudicator.", nameof(draft));
+        if (draft.AdjudicatorId is not null && string.IsNullOrWhiteSpace(draft.AdjudicatorId))
+            throw new ArgumentException("Adjudicator identity cannot be blank.", nameof(draft));
     }
 }
