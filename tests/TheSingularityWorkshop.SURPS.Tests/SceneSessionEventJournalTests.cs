@@ -36,7 +36,8 @@ public sealed class SceneSessionEventJournalTests
             DateTimeOffset.Parse("2026-12-08T01:00:01Z"), "human-referee");
 
         Assert.Equal(SceneSessionEventType.AdjudicationRecorded, decisionEvent.Type);
-        Assert.Equal("referee", decisionEvent.ActorId);
+        Assert.Equal("player", decisionEvent.ActorId);
+        Assert.Equal("referee", decisionEvent.AdjudicatorId);
         Assert.Equal(intentId, decisionEvent.IntentId);
         Assert.Equal("Committed", decisionEvent.Outcome);
         Assert.Equal("human-referee", decisionEvent.DecisionAuthority);
@@ -90,6 +91,7 @@ public sealed class SceneSessionEventJournalTests
         Assert.Equal(2, journal.LastSequence);
         Assert.Equal(2, journal.Events.Count);
         Assert.Equal("human-referee", decided.DecisionAuthority);
+        Assert.Null(proposed.AdjudicatorId);
     }
 
     [Fact]
