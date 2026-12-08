@@ -1,3 +1,4 @@
+using System.Text.Json;
 using TheSingularityWorkshop.SURPS.Core;
 using Xunit;
 
@@ -189,6 +190,45 @@ public sealed class SceneSessionTests
         Assert.Throws<ArgumentException>(() => new SceneSession(
             [new SceneEntity("world", "World", "world", new HashSet<string>(), false), new SceneEntity("closed", "Closed book", "world", new HashSet<string>(), true, false, 2, 2)],
             [actor], actions));
+    }
+
+
+    [Fact]
+    public void SnapshotRoundTripPreservesSessionIdentityRevisionAndPendingIntentForResume()
+    {
+        var original = CreateSession();
+        var sessionId = original.SessionId;
+        var intentId = Guid.NewGuid();
+        var pending = original.Propose(intentId, "player", "knife", "take", original.Revision, "inventory").Intent;
+        Assert.Equal(IntentStatus.PendingAdjudication, pending.Status);
+
+        var json = JsonSerializer.Serialize(original.CaptureSnapshot());
+        var restoredSnapshot = JsonSerializer.Deserialize<SceneSessionSnapshot>(json);
+        Assert.NotNull(restoredSnapshot);
+        var resumed = SceneSession.Restore(restoredSnapshot!);
+
+        Assert.Equal(sessionId, resumed.SessionId);
+        Assert.Equal(original.Revision, resumed.Revision);
+        Assert.Equal(pending, Assert.Single(resumed.Intents));
+        Assert.Equal("counter", resumed.Observe("player").Entities.Single(x => x.Id == "knife").ParentId);
+
+        var result = resumed.Adjudicate(intentId, true, "referee", "The player can reach and lift the knife.");
+        Assert.Equal(IntentStatus.Committed, result.Intent.Status);
+        Assert.Equal(sessionId, resumed.SessionId);
+        Assert.Equal(1, resumed.Revision);
+        Assert.Equal("knife", resumed.Observe("player").Entities.Single(x => x.Id == "knife").Id);
+        Assert.Equal("counter", original.Observe("player").Entities.Single(x => x.Id == "knife").ParentId);
+    }
+
+    [Fact]
+    public void SnapshotRestoreRejectsDuplicateIntentIdentities()
+    {
+        var session = CreateSession();
+        var intentId = Guid.NewGuid();
+        var intent = session.Propose(intentId, "player", "knife", "take", 0, "inventory").Intent;
+        var snapshot = session.CaptureSnapshot() with { Intents = [intent, intent] };
+
+        Assert.Throws<ArgumentException>(() => SceneSession.Restore(snapshot));
     }
 
 }
