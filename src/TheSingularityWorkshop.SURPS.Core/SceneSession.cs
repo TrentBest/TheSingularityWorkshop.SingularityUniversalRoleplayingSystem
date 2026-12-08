@@ -57,9 +57,17 @@ public sealed class SceneSession
     public SceneSessionSnapshot CaptureSnapshot() => new(
         SessionId,
         Revision,
-        _entities.Values.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray(),
-        _actors.Values.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray(),
-        _actions.Values.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray(),
+        _entities.Values.OrderBy(x => x.Id, StringComparer.Ordinal)
+            .Select(x => new SceneSessionSnapshotEntity(x.Id, x.Name, x.ParentId,
+                x.AvailableActionIds.Order(StringComparer.Ordinal).ToArray(), x.IsPlayerVisible, x.IsOpen, x.CurrentPage, x.PageCount))
+            .ToArray(),
+        _actors.Values.OrderBy(x => x.Id, StringComparer.Ordinal)
+            .Select(x => new SceneSessionSnapshotActor(x.Id, x.InventoryContainerId,
+                x.Capabilities.Order(StringComparer.Ordinal).ToArray()))
+            .ToArray(),
+        _actions.Values.OrderBy(x => x.Id, StringComparer.Ordinal)
+            .Select(x => new SceneSessionSnapshotAction(x.Id, x.RequiredCapability, x.RequiresReferee))
+            .ToArray(),
         _intents.Values.OrderBy(x => x.Id).ToArray());
 
     /// <summary>Restores a validated aggregate snapshot without changing its identity or revision.</summary>
@@ -72,7 +80,13 @@ public sealed class SceneSession
         ArgumentNullException.ThrowIfNull(snapshot.Actions);
         ArgumentNullException.ThrowIfNull(snapshot.Intents);
 
-        var session = new SceneSession(snapshot.Entities, snapshot.Actors, snapshot.Actions, snapshot.Revision, snapshot.SessionId);
+        var entities = snapshot.Entities.Select(x => new SceneEntity(
+            x.Id, x.Name, x.ParentId, (x.AvailableActionIds ?? []).ToHashSet(StringComparer.Ordinal),
+            x.IsPlayerVisible, x.IsOpen, x.CurrentPage, x.PageCount));
+        var actors = snapshot.Actors.Select(x => new SceneActor(
+            x.Id, x.InventoryContainerId, (x.Capabilities ?? []).ToHashSet(StringComparer.Ordinal)));
+        var actions = snapshot.Actions.Select(x => new SceneAction(x.Id, x.RequiredCapability, x.RequiresReferee));
+        var session = new SceneSession(entities, actors, actions, snapshot.Revision, snapshot.SessionId);
         foreach (var intent in snapshot.Intents)
         {
             if (intent.Id == Guid.Empty) throw new ArgumentException("Snapshot intent identity must be non-empty.", nameof(snapshot));
