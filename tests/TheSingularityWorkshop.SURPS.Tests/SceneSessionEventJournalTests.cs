@@ -49,18 +49,22 @@ public sealed class SceneSessionEventJournalTests
     public void ResultAdaptersRejectTheWrongLifecycleStage()
     {
         var session = new SceneSession(
-            [new SceneEntity("world", "World", "world", new HashSet<string> { "wait" })],
-            [new SceneActor("player", "world", new HashSet<string>())],
+            [
+                new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+                new SceneEntity("room", "Room", "world", new HashSet<string> { "wait" }),
+                new SceneEntity("inventory", "Inventory", "room", new HashSet<string>(), false)
+            ],
+            [new SceneActor("player", "inventory", new HashSet<string>())],
             [new SceneAction("wait", "")]);
         var journal = new SceneSessionEventJournal(session.SessionId);
-        var pending = session.Propose(Guid.NewGuid(), "player", "world", "wait", 0);
+        var pending = session.Propose(Guid.NewGuid(), "player", "room", "wait", 0);
 
         Assert.Throws<ArgumentException>(() => journal.AppendAdjudication(
             pending, "host", DateTimeOffset.UtcNow, "human-referee"));
         var decided = session.Adjudicate(pending.Intent.Id, false, "referee", "Not permitted.");
         Assert.Throws<ArgumentException>(() => journal.AppendProposal(
             decided, "host", DateTimeOffset.UtcNow));
-        Assert.Single(journal.Events);
+        Assert.Empty(journal.Events);
     }
 
     [Fact]
