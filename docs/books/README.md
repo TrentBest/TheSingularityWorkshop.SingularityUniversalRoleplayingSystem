@@ -69,4 +69,4 @@ The books should emerge from a validated shared ontology. We should not prematur
 
 ## Reading experience
 
-[Open CORE Spying in the Reading Room](reader.html) to browse the authored source as a two-page spread. The current browser prototype supports pointer/touch swipes, keyboard arrows, and explicit page controls. See the [immersive book and reading contract](../immersive-book-reading-contract.md) for the intended FPS shop, tracked-hand gesture boundary, and implementation gates.
+[Open CORE Spying in the Reading Room](reader.html) to browse the authored source as a two-page spread. The reader is configured by the [versioned projection manifest](core-spying.reader.json), which identifies the book edition and canonical Markdown source. The current browser prototype supports pointer/touch swipes, keyboard arrows, and explicit page controls. See the [immersive book and reading contract](../immersive-book-reading-contract.md) for the intended FPS shop, tracked-hand gesture boundary, and implementation gates.
