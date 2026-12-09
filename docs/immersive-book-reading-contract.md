@@ -41,7 +41,7 @@ A readable edition needs:
 
 The authored source remains authoritative. A generated reader projection may paginate content for a display size, but generated page boundaries are presentation layout, not new semantic content identities. A future print/digital fixed-layout edition may provide explicit page IDs and page boundaries.
 
-The first browser reader loads `docs/books/core-spying.md` directly. It arranges source paragraphs into a responsive two-page reading spread. It does not yet consume a versioned page manifest, resolve arbitrary book descriptors, or provide bookmarks, annotations, or durable reading progress.
+The first browser reader now loads `docs/books/core-spying.reader.json`, a versioned, descriptor-linked projection manifest that identifies the CORE Spying book ID, edition, authored Markdown source path, source blob SHA, and two-page presentation policy. The reader validates the manifest's supported identity/version shape before loading the declared source. Its current pagination remains a simple presentation projection that groups authored Markdown blocks into two-page spreads; it does not yet preserve semantic section anchors as navigable page identities, verify the source blob SHA in-browser, resolve arbitrary book descriptors, or provide bookmarks, annotations, or durable reading progress. Generated page boundaries are not canonical book content.
 
 ## Semantic interaction contract
 
@@ -105,7 +105,7 @@ This aligns with StoryBuilder's [Ecosystem Narrative Charter](https://github.com
 - [x] Scene proof can open/close a page-bearing book and turn an adjacent two-page spread under revision control.
 - [x] Browser reader can load CORE Spying and swipe/drag through generated two-page spreads.
 - [ ] Replace hard-coded scene action strings with domain-owned action definitions and declarative preconditions/consequences.
-- [ ] Add a versioned, descriptor-linked reader projection/page manifest for all readable books.
+- [x] Add the first versioned, book-identity-linked CORE Spying reader projection manifest; expand registry-driven discovery and validation across all readable books.\n- [ ] Preserve authored section identities as navigable reader anchors and verify source provenance during build/CI.
 - [ ] Validate all book descriptors and reader projections in CI, including missing source, invalid section identity, and provenance mismatch.
 - [ ] Add durable reading progress/bookmarks only through a trusted host and explicit persistence contract.
 - [ ] Connect the FPS shop to the authoritative scene session, with stable shelf/book identities and a real held-object relationship.
