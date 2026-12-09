@@ -10,7 +10,7 @@ SURPS sourcebooks are living, human-readable knowledge collections. Each book ex
 
 A setting-neutral, tabletop-playable foundation for secrecy, observation, evidence, infiltration, influence, counterintelligence, exposure, and consequences. First playtest draft; two six-sided dice and paper are sufficient.
 
-[Read CORE Spying](core-spying.md) · [Printable play sheets](core-spying-play-sheets.md) · [Book descriptor](core-spying.book.json) · [Structured book contribution](../../.surps/contributions/core-spying.json)
+[Read CORE Spying](core-spying.md) · [Printable play sheets](core-spying-play-sheets.md) · [Book descriptor](core-spying.book.json) · [Open in the Reading Room](reader.html) · [Structured book contribution](../../.surps/contributions/core-spying.json)
 
 ## Available domain books
 
@@ -66,3 +66,7 @@ These remain working titles and scopes, not finalized commitments:
 6. **The Living Atlas** — worked examples, bestiary entries, locations, factions, and world-building patterns.
 
 The books should emerge from a validated shared ontology. We should not prematurely write a large rule system and then force the ecosystem to conform to it.
+
+## Reading experience
+
+[Open CORE Spying in the Reading Room](reader.html) to browse the authored source as a two-page spread. The current browser prototype supports pointer/touch swipes, keyboard arrows, and explicit page controls. See the [immersive book and reading contract](../immersive-book-reading-contract.md) for the intended FPS shop, tracked-hand gesture boundary, and implementation gates.
