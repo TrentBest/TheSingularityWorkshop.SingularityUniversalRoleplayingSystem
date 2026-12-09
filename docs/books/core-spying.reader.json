@@ -10,11 +10,15 @@
     "authority": "authored-markdown"
   },
   "projection": {
-    "mode": "flow",
+    "mode": "markdown-blocks",
     "spreadPages": 2,
-    "targetWordsPerPage": 320,
-    "preserveHeadingBoundaries": true
+    "blocksPerPage": 2,
+    "preserveHeadingBoundaries": false
   },
   "status": "playtest",
-  "notes": "Generated page boundaries are presentation layout only; section headings remain authored navigation anchors."
+  "notes": "Generated spreads are presentation layout only. Authored Markdown and its headings remain authoritative; this prototype groups two Markdown blocks per page and does not yet expose semantic section navigation.",
+  "bookDescriptor": {
+    "path": "core-spying.book.json",
+    "blobSha": "ba21a1bad429f99e695245868929a5976e3db8da"
+  }
 }
