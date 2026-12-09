@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130e">
+<meta name="description" content="Open a SURPS sourcebook and turn through its content with a page-swipe interaction prototype.">
+<title>The Reading Room · SURPS</title>
+<style>
+:root{color-scheme:dark;--ink:#2d261d;--paper:#f1e6ca;--edge:#b99b68;--gold:#d7b36e;--night:#111712;--muted:#c9bea8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#40503b,#111712 65%);color:#f5eddd;font:16px/1.5 Georgia,serif}
+a{color:#b9e5d0}.shell{width:min(1180px,calc(100% - 28px));margin:auto;padding:22px 0 40px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #8b714b;padding-bottom:14px}
+.eyebrow{font:800 .7rem system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2rem,5vw,4rem);line-height:1;margin:20px 0 8px}.lede{color:var(--muted);max-width:760px}
+.reading-room{margin:24px auto 16px;max-width:1000px}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:540px;background:#3a291a;border:10px solid #4d321c;border-radius:12px;box-shadow:0 25px 70px #000a, inset 0 0 0 2px #b28a52;perspective:1600px;touch-action:pan-y;user-select:none}
+.page{position:relative;padding:clamp(22px,4vw,54px);background:linear-gradient(90deg,#e0d2ae,#f6edda 9%,var(--paper) 100%);color:var(--ink);min-width:0;overflow:hidden}
+.page:first-child{border-right:1px solid #c5b48f;box-shadow:inset -12px 0 18px #6d55301c}
+.page:last-child{background:linear-gradient(90deg,#e6d9b9,#f6edda 10%,#eee1c1);box-shadow:inset 12px 0 18px #6d55301c}
+.page h2{font-size:clamp(1.1rem,2vw,1.65rem);line-height:1.15;margin:0 0 18px}
+.page p{font-size:clamp(.92rem,1.3vw,1.05rem);line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.page-number{position:absolute;bottom:18px;left:0;right:0;text-align:center;font: .7rem system-ui;color:#806e4e}
+.spine{position:absolute;z-index:2;top:0;bottom:0;left:50%;width:18px;transform:translateX(-50%);background:linear-gradient(90deg,#63411f,#281a10 45%,#8c6439 75%,#432916);box-shadow:0 0 14px #0006}
+.book.turn-next .page:last-child{animation:turnNext .48s ease-in both;transform-origin:left center}
+.book.turn-prev .page:first-child{animation:turnPrev .48s ease-in both;transform-origin:right center}
+@keyframes turnNext{to{transform:rotateY(-18deg);filter:brightness(.8)}}
+@keyframes turnPrev{to{transform:rotateY(18deg);filter:brightness(.8)}}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+button{border:1px solid #c7a46b;background:#72532b;color:#fff3d8;border-radius:999px;padding:10px 18px;font:700 .8rem system-ui;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.counter{font: .8rem system-ui;color:var(--muted);min-width:120px;text-align:center}
+.hint,.status{font: .78rem/1.6 system-ui;color:var(--muted);text-align:center}
+.status{color:#a8e5c8;min-height:1.5em}
+@media(max-width:680px){.book{min-height:470px;border-width:7px}.page{padding:18px 15px}.page p{font-size:.86rem;line-height:1.6}.spine{width:10px}}
+@media(prefers-reduced-motion:reduce){.book.turn-next .page:last-child,.book.turn-prev .page:first-child{animation:none}}
+</style>
+</head>
+<body><main class="shell">
+<header><div><div class="eyebrow">SURPS · The Reading Room</div><strong>Sourcebook preview</strong></div><nav><a href="../game-store.html">Return to the shop</a> · <a href="../index.html">SURPS home</a></nav></header>
+<h1>Open the book.</h1>
+<p class="lede">A first reading interaction: the sourcebook is opened into a two-page spread. Swipe or drag across the pages to turn them, or use the controls and keyboard. The text is loaded from the repository's authored Markdown source.</p>
+<section class="reading-room" aria-label="Interactive sourcebook reader">
+<div class="book" id="book" tabindex="0" aria-label="Book pages. Use left and right arrow keys to turn pages.">
+<article class="page" id="left"><div class="eyebrow">The Singularity Workshop</div><h2>Loading sourcebook…</h2><p id="leftText">Preparing the reading room.</p><div class="page-number" id="leftNumber">—</div></article>
+<article class="page" id="right"><h2> </h2><p id="rightText"></p><div class="page-number" id="rightNumber">—</div></article><div class="spine" aria-hidden="true"></div>
+</div>
+<div class="controls"><button id="previous" disabled>Previous spread</button><span class="counter" id="counter">Loading…</span><button id="next" disabled>Next spread</button></div>
+<p class="hint">Gesture prototype: drag or swipe left/right across the open book. Keyboard: ← / →. The current input is pointer/touch—not tracked hand gestures.</p>
+<p class="status" id="status" role="status" aria-live="polite">Loading CORE Spying…</p>
+</section>
+</main>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),book=$("book");let pages=[],spread=0,startX=null,turning=false;
+function clean(s){return s.replace(/!\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1").replace(/`(.*?)`/g,"$1").replace(/^>\s?/gm,"").trim()}
+function parse(md){const blocks=md.replace(/\r/g,"").split(/\n\s*\n/).map(x=>clean(x)).filter(Boolean);const result=[];for(let i=0;i<blocks.length;i+=2)result.push(blocks.slice(i,i+2));return result.length?result:[["This sourcebook has no readable content yet."]]}
+function render(){const left=pages[spread*2]||[],right=pages[spread*2+1]||[];$("left").querySelector("h2").textContent=left[0]?.split("\n")[0]||" ";$("leftText").textContent=left.slice(1).join("\n\n");$("right").querySelector("h2").textContent=right[0]?.split("\n")[0]||" ";$("rightText").textContent=right.slice(1).join("\n\n");$("leftNumber").textContent=String(spread*2+1);$("rightNumber").textContent=right.length?String(spread*2+2):"";$("counter").textContent="Spread "+(spread+1)+" / "+Math.ceil(pages.length/2);$("previous").disabled=spread===0;$("next").disabled=(spread+1)*2>=pages.length}
+function turn(delta){if(turning)return;const next=spread+delta;if(next<0||next*2>=pages.length)return;turning=true;book.classList.remove("turn-next","turn-prev");void book.offsetWidth;book.classList.add(delta>0?"turn-next":"turn-prev");window.setTimeout(()=>{spread=next;render();book.classList.remove("turn-next","turn-prev");turning=false;$("status").textContent=delta>0?"Turned to the next spread.":"Turned to the previous spread.";},480)}
+book.addEventListener("pointerdown",e=>{startX=e.clientX;try{book.setPointerCapture(e.pointerId)}catch{}});
+book.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX;startX=null;if(Math.abs(dx)>48)turn(dx<0?1:-1)});
+book.addEventListener("pointercancel",()=>startX=null);
+book.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();turn(1)}if(e.key==="ArrowLeft"){e.preventDefault();turn(-1)}});
+$("previous").addEventListener("click",()=>turn(-1));$("next").addEventListener("click",()=>turn(1));
+fetch("core-spying.md").then(r=>{if(!r.ok)throw Error("Sourcebook text could not be loaded.");return r.text()}).then(md=>{pages=parse(md);spread=0;render();$("status").textContent="CORE Spying loaded from its authored source. "+pages.length+" content blocks arranged into "+Math.ceil(pages.length/2)+" spreads.";}).catch(e=>{$("status").textContent=e.message;$("counter").textContent="Unavailable";});
+})();
+</script></body></html>
