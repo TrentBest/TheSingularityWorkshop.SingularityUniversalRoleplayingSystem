@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "SURPS.BookReaderProjection",
+  "bookId": "surps.core.spying",
+  "edition": "0.1.0",
+  "title": "CORE Spying",
+  "source": {
+    "path": "core-spying.md",
+    "blobSha": "54f3395da0320a9c24fc66b3960f38d7f13d7d6d",
+    "authority": "authored-markdown"
+  },
+  "projection": {
+    "mode": "flow",
+    "spreadPages": 2,
+    "targetWordsPerPage": 320,
+    "preserveHeadingBoundaries": true
+  },
+  "status": "playtest",
+  "notes": "Generated page boundaries are presentation layout only; section headings remain authored navigation anchors."
+}
