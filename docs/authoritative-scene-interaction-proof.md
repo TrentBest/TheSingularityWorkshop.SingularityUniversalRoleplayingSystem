@@ -8,7 +8,7 @@ This proof demonstrates a small, explicit SURPS-owned scene authority. It is not
 
 \`SceneSession\` owns stable scene identity, participant capabilities, visible scene projection, revision-checked interaction proposals, adjudication outcomes, and the resulting in-memory scene mutation. The renderer observes a projection and submits semantic intent; it does not mutate scene state.
 
-The current lifecycle demonstrates object take/place and book open/close/paired-page-turn. A proposal does not mutate state. A decision is applied only when the intent is still pending and its expected revision matches the current scene revision. Invalid, unauthorized, stale, and cycle-forming operations fail closed.
+The current lifecycle demonstrates object take/place and book open/close/paired-page-turn. Each `SceneAction` declares a SURPS-owned `SceneActionEffect`; the action ID is an opaque semantic routing identity, not a behavior switch. `SceneSession.Propose` validates the declared effect's required destination/page data and current entity state, while `Adjudicate` applies that effect only when the intent remains pending and its expected revision matches the current scene revision. Invalid, unauthorized, stale, and cycle-forming operations fail closed. The effect is captured and restored with the scene snapshot; older snapshots that omit it restore as `None` rather than acquiring an inferred consequence.
 
 ## Pause and resume
 
