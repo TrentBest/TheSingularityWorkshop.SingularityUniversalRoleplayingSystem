@@ -12,7 +12,7 @@ public sealed record SceneSessionSnapshotEntity(
 public sealed record SceneSessionSnapshotActor(
     string Id, string InventoryContainerId, string[] Capabilities);
 
-public sealed record SceneSessionSnapshotAction(string Id, string RequiredCapability, bool RequiresReferee);
+public sealed record SceneSessionSnapshotAction(string Id, string RequiredCapability, bool RequiresReferee, SceneActionEffect Effect = SceneActionEffect.None);
 
 public sealed record SceneSessionSnapshot(
     Guid SessionId,
