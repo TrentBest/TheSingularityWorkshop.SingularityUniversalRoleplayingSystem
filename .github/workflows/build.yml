@@ -6,6 +6,7 @@ on:
     paths:
       - "src/**"
       - "tests/**"
+      - "samples/SurpsBookLifecycleProof/**"
       - "docs/books/**"
       - "docs/rulebook-backlog/**"
       - "docs/repository-participation.md"
