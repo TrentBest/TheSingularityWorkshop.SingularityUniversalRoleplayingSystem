@@ -54,7 +54,7 @@ The current scene proof already models an openable book with a paired-page index
 - `book.close` — propose closing an open book;
 - `book.return` — propose placing the same book back onto a valid shelf/surface.
 
-The scene aggregate now resolves consequences from explicit SURPS-owned `SceneActionEffect` declarations rather than comparing action IDs. `book.take`, `book.return`, `book.open`, `book.close`, and `book.turn-page` are example semantic IDs; each action's declared effect governs its precondition checks and committed mutation. An application can choose a different action ID without changing the domain consequence. Effects are included in `SceneSessionSnapshot`; snapshots that predate the field default to `None`, so restoring an older snapshot cannot silently introduce a state-changing effect.
+The scene aggregate now resolves consequences from explicit SURPS-owned `SceneActionEffect` declarations rather than comparing action IDs. `book.take`, `book.return`, `book.open`, `book.close`, and `book.turn-page` are example semantic IDs; each action's declared effect governs its precondition checks and committed mutation. An application can choose a different action ID without changing the domain consequence. Effects are included in `SceneSessionSnapshot`; snapshots that predate the field default to `None`, so restoring an older snapshot cannot silently introduce a state-changing effect. The [executable book lifecycle proof](book-lifecycle-proof.md) now runs the canonical CORE Spying descriptor through inspect, take, open, adjacent spread turns, close, and return using the actual C# aggregate, and the Pages build emits its deterministic trace.
 
 A semantic page-turn intent must identify the book entity, actor, expected scene revision, and direction/delta. It must not contain renderer transforms, pixel positions, controller coordinates, or a claim that a gesture itself authorizes the change. A valid proposal is adjudicated under the session's current authority and then changes the reading spread. Rejected or stale proposals leave the book unchanged.
 
@@ -105,6 +105,7 @@ This aligns with StoryBuilder's [Ecosystem Narrative Charter](https://github.com
 - [x] Scene proof can open/close a page-bearing book and turn an adjacent two-page spread under revision control.
 - [x] Browser reader can load CORE Spying and swipe/drag through generated two-page spreads.
 - [x] Replace action-ID string dispatch with domain-owned `SceneActionEffect` declarations; validate effect-specific preconditions before adjudication and apply the declared consequence only on an accepted current-revision intent. Snapshot capture/restore preserves the declared effect.
+- [x] Execute the canonical book lifecycle through `SceneSession` in a deterministic C# proof and publish the trace as a Pages build artifact.
 - [x] Add the first versioned, book-identity-linked CORE Spying reader projection manifest; expand registry-driven discovery and validation across all readable books.
 - [ ] Preserve authored section identities as navigable reader anchors and verify source provenance during build/CI.
 - [ ] Validate all book descriptors and reader projections in CI, including missing source, invalid section identity, and provenance mismatch.
