@@ -54,7 +54,7 @@ The current scene proof already models an openable book with a paired-page index
 - `book.close` — propose closing an open book;
 - `book.return` — propose placing the same book back onto a valid shelf/surface.
 
-The existing in-memory proof currently uses the action IDs `take`, `place`, `open`, `close`, and `turn-page`; the names above are the intended namespaced vocabulary, not a claim that the API has already migrated. Its action-specific behavior is still hard-coded in `SceneSession` and is a known generalization gate.
+The scene aggregate now resolves consequences from explicit SURPS-owned `SceneActionEffect` declarations rather than comparing action IDs. `book.take`, `book.return`, `book.open`, `book.close`, and `book.turn-page` are example semantic IDs; each action's declared effect governs its precondition checks and committed mutation. An application can choose a different action ID without changing the domain consequence. Effects are included in `SceneSessionSnapshot`; snapshots that predate the field default to `None`, so restoring an older snapshot cannot silently introduce a state-changing effect.
 
 A semantic page-turn intent must identify the book entity, actor, expected scene revision, and direction/delta. It must not contain renderer transforms, pixel positions, controller coordinates, or a claim that a gesture itself authorizes the change. A valid proposal is adjudicated under the session's current authority and then changes the reading spread. Rejected or stale proposals leave the book unchanged.
 
@@ -104,7 +104,7 @@ This aligns with StoryBuilder's [Ecosystem Narrative Charter](https://github.com
 - [x] Stable book descriptor and sourcebook Markdown already exist for CORE Spying.
 - [x] Scene proof can open/close a page-bearing book and turn an adjacent two-page spread under revision control.
 - [x] Browser reader can load CORE Spying and swipe/drag through generated two-page spreads.
-- [ ] Replace hard-coded scene action strings with domain-owned action definitions and declarative preconditions/consequences.
+- [x] Replace action-ID string dispatch with domain-owned `SceneActionEffect` declarations; validate effect-specific preconditions before adjudication and apply the declared consequence only on an accepted current-revision intent. Snapshot capture/restore preserves the declared effect.
 - [x] Add the first versioned, book-identity-linked CORE Spying reader projection manifest; expand registry-driven discovery and validation across all readable books.
 - [ ] Preserve authored section identities as navigable reader anchors and verify source provenance during build/CI.
 - [ ] Validate all book descriptors and reader projections in CI, including missing source, invalid section identity, and provenance mismatch.
