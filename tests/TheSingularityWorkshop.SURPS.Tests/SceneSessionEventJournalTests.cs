@@ -17,10 +17,10 @@ public sealed class SceneSessionEventJournalTests
                 new SceneEntity("token", "Token", "room", new HashSet<string> { "take" })
             ],
             [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
-            [new SceneAction("take", "manipulate")]);
+            [new SceneAction("inventory.acquire", "manipulate", Effect: SceneActionEffect.TakeIntoInventory)]);
         var journal = new SceneSessionEventJournal(session.SessionId);
         var intentId = Guid.NewGuid();
-        var proposed = session.Propose(intentId, "player", "token", "take", session.Revision, "inventory");
+        var proposed = session.Propose(intentId, "player", "token", "inventory.acquire", session.Revision, "inventory");
         var proposalEvent = journal.AppendProposal(proposed, "fsm-userio", DateTimeOffset.Parse("2026-12-08T01:00:00Z"));
 
         Assert.Equal(SceneSessionEventType.ProposalRecorded, proposalEvent.Type);
