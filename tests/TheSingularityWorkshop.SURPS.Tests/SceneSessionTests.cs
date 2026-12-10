@@ -15,7 +15,7 @@ public sealed class SceneSessionTests
             new SceneEntity("knife", "Knife", "counter", new HashSet<string> { "inspect", "take" })
         ],
         [new SceneActor("player", "inventory", new HashSet<string> { "manipulate", "read" })],
-        [new SceneAction("inspect", "", true), new SceneAction("take", "manipulate", true)]);
+        [new SceneAction("inspect", "", true), new SceneAction("take", "manipulate", true, SceneActionEffect.TakeIntoInventory)]);
 
 
     [Fact]
@@ -92,7 +92,7 @@ public sealed class SceneSessionTests
                 new SceneEntity("inventory", "Inventory", "room", new HashSet<string>(), false)
             ],
             [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
-            [new SceneAction("take", "manipulate")]);
+            [new SceneAction("take", "manipulate", Effect: SceneActionEffect.TakeIntoInventory)]);
 
         var proposal = session.Propose(Guid.NewGuid(), "player", "room", "take", 0, "inventory").Intent;
         Assert.Equal(IntentStatus.PendingAdjudication, proposal.Status);
@@ -111,7 +111,7 @@ public sealed class SceneSessionTests
         var session = new SceneSession(
             [new SceneEntity("room", "Room", "room", new HashSet<string> { "take" })],
             [new SceneActor("visitor", "room", new HashSet<string>())],
-            [new SceneAction("take", "manipulate")]);
+            [new SceneAction("take", "manipulate", Effect: SceneActionEffect.TakeIntoInventory)]);
         var result = session.Propose(Guid.NewGuid(), "visitor", "room", "take", 0, "room");
         Assert.Equal(IntentStatus.Rejected, result.Intent.Status);
         Assert.Equal(0, session.Revision);
@@ -120,7 +120,15 @@ public sealed class SceneSessionTests
     [Fact]
     public void BookLifecycleSupportsTakePlaceOpenAndPairedPageTurning()
     {
-        var bookActions = new HashSet<string> { "take", "place", "open", "close", "turn-page" };
+        var bookActionDefinitions = new[]
+        {
+            new SceneAction("book.take", "manipulate", Effect: SceneActionEffect.TakeIntoInventory),
+            new SceneAction("book.return", "manipulate", Effect: SceneActionEffect.PlaceAtDestination),
+            new SceneAction("book.open", "read", Effect: SceneActionEffect.OpenBook),
+            new SceneAction("book.close", "read", Effect: SceneActionEffect.CloseBook),
+            new SceneAction("book.turn-page", "read", Effect: SceneActionEffect.TurnBookSpread)
+        };
+        var bookActions = bookActionDefinitions.Select(action => action.Id).ToHashSet(StringComparer.Ordinal);
         var session = new SceneSession(
             [
                 new SceneEntity("world", "World", "world", new HashSet<string>(), false),
@@ -130,7 +138,7 @@ public sealed class SceneSessionTests
                 new SceneEntity("book", "SURPS Core Manual", "shelf", bookActions, true, false, 0, 10)
             ],
             [new SceneActor("player", "inventory", new HashSet<string> { "manipulate", "read" })],
-            bookActions.Select(id => new SceneAction(id, id == "open" || id == "close" || id == "turn-page" ? "read" : "manipulate")).ToArray());
+            bookActionDefinitions);
 
         IntentResult Commit(string action, string? destination = null, int? pageDelta = null)
         {
@@ -139,17 +147,17 @@ public sealed class SceneSessionTests
             return session.Adjudicate(proposal.Intent.Id, true, "referee", $"Approved {action}.");
         }
 
-        Assert.Equal(IntentStatus.Committed, Commit("take", "inventory").Intent.Status);
+        Assert.Equal(IntentStatus.Committed, Commit("book.take", "inventory").Intent.Status);
         Assert.Null(session.Observe("player").Entities.Single(x => x.Id == "book").ParentId);
-        Assert.Equal(IntentStatus.Committed, Commit("place", "table").Intent.Status);
+        Assert.Equal(IntentStatus.Committed, Commit("book.return", "table").Intent.Status);
         Assert.Equal("table", session.Observe("player").Entities.Single(x => x.Id == "book").ParentId);
-        Assert.Equal(IntentStatus.Committed, Commit("open").Intent.Status);
+        Assert.Equal(IntentStatus.Committed, Commit("book.open").Intent.Status);
         Assert.True(session.Observe("player").Entities.Single(x => x.Id == "book").IsOpen);
-        Assert.Equal(IntentStatus.Committed, Commit("turn-page", pageDelta: 2).Intent.Status);
+        Assert.Equal(IntentStatus.Committed, Commit("book.turn-page", pageDelta: 2).Intent.Status);
         Assert.Equal(2, session.Observe("player").Entities.Single(x => x.Id == "book").CurrentPage);
-        Assert.Equal(IntentStatus.Committed, Commit("turn-page", pageDelta: -2).Intent.Status);
+        Assert.Equal(IntentStatus.Committed, Commit("book.turn-page", pageDelta: -2).Intent.Status);
         Assert.Equal(0, session.Observe("player").Entities.Single(x => x.Id == "book").CurrentPage);
-        Assert.Equal(IntentStatus.Committed, Commit("close").Intent.Status);
+        Assert.Equal(IntentStatus.Committed, Commit("book.close").Intent.Status);
         Assert.False(session.Observe("player").Entities.Single(x => x.Id == "book").IsOpen);
         Assert.Equal(6, session.Revision);
     }
@@ -160,20 +168,20 @@ public sealed class SceneSessionTests
         var session = new SceneSession(
             [
                 new SceneEntity("world", "World", "world", new HashSet<string>(), false),
-                new SceneEntity("book", "Book", "world", new HashSet<string> { "open", "turn-page" }, true, false, 0, 2),
-                new SceneEntity("token", "Token", "world", new HashSet<string> { "open" })
+                new SceneEntity("book", "Book", "world", new HashSet<string> { "book.open", "book.turn-page" }, true, false, 0, 2),
+                new SceneEntity("token", "Token", "world", new HashSet<string> { "book.open" })
             ],
             [new SceneActor("player", "world", new HashSet<string> { "read" })],
-            [new SceneAction("open", "read"), new SceneAction("turn-page", "read")]);
+            [new SceneAction("book.open", "read", Effect: SceneActionEffect.OpenBook), new SceneAction("book.turn-page", "read", Effect: SceneActionEffect.TurnBookSpread)]);
 
-        var nonBook = session.Propose(Guid.NewGuid(), "player", "token", "open", session.Revision);
+        var nonBook = session.Propose(Guid.NewGuid(), "player", "token", "book.open", session.Revision);
         Assert.Equal(IntentStatus.Rejected, nonBook.Intent.Status);
-        var open = session.Propose(Guid.NewGuid(), "player", "book", "open", session.Revision);
+        var open = session.Propose(Guid.NewGuid(), "player", "book", "book.open", session.Revision);
         Assert.Equal(IntentStatus.PendingAdjudication, open.Intent.Status);
         session.Adjudicate(open.Intent.Id, true, "referee", "Open.");
-        var pastEnd = session.Propose(Guid.NewGuid(), "player", "book", "turn-page", session.Revision, pageDelta: 2);
+        var pastEnd = session.Propose(Guid.NewGuid(), "player", "book", "book.turn-page", session.Revision, pageDelta: 2);
         Assert.Equal(IntentStatus.Rejected, pastEnd.Intent.Status);
-        var wrongStride = session.Propose(Guid.NewGuid(), "player", "book", "turn-page", session.Revision, pageDelta: 1);
+        var wrongStride = session.Propose(Guid.NewGuid(), "player", "book", "book.turn-page", session.Revision, pageDelta: 1);
         Assert.Equal(IntentStatus.Rejected, wrongStride.Intent.Status);
         Assert.Equal(1, session.Revision);
     }
