@@ -105,7 +105,8 @@ This aligns with StoryBuilder's [Ecosystem Narrative Charter](https://github.com
 - [x] Scene proof can open/close a page-bearing book and turn an adjacent two-page spread under revision control.
 - [x] Browser reader can load CORE Spying and swipe/drag through generated two-page spreads.
 - [ ] Replace hard-coded scene action strings with domain-owned action definitions and declarative preconditions/consequences.
-- [x] Add the first versioned, book-identity-linked CORE Spying reader projection manifest; expand registry-driven discovery and validation across all readable books.\n- [ ] Preserve authored section identities as navigable reader anchors and verify source provenance during build/CI.
+- [x] Add the first versioned, book-identity-linked CORE Spying reader projection manifest; expand registry-driven discovery and validation across all readable books.
+- [ ] Preserve authored section identities as navigable reader anchors and verify source provenance during build/CI.
 - [ ] Validate all book descriptors and reader projections in CI, including missing source, invalid section identity, and provenance mismatch.
 - [ ] Add durable reading progress/bookmarks only through a trusted host and explicit persistence contract.
 - [ ] Connect the FPS shop to the authoritative scene session, with stable shelf/book identities and a real held-object relationship.
