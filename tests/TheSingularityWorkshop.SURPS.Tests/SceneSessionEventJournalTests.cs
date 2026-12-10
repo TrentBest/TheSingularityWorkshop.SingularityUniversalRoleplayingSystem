@@ -14,7 +14,7 @@ public sealed class SceneSessionEventJournalTests
                 new SceneEntity("world", "World", "world", new HashSet<string>(), false),
                 new SceneEntity("room", "Room", "world", new HashSet<string>()),
                 new SceneEntity("inventory", "Inventory", "room", new HashSet<string>(), false),
-                new SceneEntity("token", "Token", "room", new HashSet<string> { "take" })
+                new SceneEntity("token", "Token", "room", new HashSet<string> { "inventory.acquire" })
             ],
             [new SceneActor("player", "inventory", new HashSet<string> { "manipulate" })],
             [new SceneAction("inventory.acquire", "manipulate", Effect: SceneActionEffect.TakeIntoInventory)]);
