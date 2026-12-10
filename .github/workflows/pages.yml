@@ -12,6 +12,7 @@ on:
       - 'tests/python/test_game_shop.py'
       - 'tests/python/test_catalogue_scene_proof.py'
       - 'samples/SurpsCatalogueSceneProof/**'
+      - 'samples/SurpsBookLifecycleProof/**'
       - 'src/TheSingularityWorkshop.SURPS.Core/**'
       - 'tests/TheSingularityWorkshop.SURPS.Tests/**'
       - 'scripts/generate_surps_game_shop_catalog.py'
@@ -149,6 +150,8 @@ jobs:
           WorkshopUseRepositorySources: "true"
           WorkshopSourceRoot: ${{ github.workspace }}/dependencies
         run: dotnet run --project samples/SurpsCatalogueSceneProof/SurpsCatalogueSceneProof.csproj --configuration Release -- docs/assets/generated/surps-catalogue-shop.svg
+      - name: Generate deterministic SURPS book lifecycle trace from SceneSession
+        run: dotnet run --project samples/SurpsBookLifecycleProof/SurpsBookLifecycleProof.csproj --configuration Release -- docs/assets/generated/surps-book-lifecycle-trace.json
       - name: Stage public schemas for the documentation site
         run: |
           mkdir -p docs/schemas
