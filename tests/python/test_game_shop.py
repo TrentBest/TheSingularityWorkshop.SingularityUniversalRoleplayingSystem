@@ -79,4 +79,18 @@ class GameShopTests(unittest.TestCase):
         self.assertNotIn(r"\n",page)
         self.assertIn('href="game-store-opening.html"',page)
         self.assertIn('href="game-store.html"',page)
+
+    def test_singularity_games_shop_vision_is_linked_and_truthful(self):
+        contract=(ROOT/"docs"/"singularity-games-shop-experience.md").read_text(encoding="utf-8")
+        for token in ("first-person view positioned just inside the shop entrance", "Digital miniatures", "Terrain kits", "Optional 3D-printing capability", "MyVR", "digital worlds", "does not change those maturity claims"):
+            self.assertIn(token,contract)
+        page=PAGE.read_text(encoding="utf-8")
+        self.assertIn("Singularity Games Shop",page)
+        self.assertIn("optional where asset rights permit",page)
+        self.assertIn('href="singularity-games-shop-experience.md"',page)
+        brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
+        self.assertIn("Destination beyond the current 2D cut",brief)
+        self.assertIn("MyVR as an intended host target",brief)
+        self.assertIn("never presented as manufacturing or fulfillment",brief)
+
 if __name__=="__main__":unittest.main()
