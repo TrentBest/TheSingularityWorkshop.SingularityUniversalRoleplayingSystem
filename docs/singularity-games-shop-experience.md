@@ -74,6 +74,8 @@ Avoid framing the experience as “design a dungeon and 3D print it.” The fram
 
 The scene and content contracts should be host-neutral so the same shop identities and tabletop composition can be presented by a browser first-person host and, when supported, MyVR. Do not make SURPS depend on a specific headset, controller, hand-tracking API, or renderer.
 
+**MyVR readiness dependency:** MyVR's current Quest 2 Android host has source-integrated OpenXR session/frame and stereo swapchain lifecycle work, but its own host documentation says the Android activity still presents a diagnostic TextView, submits zero projection layers, and has no visible Experience renderer; physical Quest 2 compatibility is also unverified. MyVR issue [#42](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/issues/42) establishes the upstream owner gate: first render Experience 0 (the Workshop Moniker), then transition into the distinct Workshop Experience, with the Vulkan render path, stereo projection submission, CI/package checks, and desktop/headless proof completed before requesting headset time. The shop must enter through that canonical Workshop Experience route; it must not bypass or redefine the Moniker/Workshop transition. The shop-specific MyVR manifestation follows that prerequisite and is not claimed to be implemented.
+
 Input is semantic:
 - mouse/keyboard, controller, gaze, and tracked-hand gestures are source modalities;
 - host and FSM_UserIO adapters map those modalities to semantic intents such as focus, inspect, select, take, place, rotate, and open;
