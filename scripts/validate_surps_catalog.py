@@ -35,6 +35,7 @@ def load_json(path: Path, errors: list[str]) -> dict | None:
         value = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         fail(errors, f"Missing file: {path.relative_to(ROOT)}")
+        return None
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         fail(errors, f"Cannot read JSON {path.relative_to(ROOT)}: {exc}")
         return None
