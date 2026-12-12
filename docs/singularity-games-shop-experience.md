@@ -1,0 +1,114 @@
+# Singularity Games Shop — immersive destination contract
+
+**Status:** authored direction and delivery contract; the current Pages implementation remains an illustrated 2D browser shop.
+**Domain owner:** SURPS for book identity, registered sourcebook content, session composition, and roleplaying semantics.
+**Narrative coordinator:** StoryBuilder.
+**Presentation owners:** GUI, Renderer, and Visualize.
+**Input / embodiment owners:** FSM_UserIO, Gestures, and the selected trusted host.
+**Future venue target:** MyVR, subject to its supported host and device contracts.
+
+## North star
+
+The participant should arrive in the **Singularity Games Shop** as a person entering a place, not as a visitor opening a product grid. The intended flagship is an immersive first-person view positioned just inside the shop entrance. The participant can orient themselves, see the shop floor, approach shelves and display cases, inspect individual objects, and discover a central tabletop area.
+
+The shop presents digital content as meaningful in-world objects:
+- Authored SURPS books appear as books on shelves, with stable book identity, edition, authorship, and source provenance.
+- Digital miniatures appear as physical-feeling miniature figures in display cabinets or organized bins. Their canonical identities, geometry, variants, and rights remain owned by the contributing domain.
+- Terrain kits appear as curated collections of compatible digital components: floors, walls, doors, stairs, scatter, fixtures, and other authored pieces. A kit describes its composition and compatibility; it is not just a decorative shelf mesh.
+- Maps, boards, cards, dice, and other tabletop resources may be displayed when their owning domains provide real catalogue identities and assets.
+- The central table is the transition from discovery to play: selected books, miniatures, terrain, and maps can be assembled into a tabletop/session composition using the canonical SURPS contracts.
+
+The in-world object is a presentation of a digital asset or entitlement. It must not imply that a physical item has been manufactured, shipped, or delivered.
+
+## Participant journey
+
+1. **Arrival and orientation.** Start just inside the entrance. Give the participant a clear view toward the book walls, miniature displays, terrain collections, and central table. The shop's identity and its wayfinding should be diegetic, not a conventional landing-page hero.
+2. **Browse by approaching.** Shelves and display cases are spatial destinations. Approach an item, focus it, and request an inspection. Do not replace the scene with a scrolling catalogue as the primary experience.
+3. **Inspect the actual content.** Show the item's canonical identity, owner, edition/variant, descriptive content, compatibility, availability, and relevant provenance. Distinguish available, planned, preview, and unavailable content.
+4. **Collect a selection.** Selected items enter a participant's basket, carried collection, or tabletop staging area. Selection must not mutate canonical catalogue identity, stock, ownership, or campaign state.
+5. **Compose at the table.** Bring books, miniatures, terrain kits, and maps into a tabletop composition. Validate compatibility and preserve stable identities as pieces are placed, moved, nested, or removed.
+6. **Enter play.** Explicitly compose the chosen books/rules into a campaign or session. Purchase/entitlement and active rule selection remain independent.
+7. **Optional simulated exchange.** Only after the host and Economy contracts are ready, offer an in-world simulated transaction using fictional value. It is not real payment or physical fulfillment.
+
+## Product and asset model
+
+The shop must be a view over canonical domain records, not an authority that invents products from meshes.
+
+A displayed item should resolve to:
+- a stable product or content identity;
+- its owning repository/domain and source revision;
+- a content kind and typed composition;
+- edition/variant and compatibility metadata where applicable;
+- publication/availability state;
+- one or more presentation asset references with provenance and rights;
+- optional capabilities such as digital placement, campaign use, or export.
+
+A shelf slot, display case, bin, table placement, and rendered mesh are projections/instances. None of them creates product identity, availability, ownership, or rights.
+
+### Books
+
+SURPS owns sourcebook identity, registration, reader semantics, and campaign-selection meaning. The canonical rulebook backlog remains the book identity authority. The current shop can browse the generated book projection and stage selected books in a local tabletop draft.
+
+### Miniatures
+
+Miniatures are intended as digital game assets first. Each miniature needs an owning domain, stable identity, model/geometry reference, scale/variant metadata, rights/provenance, and supported placement semantics before it appears as available stock. Do not fabricate miniature catalogue entries from placeholder art.
+
+### Terrain kits and component assemblies
+
+A terrain kit is a composable digital collection, not a one-off static model. Its manifest should identify its component parts, quantities, attachment/connection rules, supported configurations, and any dependencies. Players should be able to assemble compatible pieces into a digital tabletop environment and use that environment in our games.
+
+The shop may eventually present complete kits, individual components, themed collections, and expansion packs, but each must resolve to canonical content identities and truthful availability. The assembly editor/runtime belongs to its owning experience and spatial domains; SURPS defines only the roleplaying/session composition boundary.
+
+## Optional 3D-printing capability
+
+3D printing is an optional downstream use of suitable models—not the shop's pitch, required workflow, or primary measure of success.
+- The primary promise is: discover digital models, assemble digital terrain and miniatures, and play with them in the Workshop's own technology.
+- Where the asset owner permits it, a model may expose a clearly secondary downloadable/exportable print-ready representation.
+- Print export must preserve the model's licence, attribution, source revision, and any restrictions. A preview mesh is not automatically a printable manufacturing asset.
+- The shop must never imply that printing, manufacturing, shipping, or physical fulfillment is included.
+- Assets that are not printable remain first-class digital content. No product is excluded merely because it has no print export.
+
+Avoid framing the experience as “design a dungeon and 3D print it.” The framing is “build and play in your digital worlds”; optional printing is an additional capability for assets whose owners explicitly support it.
+
+## MyVR and host portability
+
+The scene and content contracts should be host-neutral so the same shop identities and tabletop composition can be presented by a browser first-person host and, when supported, MyVR. Do not make SURPS depend on a specific headset, controller, hand-tracking API, or renderer.
+
+Input is semantic:
+- mouse/keyboard, controller, gaze, and tracked-hand gestures are source modalities;
+- host and FSM_UserIO adapters map those modalities to semantic intents such as focus, inspect, select, take, place, rotate, and open;
+- SURPS/owning domain contracts validate meaning and state transitions;
+- Renderer/Visualize present the resulting authoritative state;
+- Physics owns collision and physical interaction outcomes.
+
+A tracked-hand gesture is not a committed world action by itself. Reach, collision, grasp constraints, and placement outcomes must come from the actual host and owning physical domains. The same semantic action should remain available through accessible non-VR controls.
+
+## Ownership boundaries
+
+| Concern | Authority |
+|---|---|
+| Book identity, registered sourcebooks, campaign composition, rule activation | SURPS |
+| Miniature and terrain identities, models, variants, rights, asset provenance | Contributing asset/domain repositories |
+| Shop narrative, institution identity, scene/beat continuity, destination routing | StoryBuilder |
+| Simulated currency, quotes, stock exchange, transaction, receipt, idempotency | Economy |
+| Participant journey, host policy, basket/selection orchestration, trusted session | Experience / trusted host |
+| Scene representation, geometry presentation, rendering | Renderer / Visualize / GUI |
+| Semantic input mapping and modality adapters | FSM_UserIO / Gestures / host |
+| Collision, contact, reach constraints, physical outcomes | Physics / authoritative host |
+| Optional print-export rights and deliverable asset | Owning asset domain |
+
+## Delivery gates
+
+1. **Current browser proof:** retain the honest 2D catalogue, book inspection, local tabletop draft, generated scene artifact, and executable domain traces. Do not label these as FPS.
+2. **Walkable shop greybox:** a real first-person host presents the entrance, shelves, display cases, terrain wall, and central table. Prove movement, focus/inspect, open/read, carry, and place with stable identities. Checkout is not required for this gate.
+3. **Canonical content-to-scene binding:** every visible book, miniature, and terrain component resolves to a canonical domain identity and an approved asset. Planned content is visibly distinguished from available content.
+4. **Digital kit assembly:** validate terrain-kit manifests and demonstrate assembly/placement in a digital tabletop or game environment, with authoritative ownership and Physics boundaries.
+5. **MyVR manifestation:** reuse the host-neutral scene/content and semantic-intent contracts through MyVR's verified supported APIs. Hardware and tracked-hand support must be tested before being claimed.
+6. **Optional print export:** expose only where a domain provides a rights-cleared print representation and provenance. This gate must not block digital play.
+7. **Economy exchange:** add only through Economy's verified simulated purchase contract and a trusted host adapter. Keep purchase, entitlement, campaign selection, and rule activation distinct.
+
+## Current maturity and non-claims
+
+The current docs/game-store.html is an illustrated 2D browser prototype with a generated canonical book catalogue, local tabletop draft, and explicit book-lifecycle proof. The Renderer → Visualize shop specimen is a CPU/SVG artifact with provenance. These are useful foundations, not a walkable 3D shop, production FPS host, GPU-rendered world, MyVR integration, miniature catalogue, terrain-kit assembler, tracked-hand experience, durable multiplayer session, or checkout implementation.
+
+This document records the target and the gates. It does not change those maturity claims.
