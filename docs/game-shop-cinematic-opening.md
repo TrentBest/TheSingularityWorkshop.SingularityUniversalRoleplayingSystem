@@ -29,6 +29,20 @@ The opening is a short, skippable, diegetic arrival. It should explain the shop'
 
 The first cut is a silent 2D browser composition using the existing `store-interior.svg`, with CSS camera-style pan/zoom, five timed caption beats, a visible shop handoff, and replay. Skip/Enter controls remain available throughout. Reduced-motion disables the camera and timed captions and presents the final title directly. There is no audio element, autoplay voice, 3D camera, or GPU rendering in this cut.
 
+## Destination beyond the current 2D cut
+
+The longer-form destination is the **Singularity Games Shop**: the participant arrives just inside the entrance in first person, with the book walls, miniature displays, terrain-kit collections, and central play table visible as a coherent place. The shop should make digital content feel tangible without suggesting physical fulfillment.
+
+The future scene should reveal distinct content experiences:
+- **Book shelves:** inspect an authored volume, open its reader, and stage it at the table.
+- **Miniature displays:** inspect domain-owned digital figures and variants; collect them into bins or a tabletop composition only when their canonical identities and assets are available.
+- **Terrain-kit walls:** browse compatible digital components and kits, then assemble them in the Workshop's digital tabletop/game environment.
+- **Central table:** turn selected books, miniatures, terrain, and maps into an explicit session composition.
+
+The participant's primary destination is digital play in the Workshop's technology, with MyVR as an intended host target when its actual contracts support the experience. Optional 3D-print export may be exposed for rights-cleared models, but it is secondary, never required, and never presented as manufacturing or fulfillment. See the [Singularity Games Shop experience contract](singularity-games-shop-experience.md) for identity, ownership, portability, and delivery gates.
+
+This is a target design. The implemented opening remains the silent 24-second illustrated 2D cut; the current browser shop does not provide first-person movement, miniature inventory, terrain assembly, MyVR, or print export.
+
 ## Current shop implementation
 
 The browser shop loads the generated docs/assets/game-store-catalog.json projection of .surps/rulebook-backlog.json. Its category controls are generated from the category values actually present in that catalogue; the page does not maintain a second, hard-coded category list. The shelf count and category results therefore follow the canonical projection as it evolves.
