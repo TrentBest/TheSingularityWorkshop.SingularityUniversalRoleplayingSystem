@@ -109,6 +109,10 @@ A tracked-hand gesture is not a committed world action by itself. Reach, collisi
 6. **Optional print export:** expose only where a domain provides a rights-cleared print representation and provenance. This gate must not block digital play.
 7. **Economy exchange:** add only through Economy's verified simulated purchase contract and a trusted host adapter. Keep purchase, entitlement, campaign selection, and rule activation distinct.
 
+## Regression coverage
+
+The SURPS shop regression suite now asserts that this MyVR handoff remains linked from the destination contract and cinematic brief, so the cross-repository implementation dependency cannot silently disappear during later documentation or Pages work.
+
 ## Current maturity and non-claims
 
 The current docs/game-store.html is an illustrated 2D browser prototype with a generated canonical book catalogue, local tabletop draft, and explicit book-lifecycle proof. The Renderer → Visualize shop specimen is a CPU/SVG artifact with provenance. These are useful foundations, not a walkable 3D shop, production FPS host, GPU-rendered world, MyVR integration, miniature catalogue, terrain-kit assembler, tracked-hand experience, durable multiplayer session, or checkout implementation.
