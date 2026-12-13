@@ -29,6 +29,14 @@ The opening is a short, skippable, diegetic arrival. It should explain the shop'
 
 The first cut is a silent 2D browser composition using the existing `store-interior.svg`, with CSS camera-style pan/zoom, five timed caption beats, a visible shop handoff, and replay. Skip/Enter controls remain available throughout. Reduced-motion disables the camera and timed captions and presents the final title directly. There is no audio element, autoplay voice, 3D camera, or GPU rendering in this cut.
 
+## MyVR implementation handoff
+
+The MyVR counterpart is tracked in [MyVR issue #48](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/issues/48), downstream of the canonical Moniker → Workshop Experience gate in MyVR #42. The route into this destination must use the published Experience identity and StoryBuilder-owned place/scene references; SURPS does not invent either.
+
+The first MyVR proof is deliberately a bounded spatial room with an inspectable canonical book (only when its identity and approved asset are available) and a central tabletop staging point. Miniature displays and terrain-kit assembly remain future expansions gated by contributing domains' canonical content, rights, geometry, and assembly/placement contracts. This is a digital-play destination; optional rights-cleared print export is secondary.
+
+The MyVR issue defines implementation ownership, semantic input boundaries, exact acceptance evidence, and the rule that no headset request should be made until avoidable software work is complete. The current 2D cinematic remains the only implemented opening; the MyVR manifestation is not yet implemented.
+
 ## Destination beyond the current 2D cut
 
 The longer-form destination is the **Singularity Games Shop**: the participant arrives just inside the entrance in first person, with the book walls, miniature displays, terrain-kit collections, and central play table visible as a coherent place. The shop should make digital content feel tangible without suggesting physical fulfillment.
