@@ -82,7 +82,7 @@ class GameShopTests(unittest.TestCase):
 
     def test_singularity_games_shop_vision_is_linked_and_truthful(self):
         contract=(ROOT/"docs"/"singularity-games-shop-experience.md").read_text(encoding="utf-8")
-        for token in ("first-person view positioned just inside the shop entrance", "Digital miniatures", "Terrain kits", "Optional 3D-printing capability", "MyVR", "MyVR issue [#42]", "submits zero projection layers", "Workshop Moniker", "digital worlds", "does not change those maturity claims"):
+        for token in ("first-person view positioned just inside the shop entrance", "Digital miniatures", "Terrain kits", "Optional 3D-printing capability", "MyVR", "MyVR issue [#42]", "MyVR issue #48", "submits zero projection layers", "Workshop Moniker", "digital worlds", "does not change those maturity claims"):
             self.assertIn(token,contract)
         page=PAGE.read_text(encoding="utf-8")
         self.assertIn("Singularity Games Shop",page)
@@ -91,6 +91,7 @@ class GameShopTests(unittest.TestCase):
         brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
         self.assertIn("Destination beyond the current 2D cut",brief)
         self.assertIn("MyVR as an intended host target",brief)
+        self.assertIn("MyVR issue #48",brief)
         self.assertIn("never presented as manufacturing or fulfillment",brief)
 
 if __name__=="__main__":unittest.main()
