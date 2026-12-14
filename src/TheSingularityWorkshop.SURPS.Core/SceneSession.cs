@@ -31,12 +31,31 @@ public sealed class SceneSession
         if (initialRevision < 0) throw new ArgumentOutOfRangeException(nameof(initialRevision));
         SessionId = sessionId ?? Guid.NewGuid();
         if (SessionId == Guid.Empty) throw new ArgumentException("Session identity must be non-empty.", nameof(sessionId));
-        _entities = UniqueById(entities, x => x.Id, nameof(entities));
-        _actors = UniqueById(actors, x => x.Id, nameof(actors));
+        var entityIndex = UniqueById(entities, x => x.Id, nameof(entities));
+        _entities = entityIndex.ToDictionary(pair => pair.Key, pair =>
+        {
+            var entity = pair.Value;
+            RequireText(entity.Name, "Entity names", nameof(entities));
+            RequireText(entity.ParentId, "Parent IDs", nameof(entities));
+            return entity with { AvailableActionIds = CopySet(entity.AvailableActionIds, nameof(entities)) };
+        }, StringComparer.Ordinal);
+
+        var actorIndex = UniqueById(actors, x => x.Id, nameof(actors));
+        _actors = actorIndex.ToDictionary(pair => pair.Key, pair =>
+        {
+            var actor = pair.Value;
+            RequireText(actor.InventoryContainerId, "Inventory container IDs", nameof(actors));
+            return actor with { Capabilities = CopySet(actor.Capabilities, nameof(actors)) };
+        }, StringComparer.Ordinal);
+
         _actions = UniqueById(actions, x => x.Id, nameof(actions));
         foreach (var action in _actions.Values)
+        {
+            if (action.RequiredCapability is null)
+                throw new ArgumentException($"Action '{action.Id}' has a null required capability.", nameof(actions));
             if (!Enum.IsDefined(action.Effect))
                 throw new ArgumentException($"Action '{action.Id}' has an unknown effect.", nameof(actions));
+        }
         Revision = initialRevision;
         foreach (var entity in _entities.Values)
         {
@@ -266,12 +285,32 @@ public sealed class SceneSession
         return new IntentResult(intent, Revision);
     }
 
+    private static IReadOnlySet<string> CopySet(IReadOnlySet<string> values, string parameter)
+    {
+        ArgumentNullException.ThrowIfNull(values, parameter);
+        var copy = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var value in values)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Set values must be non-empty.", parameter);
+            copy.Add(value);
+        }
+        return copy;
+    }
+
+    private static void RequireText(string value, string label, string parameter)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            throw new ArgumentException($"{label} must be non-empty.", parameter);
+    }
+
     private static Dictionary<string, T> UniqueById<T>(IEnumerable<T> items, Func<T, string> id, string parameter)
     {
         ArgumentNullException.ThrowIfNull(items);
         var result = new Dictionary<string, T>(StringComparer.Ordinal);
         foreach (var item in items)
         {
+            if (item is null) throw new ArgumentException("Collection entries must be non-null.", parameter);
             var key = id(item);
             if (string.IsNullOrWhiteSpace(key)) throw new ArgumentException("IDs must be non-empty.", parameter);
             if (!result.TryAdd(key, item)) throw new ArgumentException($"Duplicate ID '{key}'.", parameter);
