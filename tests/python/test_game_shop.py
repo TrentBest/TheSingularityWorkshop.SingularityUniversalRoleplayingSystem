@@ -46,7 +46,7 @@ class GameShopTests(unittest.TestCase):
 
     def test_workshop_handoff_documents_real_capabilities_and_limits(self):
         brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
-        for token in ("RenderSceneSnapshot", "RendererFrameAdapter.Adapt", "VisualizerFrame", "VisualizerResourceCatalog", "SvgVisualizerBackend", "creator-network.channel/1", "loopback-only", "not yet a finalized importable scene schema", "not a claim that SURPS currently references Renderer/Visualize"):
+        for token in ("RenderSceneSnapshot", "RendererFrameAdapter.Adapt", "VisualizerFrame", "VisualizerResourceCatalog", "SvgVisualizerBackend", "creator-network.channel/1", "loopback-only", "not a renderer scene graph", "storybuilder.authored-scene-beat.v1", "shop-specific place/scene/beat assignment and exported snapshot are still pending", "not a claim that SURPS currently references Renderer/Visualize"):
             self.assertIn(token,brief)
 
     def test_shop_has_tabletop_and_local_draft_without_fake_checkout(self):
@@ -79,6 +79,13 @@ class GameShopTests(unittest.TestCase):
         self.assertNotIn(r"\n",page)
         self.assertIn('href="game-store-opening.html"',page)
         self.assertIn('href="game-store.html"',page)
+
+    def test_shop_cinematic_tracks_published_storybuilder_contract_without_inventing_ids(self):
+        brief=(ROOT/"docs"/"game-shop-cinematic-opening.md").read_text(encoding="utf-8")
+        for token in ("AUTHORED_SCENE_BEAT_CONTRACT.md", "storybuilder.authored-scene-beat.v1", "deterministic exporter", "canonical shop destination/place/scene/revision IDs", "exact exported shop manifest snapshot/digest", "not a renderer scene graph"):
+            self.assertIn(token,brief)
+        self.assertIn("StoryBuilder has moved beyond the earlier proposed-only state",brief)
+        self.assertNotIn("The proposed declaration is not yet a finalized importable scene schema",brief)
 
     def test_singularity_games_shop_vision_is_linked_and_truthful(self):
         contract=(ROOT/"docs"/"singularity-games-shop-experience.md").read_text(encoding="utf-8")
