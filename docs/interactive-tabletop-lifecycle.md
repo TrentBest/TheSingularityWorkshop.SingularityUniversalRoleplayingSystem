@@ -22,6 +22,8 @@ A book declares an even `PageCount` of at least two. `CurrentPage` is a zero-bas
 
 The board validates type, instance, and map references and rejects non-finite coordinates, duplicate placement, and attempts to move an unplaced instance. It does not flatten nested map data or alter the parent map's hosted-map placement.
 
+`SceneSession` takes defensive copies of the caller-supplied entity action sets and actor capability sets during construction. Later mutation of those input collections cannot grant/revoke actions or capabilities inside a live session without an adjudicated state transition. Entity names/parent references and set entries are validated at the boundary; action definitions reject a null required-capability value. This protects the session revision as a meaningful version of its authoritative state.
+
 This is a selection-and-placement domain contract, not a commerce or ownership system. It does not yet provide tabletop drag/drop UI, terrain/grid snapping, collision or line-of-sight rules, multi-user conflict resolution, persistent storage, or a complete miniature inventory. A selected type is not a purchased miniature; a placed instance is not proof of paid entitlement.
 
 ## Important boundaries
