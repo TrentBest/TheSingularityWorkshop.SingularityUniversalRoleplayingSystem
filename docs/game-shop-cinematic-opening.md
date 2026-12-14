@@ -71,13 +71,19 @@ The final illustrated composition hands off to the existing shop page. The visit
 
 The current implementation does **not** support walkable 3D navigation, authoritative inventory, checkout, purchase, ownership, multiplayer, or persistent shared campaigns. The cinematic must not imply those capabilities are live.
 
+## StoryBuilder contract checkpoint
+
+StoryBuilder has moved beyond the earlier proposed-only state: its [Authored Scene/Beat contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/AUTHORED_SCENE_BEAT_CONTRACT.md) now defines the read-only `storybuilder.authored-scene-beat.v1` manifest, normative JSON schema, deterministic exporter, logical scene identity, revision/supersession semantics, authored beat order and intent, text/accessibility alternatives, and exact media-asset revision/rights provenance. This is the correct narrative handoff surface for a host-neutral shop arrival.
+
+The shop-specific assignment is still outstanding. StoryBuilder has not yet returned the canonical shop destination/place/scene/revision IDs, the authored arrival/browse/tabletop/play beat roster, or an exact exported shop manifest snapshot/digest in the SURPS handoff. SURPS must not manufacture those IDs or substitute local HTML element IDs. Once assigned, SURPS will map the authored beats to its own catalogue/tabletop semantics while retaining the StoryBuilder snapshot provenance. The manifest is not a renderer scene graph, a runtime scene, or evidence that any host has played the sequence.
+
 ## Workshop technology handoff — evidence-backed integration path
 
 The shop should become a domain-owned scene that composes Workshop capabilities, not a second renderer or media platform. The following is the verified boundary from the current development sources inspected for this handoff:
 
 | Capability | What exists in its owner repository | How SURPS can use it | What must not be claimed |
 |---|---|---|---|
-| StoryBuilder | A proposed five-beat Cinematic Pages contract, destination continuity, skip/replay/accessibility and audio/rights guidance | Keep the shop arrival in the shared visitor journey and publish the destination's exact source/evidence links | The proposed declaration is not yet a finalized importable scene schema |
+| StoryBuilder | The published read-only `storybuilder.authored-scene-beat.v1` manifest, schema, exporter, canonical scene/revision identity, authored beat order, provenance, accessibility text, and media-rights references | Consume an explicitly assigned shop scene/revision and retain the exact exported manifest bytes/digest; map its authored beats to SURPS-owned shop presentation | The manifest is authored narrative data, not a renderer scene graph or runtime; the SURPS shop-specific place/scene/beat assignment and exported snapshot are still pending |
 | Renderer | Immutable, source-revisioned `RenderSceneSnapshot`, stable subject identity, semantic roles, typed resource catalog, and conversion to an ordered CPU-side `RenderFrame` | Represent shop-owned scene subjects and sourcebook identities with stable IDs; let observer context choose representation/detail | A frame is not GPU submission, resource lifetime management, or presented pixels |
 | Visualize | `SvgVisualizerBackend` turns a `VisualizerFrame` plus geometry/material resources into deterministic CPU SVG; separate native Vulkan and browser WebGPU work has its own proof path | Generate inspectable scene artifacts from structured scene/frame data; later evaluate a real GPU path independently | Static SVG is not GPU rendering; software-Vulkan correctness is not physical-GPU performance or a SURPS end-to-end integration |
 | CreatorNetwork | Existing `creator-network.channel/1`, provenance/rights declarations, `MediaAssetDescriptor`, `ContentReference`, and a loopback-only media Node/client | Carry finalized, versioned, rights-described original music, ambience, transition cues, voice, and attribution; Pages should consume approved immutable static media references directly | CreatorNetwork is not an audio authoring/playback engine; its current local Node is not a public media host and must remain loopback-only |
@@ -114,7 +120,7 @@ Keep the engineering build record separate from fictional canon. Label every sho
 ## Production stages
 
 1. **2D browser cut — implemented:** deterministic CSS timeline over the existing shop illustration, five timed caption beats, visible skip/enter links, replay, reduced-motion fallback, and silent operation.
-2. **StoryBuilder narrative package:** stable Experience/scene identity and a shared destination/beat declaration once the cross-repository schema is settled. The current HTML is not yet a StoryBuilder-importable composition package.
+2. **StoryBuilder narrative package — contract available, shop assignment pending:** StoryBuilder has now published the read-only `storybuilder.authored-scene-beat.v1` consumer contract, JSON schema, and deterministic exporter. SURPS still needs StoryBuilder to assign the shop's canonical destination/place/scene/revision and authored beat roster, then provide the exact exported manifest snapshot and digest. The manifest supplies narrative identity and authored intent; it does not supply a renderer scene graph. The current HTML is not yet a StoryBuilder-importable composition package.
 3. **Visualize scene proof:** replace or augment the 2D pan with a deterministic structured scene/camera timeline when the supported scene contract is proven. Do not call the current HTML cut GPU or 3D.
 4. **Renderer handoff:** select a supported output representation and document exactly which renderer path is exercised.
 5. **CreatorNetwork media:** acquire rights-cleared original music/SFX/voice only after rights and attribution are recorded.
