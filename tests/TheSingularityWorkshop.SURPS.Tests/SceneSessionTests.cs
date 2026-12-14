@@ -41,6 +41,34 @@ public sealed class SceneSessionTests
     }
 
     [Fact]
+    public void ConstructorCopiesCallerOwnedActionAndCapabilitySets()
+    {
+        var entityActions = new HashSet<string>(StringComparer.Ordinal) { "take" };
+        var actorCapabilities = new HashSet<string>(StringComparer.Ordinal) { "manipulate" };
+        var session = new SceneSession(
+            [
+                new SceneEntity("world", "World", "world", new HashSet<string>(), false),
+                new SceneEntity("inventory", "Inventory", "world", new HashSet<string>(), false),
+                new SceneEntity("token", "Token", "world", entityActions)
+            ],
+            [new SceneActor("player", "inventory", actorCapabilities)],
+            [new SceneAction("take", "manipulate", Effect: SceneActionEffect.TakeIntoInventory)]);
+
+        entityActions.Clear();
+        entityActions.Add("unknown");
+        actorCapabilities.Clear();
+        actorCapabilities.Add("unrelated");
+
+        var observed = session.Observe("player").Entities.Single(x => x.Id == "token");
+        Assert.Contains("take", observed.AvailableActions);
+        Assert.DoesNotContain("unknown", observed.AvailableActions);
+
+        var proposal = session.Propose(Guid.NewGuid(), "player", "token", "take", session.Revision, "inventory");
+        Assert.Equal(IntentStatus.PendingAdjudication, proposal.Intent.Status);
+        Assert.Equal(0, session.Revision);
+    }
+
+    [Fact]
     public void ProjectionOmitsHiddenEntitiesAndFiltersActionsByCapability()
     {
         var projection = CreateSession().Observe("player");
