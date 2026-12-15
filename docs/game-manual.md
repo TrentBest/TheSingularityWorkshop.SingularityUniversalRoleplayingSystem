@@ -124,7 +124,7 @@ Workshop time is where expensive work belongs. Authors can run thousands of repr
 
 At runtime, the digital experience should load and reuse compiled behavior. It binds current world state to that behavior. It must not reuse an old outcome after the target, equipment, environment, or time has changed.
 
-Read the technical contract: [Behavior Model and Adapters](behavior-and-adapters.md).
+Read the technical contracts: [Behavior Model and Adapters](behavior-and-adapters.md) and [Workshop Calibration Pipeline](calibration-pipeline.md). The latter specifies how empirical distributions become reproducible D6 and polyhedral tabletop adapters, beginning with an archery study.
 
 ## 3. What makes a roleplaying experience?
 
