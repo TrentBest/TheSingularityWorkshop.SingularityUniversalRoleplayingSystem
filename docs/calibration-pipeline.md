@@ -1,0 +1,118 @@
+# SURPS Workshop Calibration Pipeline
+
+**Status:** contract and schema established; end-to-end Gestures → Physics → SURPS archery calibration is not yet verified.  
+**Canonical schema:** [`calibration-study.schema.json`](../schemas/calibration-study.schema.json)  
+**First proving ground:** [issue #20 — Calibration pipeline](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/20)
+
+## Purpose
+
+SURPS derives its tabletop procedures from the behavior that the digital model produces. Dice are a human-scale adapter, not the source of physical truth. The expensive sampling and fitting work happens during authoring/calibration; tabletop play consumes a versioned, auditable result, while digital play can evaluate the richer model directly.
+
+The first vertical slice is archery: a defined bow-draw/release procedure, skill-conditioned movement variation, a controlled environment and target, authoritative Physics outcome records, and two candidate tabletop projections (D6 and standard polyhedral dice).
+
+## Ownership is non-negotiable
+
+| Domain | Owns | Must not own |
+|---|---|---|
+| Gestures | Ideal procedure definitions, experience/skill variation envelopes, deterministic seeded sampling, evaluated poses and motion traces | Physics impact truth, SURPS dice or game mechanics |
+| Physics | SI-unit trajectory/contact evaluation, impulse, momentum, kinetic energy, material interaction and authoritative run records | Skill progression, tabletop difficulty or dice translation |
+| SURPS | Study/provenance schema, statistical analysis, outcome bands, dice search/selection, tolerances and sourcebook projection | A replacement gesture sampler or physics engine |
+| StoryBuilder | Fictional canon, campaign, scene and character continuity | Physical measurements or rules adjudication |
+| Renderer / Visualize | Visualization of sourced traces and distributions | Authoritative simulation outcomes |
+
+The current source contract names in issue #20—`GestureDefinition`, `GestureExperienceProfiles`, `EvaluatedPose`, `ProjectileImpactDiagnostics`, and `PHYSICS_RUN_RECORD_CONTRACT`—are integration targets. A consumer must inspect the exact provider revisions and adapt to their real schemas; this document does not invent provider APIs.
+
+## Pipeline
+
+1. **Freeze the study inputs.** Identify the exact procedure definition and revision, skill/experience profile and variation parameters, target geometry/material, environment, units, and provider revisions.
+2. **Sample deterministically.** Run a declared number of trials with a recorded seed and sampler version for each skill tier. Retain individual trace/run identifiers or immutable source artifacts; a summary alone is not enough to reproduce or audit a result.
+3. **Resolve physical outcomes.** Physics evaluates the sampled motion and emits its authoritative SI-unit records. SURPS does not recalculate impact energy from a second approximate physics model.
+4. **Analyze the empirical distribution.** Preserve event counts, hit/threshold rates, conditional impact distributions, mean, variance, quantiles, tails and relevant correlations. Separate unconditional outcomes (including misses) from conditional metrics (such as energy on valid hits).
+5. **Fit candidate dice adapters.** Search the permitted D6-pool and polyhedral expression spaces against the empirical distribution and declared gameplay thresholds. Do not select a die size by intuition or equate a higher die size with expertise.
+6. **Validate and publish.** Compare the candidate and empirical distributions, report error by outcome band and tail event, reject candidates outside tolerance, and publish the accepted adapter with full provenance into the relevant sourcebook view.
+7. **Invalidate on changed inputs.** A change to procedure, variation profile, Physics, target, environment, units, sampler, or mapping algorithm requires a new study revision. Never silently reuse a stale calibration.
+
+## Skill is a distribution, not a flat bonus
+
+Skill conditions the distribution of executed motion. Lower experience may have a wider bounded deviation from the ideal procedure; greater experience can narrow selected dimensions while preserving non-zero, non-identical variation. This is not a requirement that every expert outcome be closer to an ideal in every context: expert actions may intentionally trade risk, speed, concealment, or difficulty.
+
+Model the dimensions that matter to the procedure—such as release angle, draw length, alignment, timing, and effector velocity—rather than collapsing all variation into one arbitrary scalar. Preserve correlations where the provider model supports them. A skill profile is an input to the sampler, not a dice modifier.
+
+## Statistical contract
+
+For outcomes (Y_1,\ldots,Y_N), the empirical cumulative distribution is
+
+\[
+\widehat F_N(y)=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}(Y_i\le y).
+\]
+
+For every study, retain at least:
+
+- total observed sample count and counts for miss, glancing contact, solid hit, and other explicitly defined bands;
+- hit/threshold probability and its uncertainty interval;
+- conditional impact metrics on valid hits (mean, standard deviation or robust spread, quantiles and tails);
+- relevant joint/correlation information where it affects outcomes;
+- outlier and invalid-sample policy, with rejected samples counted and explained.
+
+Do not fit a normal distribution by default. Empirical distributions may be skewed, multimodal, bounded, or heavy-tailed. Parametric fits are optional approximations and must be validated against the empirical sample.
+
+For a measured event rate \(\hat p=k/N\), report an interval (Wilson or another declared method) rather than presenting a finite-sample estimate as exact. Sample size is a study parameter; stop rules should be based on uncertainty and the precision required by the decision, not on an unexplained claim that a number of simulations is “massive enough.”
+
+## Dice translation and fidelity
+
+The adapter is a discrete distribution. A candidate expression must be evaluated by enumerating its exact probability mass function (or by a reproducible, sufficiently powered sample where enumeration is infeasible). Compare it with the calibrated target distribution after explicitly defining the mapping from physical outcome to tabletop result.
+
+Use a declared distance/score and report it, rather than hiding the trade-off in a single modifier. At minimum evaluate:
+
+- probability of miss / hit and important thresholds;
+- expected outcome and spread;
+- selected quantiles and tail probabilities;
+- critical/exceptional outcome rates, if the game defines them;
+- error for each gameplay-important outcome band.
+
+A possible baseline is total variation distance between discrete outcome bins:
+
+\[
+D_{TV}(P,Q)=\frac{1}{2}\sum_j |P_j-Q_j|.
+\]
+
+The final metric and acceptance threshold are per adapter/study policy and must be versioned. A candidate that matches mean damage but materially changes miss, critical, or catastrophic-failure frequency is not an acceptable match. D6 and polyhedral adapters may expose different granularity; report their error independently. No adapter is required to match every continuous physical measurement exactly.
+
+**Important:** D&D-style polyhedral dice are a presentation vocabulary, not a borrowed probability model. SURPS derives the expression and labels from its own calibrated distribution. Familiar dice are permitted; inherited arbitrary tables are not.
+
+## Data and provenance
+
+The schema records:
+- stable study identity and status;
+- procedure and skill-profile identity;
+- deterministic sampling method, sample count, seed and sampler version;
+- target and environmental revisions;
+- exact Gestures, Physics and SURPS source revisions;
+- SI-unit declaration and Physics run-record contract;
+- measured outcome summaries and candidate/accepted dice adapters when available;
+- explicit limitations.
+
+A `planned` record is not evidence of sampling. A `sampled` record requires actual source run evidence before analysis. An `analyzed` record requires measured summaries and candidate adapter comparisons. An `approved` record requires accepted mappings and a reviewable provenance chain. Schema validity alone does not certify scientific validity or provider correctness.
+
+## First archery vertical slice
+
+1. Inspect current `development` revisions of Gestures and Physics and record their exact commit SHAs and actual contract files.
+2. Select one bow-draw/release procedure and at least three available skill profiles (Novice, Trained, Veteran); do not fabricate profile names or values if providers do not supply them.
+3. Define a controlled target and environment, including units and geometry/material revisions.
+4. Run deterministic samples with multiple seeds and retain raw/trace evidence.
+5. Verify Physics run records and reconcile sample counts, rejected trials and physical units.
+6. Derive hit/threshold bands and conditional impact distributions.
+7. Enumerate candidate D6 and polyhedral expressions; compare distribution error and gameplay thresholds.
+8. Publish the approved calibration as a sourcebook projection with a reproducible digital fixture.
+
+Until this sequence is complete, any archery odds or dice expressions shown in a book or Pages demo must be labelled illustrative or provisional—not simulation-derived.
+
+## Pages and StoryBuilder presentation
+
+The SURPS destination should present the calibration story as an inspectable workshop exhibit: an ideal procedure, skill-conditioned variation envelopes, trace playback, impact distribution, and a side-by-side dice projection. The exhibit must distinguish measured data from authored illustration and show the source revisions behind every measured plot.
+
+StoryBuilder coordinates the opening narrative and visitor handoff; SURPS owns the calibration facts. Renderer/Visualize may present the evidence, but must not synthesize missing measurements. The current Singularity Games Shop remains an illustrated 2D Pages prototype; this calibration contract does not imply a walkable FPS or a live simulation.
+
+## Current implementation truth
+
+Implemented by this change: versioned study schema, planning example, and this domain contract. Not yet implemented/verified: production sampler invocation, Physics run ingestion, distribution analyzer, dice-expression optimizer, calibrated archery dataset, approved sourcebook entry, and interactive evidence exhibit. These are explicit next engineering gates.
