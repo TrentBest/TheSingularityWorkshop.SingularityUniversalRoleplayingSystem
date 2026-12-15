@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/schemas/calibration-study.schema.json",
+  "title": "SURPS Calibration Study",
+  "description": "Versioned provenance envelope for deriving tabletop procedures from reproducible domain simulation. A planned study is not evidence of measured physical outcomes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "studyId",
+    "status",
+    "procedure",
+    "skillTier",
+    "sampling",
+    "environment",
+    "target",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "studyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "sampled",
+        "analyzed",
+        "approved"
+      ]
+    },
+    "procedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceRepository",
+        "sourceRevision"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRepository": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "definitionId": {
+          "type": "string"
+        },
+        "definitionRevision": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "skillTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "experienceProfileId": {
+          "type": "string"
+        },
+        "profileRevision": {
+          "type": "string"
+        },
+        "variationParameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "integer",
+              "string",
+              "boolean"
+            ]
+          }
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "sampleCount",
+        "seed",
+        "samplerVersion"
+      ],
+      "properties": {
+        "method": {
+          "const": "seeded-monte-carlo"
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "samplerVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runId": {
+          "type": "string"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "object"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometryId": {
+          "type": "string"
+        },
+        "materialId": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gesturesRevision",
+        "physicsRevision",
+        "surpsRevision",
+        "unitsSystem"
+      ],
+      "properties": {
+        "gesturesRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "physicsRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "surpsRevision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "physicsRunRecordContract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unitsSystem": {
+          "const": "SI"
+        },
+        "sourceArtifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repository",
+              "revision",
+              "path"
+            ],
+            "properties": {
+              "repository": {
+                "type": "string",
+                "format": "uri"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observedCount",
+        "validHitCount",
+        "missCount",
+        "glancingCount",
+        "solidHitCount"
+      ],
+      "properties": {
+        "observedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "validHitCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "glancingCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "solidHitCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "impactEnergyJoules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mean",
+            "standardDeviation",
+            "minimum",
+            "maximum",
+            "percentiles"
+          ],
+          "properties": {
+            "mean": {
+              "type": "number",
+              "minimum": 0
+            },
+            "standardDeviation": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minimum": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maximum": {
+              "type": "number",
+              "minimum": 0
+            },
+            "percentiles": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "diceAdapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "adapter",
+          "expression",
+          "distributionDistance",
+          "acceptanceThreshold",
+          "status"
+        ],
+        "properties": {
+          "adapter": {
+            "enum": [
+              "d6-pool",
+              "polyhedral"
+            ]
+          },
+          "expression": {
+            "type": "string",
+            "minLength": 1
+          },
+          "distributionDistance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "acceptanceThreshold": {
+            "type": "number",
+            "minimum": 0
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "accepted",
+              "rejected"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
