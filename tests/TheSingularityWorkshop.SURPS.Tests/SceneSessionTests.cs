@@ -267,4 +267,31 @@ public sealed class SceneSessionTests
         Assert.Throws<ArgumentException>(() => SceneSession.Restore(snapshot));
     }
 
+    [Fact]
+    public void SnapshotRestoreRejectsPendingIntentsThatBypassLiveProposalValidation()
+    {
+        var session = CreateSession();
+        var intent = session.Propose(Guid.NewGuid(), "player", "knife", "take", 0, "inventory").Intent;
+        var forged = intent with { ActorId = "missing-actor" };
+        var snapshot = session.CaptureSnapshot() with { Intents = [forged] };
+
+        Assert.Throws<ArgumentException>(() => SceneSession.Restore(snapshot));
+    }
+
+    [Fact]
+    public void SnapshotRestoreRejectsDecidedIntentsWithoutDecisionProvenance()
+    {
+        var session = CreateSession();
+        var intent = session.Propose(Guid.NewGuid(), "player", "knife", "take", 0, "inventory").Intent;
+        var committed = intent with
+        {
+            Status = IntentStatus.Committed,
+            DecisionReason = "Accepted.",
+            AdjudicatorId = null
+        };
+        var snapshot = session.CaptureSnapshot() with { Intents = [committed] };
+
+        Assert.Throws<ArgumentException>(() => SceneSession.Restore(snapshot));
+    }
+
 }
