@@ -72,6 +72,10 @@ A **rulebook** is a collection and presentation of selected microbundles. Its de
 
 Consequently, one ontology item may appear in several books, and one book may draw from many repositories. A book does not own, copy, or redefine a domain merely because it presents that domain. SURPS owns shared ontology semantics and composition conventions; each domain repository remains authoritative for its domain data and implementation. FSM_COS composes selected microbundles into an experience; FSM_Execution executes that experience. See [SURPS Rulebooks and Domain Microbundles](rulebooks.html).
 
+## Workshop calibration and tabletop adapters
+
+SURPS owns the statistical-to-dice translation and its provenance, while Gestures owns skill-conditioned procedure sampling and Physics owns authoritative physical outcomes in SI units. Calibration is an authoring-time derivation; a tabletop adapter is a compressed projection of the same behavior model, not a second source of truth. The versioned study contract, evidence requirements, error metrics, and first archery vertical slice are defined in [Workshop Calibration Pipeline](calibration-pipeline.md). A schema-valid planned study is not a measured result.
+
 ## First integration case: dungeon inhabitants
 
 A dungeon owns its underground environment: spatial structure, environmental conditions, and domain-specific phenomena. It should not own a bespoke intelligence system for every inhabitant.
