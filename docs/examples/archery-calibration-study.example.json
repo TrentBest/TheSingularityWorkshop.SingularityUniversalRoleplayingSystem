@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "studyId": "archery-overhead-bow-release-v1",
+  "status": "planned",
+  "procedure": {
+    "id": "archery.bow-draw-release",
+    "sourceRepository": "https://github.com/TrentBest/TheSingularityWorkshop.Gestures",
+    "sourceRevision": "0000000000000000000000000000000000000000",
+    "definitionId": "TBD",
+    "definitionRevision": "TBD",
+    "notes": "Planning record only. Replace placeholder revisions and identifiers with verified source artifacts before sampling."
+  },
+  "skillTier": {
+    "id": "novice",
+    "label": "Novice",
+    "experienceProfileId": "TBD",
+    "profileRevision": "TBD",
+    "variationParameters": {}
+  },
+  "sampling": {
+    "method": "seeded-monte-carlo",
+    "sampleCount": 0,
+    "seed": "archery-fixture-v1",
+    "samplerVersion": "TBD"
+  },
+  "environment": {
+    "id": "controlled-range",
+    "revision": "TBD",
+    "conditions": {
+      "wind": "not-yet-specified",
+      "distance": "not-yet-specified"
+    }
+  },
+  "target": {
+    "id": "standard-archery-target",
+    "revision": "TBD",
+    "geometryId": "TBD",
+    "materialId": "TBD"
+  },
+  "provenance": {
+    "gesturesRevision": "0000000000000000000000000000000000000000",
+    "physicsRevision": "0000000000000000000000000000000000000000",
+    "surpsRevision": "0000000000000000000000000000000000000000",
+    "physicsRunRecordContract": "PHYSICS_RUN_RECORD_CONTRACT",
+    "unitsSystem": "SI"
+  },
+  "limitations": [
+    "This is a schema-valid planning example, not measured simulation output.",
+    "Placeholder revisions and TBD identifiers must be replaced before a study can advance to sampled."
+  ]
+}
