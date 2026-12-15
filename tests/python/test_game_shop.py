@@ -79,13 +79,14 @@ class GameShopTests(unittest.TestCase):
         self.assertIn('id="calibration-title"',page)
         self.assertIn("Contract established · sampling pending",page)
         self.assertIn("does not display measured archery data",page)
+        self.assertIn("currently lacks the aim/release variation channels",page)
         self.assertIn('href="calibration-pipeline.md"',page)
         self.assertEqual(study["status"],"planned")
         self.assertEqual(study["sampling"]["sampleCount"],0)
         self.assertNotIn("outcomes",study)
         self.assertNotIn("diceAdapters",study)
         self.assertEqual(schema["$schema"],"https://json-schema.org/draft/2020-12/schema")
-        for token in ("Gestures", "Physics", "SURPS", "total variation distance", "D6", "polyhedral"):
+        for token in ("Gestures", "Physics", "SURPS", "total variation distance", "D6", "polyhedral", "speed and root lateral-offset channels only", "proposed interoperability envelope"):
             self.assertIn(token,contract)
         self.assertIn("not measured simulation output", study["limitations"][0])
 
