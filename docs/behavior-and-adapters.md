@@ -61,6 +61,8 @@ A derived tabletop artifact records at least:
 
 A derived artifact is reproducible and reviewable. A source change invalidates it.
 
+The detailed simulation-to-tabletop provenance and statistical mapping contract is maintained in [Workshop Calibration Pipeline](calibration-pipeline.md). It specifies the first archery proof and keeps provider ownership explicit: Gestures samples procedures, Physics resolves physical outcomes, and SURPS translates distributions into tabletop adapters.
+
 ## The cache boundary
 
 **Cache immutable compiled behavior, not stale world outcomes.**
