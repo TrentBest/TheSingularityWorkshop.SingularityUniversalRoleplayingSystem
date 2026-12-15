@@ -85,8 +85,9 @@ class GameShopTests(unittest.TestCase):
         self.assertNotIn("outcomes",study)
         self.assertNotIn("diceAdapters",study)
         self.assertEqual(schema["$schema"],"https://json-schema.org/draft/2020-12/schema")
-        for token in ("Gestures", "Physics", "SURPS", "total variation distance", "D6", "polyhedral", "not measured simulation output"):
+        for token in ("Gestures", "Physics", "SURPS", "total variation distance", "D6", "polyhedral"):
             self.assertIn(token,contract)
+        self.assertIn("not measured simulation output", study["limitations"][0])
 
     def test_shop_art_is_accessibly_described(self):
         art=ART.read_text(encoding="utf-8")
