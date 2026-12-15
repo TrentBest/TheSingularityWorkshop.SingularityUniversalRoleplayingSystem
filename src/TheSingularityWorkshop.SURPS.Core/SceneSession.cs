@@ -113,12 +113,62 @@ public sealed class SceneSession
         var session = new SceneSession(entities, actors, actions, snapshot.Revision, snapshot.SessionId);
         foreach (var intent in snapshot.Intents)
         {
-            if (intent.Id == Guid.Empty) throw new ArgumentException("Snapshot intent identity must be non-empty.", nameof(snapshot));
-            if (!Enum.IsDefined(intent.Status)) throw new ArgumentException($"Snapshot intent '{intent.Id}' has an unknown status.", nameof(snapshot));
+            ArgumentNullException.ThrowIfNull(intent);
+            ValidateRestoredIntent(intent, session, nameof(snapshot));
             if (!session._intents.TryAdd(intent.Id, intent))
                 throw new ArgumentException($"Snapshot contains duplicate intent '{intent.Id}'.", nameof(snapshot));
         }
         return session;
+    }
+
+    private static void ValidateRestoredIntent(SceneIntent intent, SceneSession session, string parameter)
+    {
+        if (intent.Id == Guid.Empty)
+            throw new ArgumentException("Snapshot intent identity must be non-empty.", parameter);
+        if (!Enum.IsDefined(intent.Status))
+            throw new ArgumentException($"Snapshot intent '{intent.Id}' has an unknown status.", parameter);
+        if (intent.ExpectedRevision < 0)
+            throw new ArgumentException($"Snapshot intent '{intent.Id}' has a negative expected revision.", parameter);
+        if (intent.AdjudicatorId is not null && string.IsNullOrWhiteSpace(intent.AdjudicatorId))
+            throw new ArgumentException($"Snapshot intent '{intent.Id}' has a blank adjudicator identity.", parameter);
+
+        if (intent.Status == IntentStatus.PendingAdjudication)
+        {
+            if (intent.AdjudicatorId is not null)
+                throw new ArgumentException($"Pending intent '{intent.Id}' cannot already have an adjudicator.", parameter);
+            if (!session._actors.TryGetValue(intent.ActorId, out var actor) ||
+                !session._entities.TryGetValue(intent.EntityId, out var entity) ||
+                !session._actions.TryGetValue(intent.ActionId, out var action) ||
+                !entity.AvailableActionIds.Contains(intent.ActionId) ||
+                (action.RequiredCapability.Length > 0 && !actor.Capabilities.Contains(action.RequiredCapability)))
+                throw new ArgumentException($"Pending intent '{intent.Id}' does not reference an available actor, entity, action, and capability.", parameter);
+
+            var validArguments = action.Effect switch
+            {
+                SceneActionEffect.TakeIntoInventory or SceneActionEffect.PlaceAtDestination =>
+                    !string.IsNullOrWhiteSpace(intent.DestinationEntityId) &&
+                    session._entities.ContainsKey(intent.DestinationEntityId),
+                SceneActionEffect.TurnBookSpread =>
+                    intent.DestinationEntityId is null && intent.PageDelta is 2 or -2,
+                _ => intent.DestinationEntityId is null && intent.PageDelta is null
+            };
+            if (!validArguments)
+                throw new ArgumentException($"Pending intent '{intent.Id}' has arguments incompatible with its action effect.", parameter);
+        }
+        else
+        {
+            if (string.IsNullOrWhiteSpace(intent.DecisionReason))
+                throw new ArgumentException($"Decided intent '{intent.Id}' must retain its decision reason.", parameter);
+            if (intent.Status == IntentStatus.Committed)
+            {
+                if (string.IsNullOrWhiteSpace(intent.AdjudicatorId) ||
+                    !session._actors.ContainsKey(intent.ActorId) ||
+                    !session._entities.TryGetValue(intent.EntityId, out var entity) ||
+                    !session._actions.ContainsKey(intent.ActionId) ||
+                    !entity.AvailableActionIds.Contains(intent.ActionId))
+                    throw new ArgumentException($"Committed intent '{intent.Id}' must retain its actor, entity, action, and adjudicator references.", parameter);
+            }
+        }
     }
 
     /// <summary>Creates an observer-scoped projection; non-player-visible entities are omitted.</summary>
