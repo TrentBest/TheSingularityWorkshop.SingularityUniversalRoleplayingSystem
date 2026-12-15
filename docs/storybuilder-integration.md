@@ -63,6 +63,21 @@ SURPS currently provides an authoritative in-memory scene lifecycle, revision-ch
 
 The next technical gate is a host-owned adapter that coordinates SURPS scene mutations, StoryBuilder campaign events, and durable persistence under explicit authorization and transaction semantics. SURPS must not absorb StoryBuilder's campaign ledger or the host's authentication, storage, or execution responsibilities.
 
+## SURPS destination narrative handoff
+
+The SURPS Pages destination is the **Singularity Games Shop / Sourcebook Emporium**: a visitor enters a living library of worlds, discovers sourcebooks and domain-owned miniature/terrain assets, then brings selected material to a central tabletop. Its technical proof should be woven into the visitor journey rather than presented as a generic dashboard.
+
+The next authored sequence should use StoryBuilder's shared cinematic grammar while keeping every claim owned by its source:
+1. Arrival at the shop and its purpose: one underlying world model, multiple ways to play.
+2. Reveal the shelves and explain that books are curated views over canonical domain MicroBundles.
+3. Introduce the tabletop as the point where selected books and assets become a session composition.
+4. Open a **Workshop Calibration** exhibit: ideal archery procedure → skill-conditioned variation → sourced physical outcomes → empirical distribution → candidate D6/polyhedral adapters. The exhibit must show provenance and visibly distinguish planned/synthetic examples from measured results.
+5. Hand the visitor into the current browser shop/tabletop prototype, with a clear label that the walkable FPS and VR shop remain future gates.
+
+SURPS owns the book, rule and calibration facts; StoryBuilder owns scene/beat treatment, fictional continuity and visitor handoff; Renderer/Visualize own presentation; Gestures and Physics own their respective sampled and measured data. The current [Workshop Calibration Pipeline](calibration-pipeline.md) and [Singularity Games Shop contract](singularity-games-shop-experience.md) are the source-backed implementation handoff. The current site remains an illustrated 2D prototype, not a walkable 3D shop.
+
+The opening should be silent by default, skippable/replayable, reduced-motion aware, keyboard accessible, and usable without sound. Do not invent a live shopkeeper, synchronized campaign, animated miniature runtime, measured archery odds, or public deployment status.
+
 ## Governance
 
 - Work on development; preserve master as the published state.
