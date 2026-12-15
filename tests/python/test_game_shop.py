@@ -70,6 +70,24 @@ class GameShopTests(unittest.TestCase):
         self.assertNotIn("**Not yet.**",brief)
         self.assertNotRegex(page,re.compile(r"<audio|autoplay|<video",re.I))
 
+
+    def test_calibration_exhibit_is_provenance_bound_and_honest_about_pending_samples(self):
+        page=PAGE.read_text(encoding="utf-8")
+        study=json.loads((ROOT/"docs"/"examples"/"archery-calibration-study.example.json").read_text(encoding="utf-8"))
+        schema=json.loads((ROOT/"schemas"/"calibration-study.schema.json").read_text(encoding="utf-8"))
+        contract=(ROOT/"docs"/"calibration-pipeline.md").read_text(encoding="utf-8")
+        self.assertIn('id="calibration-title"',page)
+        self.assertIn("Contract established · sampling pending",page)
+        self.assertIn("does not display measured archery data",page)
+        self.assertIn('href="calibration-pipeline.md"',page)
+        self.assertEqual(study["status"],"planned")
+        self.assertEqual(study["sampling"]["sampleCount"],0)
+        self.assertNotIn("outcomes",study)
+        self.assertNotIn("diceAdapters",study)
+        self.assertEqual(schema["$schema"],"https://json-schema.org/draft/2020-12/schema")
+        for token in ("Gestures", "Physics", "SURPS", "total variation distance", "D6", "polyhedral", "not measured simulation output"):
+            self.assertIn(token,contract)
+
     def test_shop_art_is_accessibly_described(self):
         art=ART.read_text(encoding="utf-8")
         self.assertIn("<title",art)
