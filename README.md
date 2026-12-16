@@ -60,3 +60,8 @@ The book-specific [Rulebook Identity, Titles, and Covers standard](docs/rulebook
 - No package or publication release is implied by documentation deployment.
 
 Start with the [SURPS Workshop site](https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/).
+
+
+## Simulation-derived tabletop calibration
+
+SURPS now includes a deterministic exact-probability analyzer for comparing explicit D6-pool and polyhedral candidates against supplied outcome-band histograms. The analyzer and its synthetic-only proving fixture are documented in the [calibration pipeline](docs/calibration-pipeline.md) and [exact dice-distribution analysis](docs/dice-calibration-analysis.md). The fixture is not measured simulation output; Gestures sampling and Physics record ingestion remain upstream integration gates.
