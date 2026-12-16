@@ -7,6 +7,7 @@ recomputes an intersection, or derives physical impact quantities itself.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -191,6 +192,8 @@ def _validate_trial(trial_value: Any, target_id: str) -> dict[str, Any]:
     if diagnostic.get("runId") != run_id or diagnostic.get("targetId") != target_id:
         raise ProjectileIngestionError(f"run {run_id}: impact-diagnostics identity does not match intersection")
     diagnostic_time = _number(diagnostic.get("timeSeconds"), f"run {run_id}.impactDiagnostics.timeSeconds", 0)
+    if diagnostic_time > run_record["samples"][-1]["elapsedTime"]:
+        raise ProjectileIngestionError(f"run {run_id}: impact time exceeds the recorded Physics run duration")
     mass = _number(diagnostic.get("massKilograms"), f"run {run_id}.impactDiagnostics.massKilograms", 0)
     energy = _number(diagnostic.get("kineticEnergyJoules"), f"run {run_id}.impactDiagnostics.kineticEnergyJoules", 0)
     if mass <= 0:
@@ -203,10 +206,11 @@ def _validate_trial(trial_value: Any, target_id: str) -> dict[str, Any]:
     for axis in ("x", "y", "z"):
         if not _close(position[axis], diagnostic_position[axis]) or not _close(velocity[axis], diagnostic_velocity[axis]):
             raise ProjectileIngestionError(f"run {run_id}: impact diagnostics do not match intersection {axis} state")
-    if diagnostic.get("units", {"mass": "kg", "kineticEnergy": "J"}).get("mass") != "kg":
-        raise ProjectileIngestionError(f"run {run_id}: impact diagnostic mass unit must be kg")
-    if diagnostic.get("units", {"mass": "kg", "kineticEnergy": "J"}).get("kineticEnergy") != "J":
-        raise ProjectileIngestionError(f"run {run_id}: impact diagnostic energy unit must be J")
+    diagnostic_units_value = diagnostic.get("units")
+    if diagnostic_units_value is not None:
+        diagnostic_units = _object(diagnostic_units_value, f"run {run_id}.impactDiagnostics.units")
+        if diagnostic_units.get("mass") != "kg" or diagnostic_units.get("kineticEnergy") != "J":
+            raise ProjectileIngestionError(f"run {run_id}: impact diagnostic units must declare kg and J")
     return {
         "runId": run_id,
         "targetId": target_id,
@@ -257,6 +261,8 @@ def ingest_projectile_records(document: dict[str, Any]) -> dict[str, Any]:
             band_id = matches[0]
         counts[band_id] += 1
         result["outcomeBandId"] = band_id
+        canonical_trial = json.dumps(trial, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        result["sourceRecordSha256"] = hashlib.sha256(canonical_trial.encode("utf-8")).hexdigest()
         source_runs.append(result)
 
     return {
