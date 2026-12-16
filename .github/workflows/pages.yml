@@ -10,6 +10,7 @@ on:
       - 'tests/python/test_soviet_facility_opening.py'
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
       - 'tests/python/test_game_shop.py'
+      - 'tests/python/test_surps_dice_calibration.py'
       - 'tests/python/test_catalogue_scene_proof.py'
       - 'tests/python/test_surps_catalog_validation.py'
       - 'tests/python/test_surps_contribution_integrity.py'
@@ -24,6 +25,7 @@ on:
       - 'src/TheSingularityWorkshop.SURPS.Core/**'
       - 'tests/TheSingularityWorkshop.SURPS.Tests/**'
       - 'scripts/generate_surps_game_shop_catalog.py'
+      - 'scripts/surps_dice_calibration.py'
       - 'samples/SurpsGuiSvg/**'
       - 'samples/SurpsCinematicFlow/**'
       - '.surps/participation.json'
@@ -31,6 +33,7 @@ on:
       - 'scripts/generate_surps_book_assets.py'
       - 'scripts/generate_surps_character_catalog.py'
       - 'schemas/**'
+      - 'docs/examples/synthetic-dice-calibration.example.json'
       - 'README.md'
       - 'AgentOnboarding.md'
       - '.github/workflows/pages.yml'
@@ -124,6 +127,8 @@ jobs:
         run: python scripts/generate_surps_game_shop_catalog.py --check
       - name: Validate the game-shop and tabletop draft boundary
         run: python tests/python/test_game_shop.py
+      - name: Validate exact SURPS dice distribution analysis
+        run: python tests/python/test_surps_dice_calibration.py
       - name: Validate character sheet SVG catalog and studio integration
         run: python tests/python/test_character_sheet_assets.py
       - name: Validate Embassy Reception player/referee boundary and composition
