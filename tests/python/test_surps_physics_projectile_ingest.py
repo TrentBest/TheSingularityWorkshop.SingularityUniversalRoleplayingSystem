@@ -49,13 +49,15 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
         }
 
     def trial(self, run_id, hit, speed=10.0):
-        impact_position = self.vector(speed * 0.5, 0, -1.22625)
-        impact_velocity = self.vector(speed, 0, -4.905)
-        energy = 0.5 * 0.2 * (speed * speed + 4.905 * 4.905)
+        impact_time = 4.0 / speed
+        impact_vertical_velocity = -9.81 * impact_time
+        impact_position = self.vector(4.0, 0, -4.905 * impact_time * impact_time)
+        impact_velocity = self.vector(speed, 0, impact_vertical_velocity)
+        energy = 0.5 * 0.2 * (speed * speed + impact_vertical_velocity * impact_vertical_velocity)
         state = {
             "position": impact_position,
             "velocity": impact_velocity,
-            "elapsedTime": 0.5,
+            "elapsedTime": impact_time,
         } if hit else None
         intersection = {
             "modelId": "collision.constant-acceleration-point-vs-aabb",
@@ -72,7 +74,7 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
                 "modelVersion": "1",
                 "runId": run_id,
                 "targetId": "test-target",
-                "timeSeconds": 0.5,
+                "timeSeconds": impact_time,
                 "positionMetres": impact_position,
                 "velocityMetresPerSecond": impact_velocity,
                 "massKilograms": 0.2,
@@ -89,8 +91,8 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
             "target": {
                 "id": "test-target",
                 "boundsMetres": {
-                    "minimum": self.vector(0, -1, -2),
-                    "maximum": self.vector(12, 1, 1),
+                    "minimum": self.vector(4, -1, -2),
+                    "maximum": self.vector(4.5, 1, 1),
                 },
                 "coordinateConvention": "Right-handed, z-up",
             },
