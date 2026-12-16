@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "synthetic-test-fixture",
+  "label": "Synthetic four-band distribution used only to verify exact dice PMF comparison",
+  "acceptanceThreshold": 0.06,
+  "target": {
+    "bands": [
+      {
+        "id": "miss"
+      },
+      {
+        "id": "glancing"
+      },
+      {
+        "id": "solid"
+      },
+      {
+        "id": "critical"
+      }
+    ],
+    "counts": {
+      "miss": 10,
+      "glancing": 20,
+      "solid": 50,
+      "critical": 20
+    }
+  },
+  "candidates": [
+    {
+      "id": "d6-single",
+      "family": "d6-pool",
+      "dice": [
+        6
+      ],
+      "modifier": 0,
+      "outcomeBands": [
+        {
+          "id": "miss",
+          "minimum": 1,
+          "maximum": 1
+        },
+        {
+          "id": "glancing",
+          "minimum": 2,
+          "maximum": 2
+        },
+        {
+          "id": "solid",
+          "minimum": 3,
+          "maximum": 5
+        },
+        {
+          "id": "critical",
+          "minimum": 6,
+          "maximum": 6
+        }
+      ]
+    },
+    {
+      "id": "d6-pool-2",
+      "family": "d6-pool",
+      "dice": [
+        6,
+        6
+      ],
+      "modifier": 0,
+      "outcomeBands": [
+        {
+          "id": "miss",
+          "minimum": 2,
+          "maximum": 3
+        },
+        {
+          "id": "glancing",
+          "minimum": 4,
+          "maximum": 5
+        },
+        {
+          "id": "solid",
+          "minimum": 6,
+          "maximum": 9
+        },
+        {
+          "id": "critical",
+          "minimum": 10,
+          "maximum": 12
+        }
+      ]
+    },
+    {
+      "id": "polyhedral-d8",
+      "family": "polyhedral",
+      "dice": [
+        8
+      ],
+      "modifier": 0,
+      "outcomeBands": [
+        {
+          "id": "miss",
+          "minimum": 1,
+          "maximum": 2
+        },
+        {
+          "id": "glancing",
+          "minimum": 3,
+          "maximum": 3
+        },
+        {
+          "id": "solid",
+          "minimum": 4,
+          "maximum": 7
+        },
+        {
+          "id": "critical",
+          "minimum": 8,
+          "maximum": 8
+        }
+      ]
+    }
+  ]
+}
