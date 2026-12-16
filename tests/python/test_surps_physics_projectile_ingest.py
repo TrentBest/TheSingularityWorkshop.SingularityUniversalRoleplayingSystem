@@ -89,8 +89,8 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
             "target": {
                 "id": "test-target",
                 "boundsMetres": {
-                    "minimum": self.vector(0, -1, -1),
-                    "maximum": self.vector(2, 1, 1),
+                    "minimum": self.vector(0, -1, -2),
+                    "maximum": self.vector(12, 1, 1),
                 },
                 "coordinateConvention": "Right-handed, z-up",
             },
