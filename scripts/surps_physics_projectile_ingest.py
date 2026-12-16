@@ -271,7 +271,10 @@ def ingest_projectile_records(document: dict[str, Any]) -> dict[str, Any]:
             band_id = matches[0]
         counts[band_id] += 1
         result["outcomeBandId"] = band_id
-        canonical_trial = json.dumps(trial, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        try:
+            canonical_trial = json.dumps(trial, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        except (TypeError, ValueError) as exc:
+            raise ProjectileIngestionError(f"run {run_id}: source trial is not finite canonical JSON") from exc
         result["sourceRecordSha256"] = hashlib.sha256(canonical_trial.encode("utf-8")).hexdigest()
         source_runs.append(result)
 
