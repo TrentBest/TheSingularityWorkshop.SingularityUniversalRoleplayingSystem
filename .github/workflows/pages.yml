@@ -11,6 +11,8 @@ on:
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
       - 'tests/python/test_game_shop.py'
       - 'tests/python/test_surps_dice_calibration.py'
+      - 'tests/python/test_surps_physics_projectile_ingest.py'
+      - 'scripts/surps_physics_projectile_ingest.py'
       - 'tests/python/test_catalogue_scene_proof.py'
       - 'tests/python/test_surps_catalog_validation.py'
       - 'tests/python/test_surps_contribution_integrity.py'
@@ -129,6 +131,8 @@ jobs:
         run: python tests/python/test_game_shop.py
       - name: Validate exact SURPS dice distribution analysis
         run: python tests/python/test_surps_dice_calibration.py
+      - name: Validate source-pinned Physics projectile ingestion
+        run: python tests/python/test_surps_physics_projectile_ingest.py
       - name: Validate character sheet SVG catalog and studio integration
         run: python tests/python/test_character_sheet_assets.py
       - name: Validate Embassy Reception player/referee boundary and composition
