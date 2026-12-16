@@ -20,7 +20,7 @@ The first vertical slice is archery: a defined bow-draw/release procedure, skill
 | StoryBuilder | Fictional canon, campaign, scene and character continuity | Physical measurements or rules adjudication |
 | Renderer / Visualize | Visualization of sourced traces and distributions | Authoritative simulation outcomes |
 
-The current source contract names in issue #20—`GestureDefinition`, `GestureExperienceProfiles`, `EvaluatedPose`, `ProjectileImpactDiagnostics`, and `PHYSICS_RUN_RECORD_CONTRACT`—are integration targets. A consumer must inspect the exact provider revisions and adapt to their real schemas; this document does not invent provider APIs.
+The Gesture names in issue #20—`GestureDefinition`, `GestureExperienceProfiles`, and `EvaluatedPose`—identify the upstream procedure/sampling area to inspect. Physics' current development source concretely exposes `ProjectileExperimentRunRecord`, `ProjectileTargetIntersection`, and `ProjectileImpactDiagnostics`; the shared `PHYSICS_RUN_RECORD_CONTRACT` remains a proposed interoperability envelope, not a universal runtime type. The SURPS adapter consumes those actual domain-owned shapes and preserves their identities and SI-unit boundaries.
 
 ## Pipeline
 
@@ -44,7 +44,7 @@ The current Gestures development documentation is explicit: its implemented expe
 
 Therefore, the archery study must not claim a skill-dependent hit distribution until Gestures implements and tests the needed launch/aim channels (or a different, already-supported measured channel is deliberately selected). This is a real upstream dependency, not something SURPS may simulate with invented offsets. The first SURPS increment can validate the study envelope and dice-analysis method against a supplied, clearly labelled fixture; it cannot claim end-to-end physical archery calibration yet.
 
-Physics has a related boundary: its [run-record contract](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/docs/PHYSICS_RUN_RECORD_CONTRACT.md) is a proposed interoperability envelope, not yet a universal runtime type. Existing projectile/contact experiments retain domain-owned record shapes. SURPS must consume the exact current experiment record and preserve its payload; it must not assume that a generic `ProjectileImpactDiagnostics` API is already available.
+Physics has a related boundary: its [run-record contract](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/docs/PHYSICS_RUN_RECORD_CONTRACT.md) is a proposed interoperability envelope, not a universal runtime type. The actual projectile run record stores the declared experiment and sampled states; the point/AABB intersection API reports a confirmed geometric hit or miss; and `ProjectileImpactDiagnostics` derives incoming momentum and kinetic energy for a confirmed hit. It does not infer impulse, deformation, penetration, damage, or energy transfer. The [SURPS ingestion adapter](physics-projectile-ingestion.md) validates and aggregates these provider-owned outputs without reproducing Physics calculations.
 
 ## Statistical contract
 
