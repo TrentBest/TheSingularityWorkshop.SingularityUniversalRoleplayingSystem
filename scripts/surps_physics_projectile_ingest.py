@@ -137,6 +137,11 @@ def _validate_run_record(value: Any) -> tuple[dict[str, Any], str]:
     step_count = definition.get("stepCount")
     if isinstance(step_count, bool) or not isinstance(step_count, int) or step_count < 1:
         raise ProjectileIngestionError("Physics run-record definition.stepCount must be a positive integer")
+    _vector(definition.get("initialPosition"), "trial.runRecord.definition.initialPosition")
+    _vector(definition.get("gravity"), "trial.runRecord.definition.gravity")
+    _number(definition.get("launchSpeed"), "trial.runRecord.definition.launchSpeed", 0)
+    _number(definition.get("elevationDegrees"), "trial.runRecord.definition.elevationDegrees")
+    _number(definition.get("azimuthDegrees"), "trial.runRecord.definition.azimuthDegrees")
     delta_time = _number(definition.get("deltaTime"), "trial.runRecord.definition.deltaTime", 0)
     if delta_time <= 0:
         raise ProjectileIngestionError("Physics run-record definition.deltaTime must be positive")
@@ -153,13 +158,15 @@ def _validate_run_record(value: Any) -> tuple[dict[str, Any], str]:
         _vector(sample.get("velocity"), f"trial.runRecord.samples[{index}].velocity")
         if elapsed <= previous_time:
             raise ProjectileIngestionError("Physics projectile sample times must be strictly increasing")
+        if not _close(elapsed, index * delta_time):
+            raise ProjectileIngestionError("Physics projectile sample time does not match its logical step")
         previous_time = elapsed
     if not _close(previous_time, step_count * delta_time):
         raise ProjectileIngestionError("Physics final sample time does not match stepCount * deltaTime")
     return record, run_id
 
 
-def _validate_trial(trial_value: Any, target_id: str) -> dict[str, Any]:
+def _validate_trial(trial_value: Any, target_id: str, target_bounds: dict[str, Any]) -> dict[str, Any]:
     trial = _object(trial_value, "trial")
     run_record, run_id = _validate_run_record(trial.get("runRecord"))
     intersection = _object(trial.get("intersection"), "trial.intersection")
@@ -186,6 +193,9 @@ def _validate_trial(trial_value: Any, target_id: str) -> dict[str, Any]:
     elapsed = _number(state.get("elapsedTime"), f"run {run_id}.intersectionState.elapsedTime", 0)
     position = _vector(state.get("position"), f"run {run_id}.intersectionState.position")
     velocity = _vector(state.get("velocity"), f"run {run_id}.intersectionState.velocity")
+    for axis in ("x", "y", "z"):
+        if position[axis] < target_bounds["minimum"][axis] - 1e-9 or position[axis] > target_bounds["maximum"][axis] + 1e-9:
+            raise ProjectileIngestionError(f"run {run_id}: intersection position is outside the declared target bounds")
     diagnostic = _object(diagnostics, f"run {run_id}.impactDiagnostics")
     if diagnostic.get("modelId") != IMPACT_MODEL or str(diagnostic.get("modelVersion")) != "1":
         raise ProjectileIngestionError(f"run {run_id}: unsupported Physics impact-diagnostics model/version")
@@ -240,7 +250,7 @@ def ingest_projectile_records(document: dict[str, Any]) -> dict[str, Any]:
     seen_runs: set[str] = set()
     for index, trial in enumerate(trials):
         try:
-            result = _validate_trial(trial, target_id)
+            result = _validate_trial(trial, target_id, target["boundsMetres"])
         except ProjectileIngestionError as exc:
             raise ProjectileIngestionError(f"trials[{index}]: {exc}") from exc
         run_id = result["runId"]
