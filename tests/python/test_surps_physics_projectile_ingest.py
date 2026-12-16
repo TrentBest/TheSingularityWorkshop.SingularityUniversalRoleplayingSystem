@@ -48,10 +48,13 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
             "completedSteps": 2,
         }
 
-    def trial(self, run_id, hit, energy=None, speed=10.0):
+    def trial(self, run_id, hit, speed=10.0):
+        impact_position = self.vector(speed * 0.5, 0, -1.22625)
+        impact_velocity = self.vector(speed, 0, -4.905)
+        energy = 0.5 * 0.2 * (speed * speed + 4.905 * 4.905)
         state = {
-            "position": self.vector(1, 0, 0),
-            "velocity": self.vector(speed, 0, 0),
+            "position": impact_position,
+            "velocity": impact_velocity,
             "elapsedTime": 0.5,
         } if hit else None
         intersection = {
@@ -70,10 +73,10 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
                 "runId": run_id,
                 "targetId": "test-target",
                 "timeSeconds": 0.5,
-                "positionMetres": self.vector(1, 0, 0),
-                "velocityMetresPerSecond": self.vector(speed, 0, 0),
+                "positionMetres": impact_position,
+                "velocityMetresPerSecond": impact_velocity,
                 "massKilograms": 0.2,
-                "momentumKilogramMetresPerSecond": self.vector(0.2 * speed, 0, 0),
+                "momentumKilogramMetresPerSecond": self.vector(0.2 * speed, 0, -0.2 * 4.905),
                 "kineticEnergyJoules": energy,
             }
         return {"runRecord": self.run_record(run_id, speed), "intersection": intersection, "impactDiagnostics": diagnostic}
@@ -94,14 +97,14 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
             "classification": {
                 "missBandId": "miss",
                 "hitEnergyBands": [
-                    {"bandId": "low", "minimumJoules": 0, "maximumJoules": 10},
-                    {"bandId": "high", "minimumJoules": 10, "maximumJoules": None},
+                    {"bandId": "low", "minimumJoules": 0, "maximumJoules": 20},
+                    {"bandId": "high", "minimumJoules": 20, "maximumJoules": None},
                 ],
             },
             "trials": [
                 self.trial("run-miss", False),
-                self.trial("run-low", True, 5.0),
-                self.trial("run-high", True, 20.0),
+                self.trial("run-low", True, speed=10.0),
+                self.trial("run-high", True, speed=20.0),
             ],
         }
 
@@ -112,6 +115,7 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
         self.assertEqual(report["target"]["bands"], ["miss", "low", "high"])
         self.assertEqual(report["target"]["counts"], {"miss": 1, "low": 1, "high": 1})
         self.assertEqual(report["sourceRuns"][2]["outcomeBandId"], "high")
+        self.assertEqual(len(report["sourceRuns"][1]["sourceRecordSha256"]), 64)
 
     def test_rejects_run_identity_mismatch(self):
         document = self.fixture()
