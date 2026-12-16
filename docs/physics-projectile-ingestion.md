@@ -1,6 +1,6 @@
 # Physics projectile ingestion for SURPS
 
-**Status:** source-pinned input adapter implemented; live multi-trial Physics sampling and Gestures-to-Physics orchestration remain external integration gates.
+**Status:** source-pinned input adapter implemented; live multi-trial Physics sampling and Gestures-to-Physics orchestration remain external integration gates. Input shape: [physics-projectile-ingestion.schema.json](../schemas/physics-projectile-ingestion.schema.json).
 
 ## Responsibility boundary
 
