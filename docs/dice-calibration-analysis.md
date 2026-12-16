@@ -1,6 +1,6 @@
 # SURPS exact dice-distribution analysis
 
-**Status:** first deterministic analyzer implemented; upstream physical calibration remains pending.
+**Status:** deterministic analyzer and finite-sample uncertainty diagnostics implemented; upstream physical calibration remains pending.
 
 ## Responsibility
 
@@ -22,6 +22,12 @@ D_{TV}(P,Q)=\frac{1}{2}\sum_j |P_j-Q_j|.
 
 The report also exposes maximum per-band absolute error, the exact number of equally likely raw dice outcomes, the best candidate overall, and the best candidate per adapter family. Candidates are ranked by distance with stable tie-breakers. A candidate is marked accepted only when the input explicitly supplies an `acceptanceThreshold`; the analyzer does not invent a universal tolerance.
 
+## Finite-sample uncertainty
+
+For every observed target band, the report includes a two-sided 95% Wilson score interval for that band's empirical proportion. Each interval includes its observed count, common sample count, point estimate, confidence level, method, and lower/upper bounds.
+
+These are **marginal per-band intervals**, not simultaneous family-wise intervals across the full outcome vocabulary. They assume independent binomial observations for the individual band indicator. They do not correct selection bias, clustered/dependent observations, an unrepresentative sample, or errors in how outcomes were classified. The intervals are descriptive uncertainty diagnostics only: they do not alter candidate ranking and are not silently substituted for the explicitly configured total-variation acceptance threshold.
+
 ## Input contract
 
 A version-1 input contains:
@@ -38,10 +44,10 @@ The outcome-band mapping is a rules-design input. It is not learned from the his
 
 ## Synthetic proving fixture
 
-[`synthetic-dice-calibration.example.json`](examples/synthetic-dice-calibration.example.json) is deliberately labelled `synthetic-test-fixture`. Its 100 outcomes and mappings are hand-authored test data, not Gestures samples, Physics run records, archery odds, or a calibrated SURPS rule. The regression suite checks exact 2d6 enumeration, total-variation distance, adapter-family ranking, invalid mapping rejection, and deterministic CLI output.
+[`synthetic-dice-calibration.example.json`](examples/synthetic-dice-calibration.example.json) is deliberately labelled `synthetic-test-fixture`. Its 100 outcomes and mappings are hand-authored test data, not Gestures samples, Physics run records, archery odds, or a calibrated SURPS rule. The regression suite checks exact 2d6 enumeration, total-variation distance, Wilson interval bounds and edge cases, adapter-family ranking, invalid mapping rejection, and deterministic CLI output.
 
 ## Current boundary and next gates
 
-Implemented here: deterministic exact PMF enumeration for explicit candidates, outcome-band mapping validation, total-variation and per-band error reporting, stable candidate ranking, and a CLI regression fixture.
+Implemented here: deterministic exact PMF enumeration for explicit candidates, outcome-band mapping validation, total-variation and per-band error reporting, marginal Wilson intervals for finite sample proportions, stable candidate ranking, and a CLI regression fixture.
 
-Not implemented here: candidate-expression generation/search-space construction, confidence intervals for finite empirical samples, raw Physics record ingestion, source-run reconciliation, Gestures sampling, or a calibrated sourcebook projection. The next integration increment should adapt one real Physics experiment record without changing Physics ownership, then bind the resulting measured band counts and source artifacts to the calibration-study provenance schema. Archery remains gated on Gestures' missing launch/aim variation channels and Physics' actual experiment record adapter.
+Not implemented here: candidate-expression generation/search-space construction, simultaneous multinomial confidence regions, raw Physics record ingestion, source-run reconciliation, Gestures sampling, or a calibrated sourcebook projection. The next integration increment should adapt one real Physics experiment record without changing Physics ownership, then bind the resulting measured band counts and source artifacts to the calibration-study provenance schema. Archery remains gated on Gestures' missing launch/aim variation channels and Physics' actual experiment record adapter.
