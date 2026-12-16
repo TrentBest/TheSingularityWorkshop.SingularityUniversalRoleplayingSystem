@@ -29,6 +29,29 @@ class ExactDiceCalibrationTests(unittest.TestCase):
         self.assertAlmostEqual(best["totalVariationDistance"], 1 / 18)
         self.assertTrue(best["acceptedByConfiguredThreshold"])
 
+    def test_wilson_intervals_are_reported_per_band_and_labeled_marginal(self):
+        report = calibration.analyze_calibration(self.fixture())
+        uncertainty = report["targetUncertainty"]
+        self.assertEqual(uncertainty["method"], "wilson-score")
+        self.assertEqual(uncertainty["confidenceLevel"], 0.95)
+        self.assertIn("not simultaneous", uncertainty["interpretation"])
+        miss = uncertainty["bands"]["miss"]
+        self.assertEqual(miss["observedCount"], 10)
+        self.assertEqual(miss["sampleCount"], 100)
+        self.assertAlmostEqual(miss["observedProportion"], 0.1)
+        self.assertLess(miss["lower"], 0.1)
+        self.assertGreater(miss["upper"], 0.1)
+        self.assertGreaterEqual(miss["lower"], 0.0)
+        self.assertLessEqual(miss["upper"], 1.0)
+
+    def test_wilson_interval_handles_zero_and_all_successes(self):
+        lower_zero, upper_zero = calibration._wilson_interval(0, 20)
+        lower_all, upper_all = calibration._wilson_interval(20, 20)
+        self.assertEqual(lower_zero, 0.0)
+        self.assertGreater(upper_zero, 0.0)
+        self.assertLess(lower_all, 1.0)
+        self.assertEqual(upper_all, 1.0)
+
     def test_best_candidate_is_reported_per_adapter_family(self):
         report = calibration.analyze_calibration(self.fixture())
         self.assertEqual(report["bestCandidateByFamily"]["d6-pool"], "d6-pool-2")
