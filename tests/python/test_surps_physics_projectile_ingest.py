@@ -55,8 +55,8 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
         impact_velocity = self.vector(speed, 0, impact_vertical_velocity)
         energy = 0.5 * 0.2 * (speed * speed + impact_vertical_velocity * impact_vertical_velocity)
         state = {
-            "position": impact_position,
-            "velocity": impact_velocity,
+            "position": copy.deepcopy(impact_position),
+            "velocity": copy.deepcopy(impact_velocity),
             "elapsedTime": impact_time,
         } if hit else None
         intersection = {
@@ -75,10 +75,10 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
                 "runId": run_id,
                 "targetId": "test-target",
                 "timeSeconds": impact_time,
-                "positionMetres": impact_position,
-                "velocityMetresPerSecond": impact_velocity,
+                "positionMetres": copy.deepcopy(impact_position),
+                "velocityMetresPerSecond": copy.deepcopy(impact_velocity),
                 "massKilograms": 0.2,
-                "momentumKilogramMetresPerSecond": self.vector(0.2 * speed, 0, -0.2 * 4.905),
+                "momentumKilogramMetresPerSecond": self.vector(0.2 * speed, 0, 0.2 * impact_vertical_velocity),
                 "kineticEnergyJoules": energy,
             }
         return {"runRecord": self.run_record(run_id, speed), "intersection": intersection, "impactDiagnostics": diagnostic}
