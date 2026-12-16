@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter
 from fractions import Fraction
@@ -17,6 +18,7 @@ from typing import Any
 
 
 STANDARD_POLYHEDRAL = {4, 6, 8, 10, 12, 20}
+WILSON_95_Z = 1.959963984540054
 
 
 class CalibrationInputError(ValueError):
@@ -56,6 +58,20 @@ def _validate_target(target: dict[str, Any]) -> tuple[list[str], dict[str, int],
     if total <= 0:
         raise CalibrationInputError("target counts must contain at least one observed outcome")
     return band_ids, normalized, total
+
+
+def _wilson_interval(successes: int, trials: int) -> tuple[float, float]:
+    """Return the two-sided 95% Wilson score interval for one binomial proportion."""
+    proportion = successes / trials
+    z_squared = WILSON_95_Z ** 2
+    denominator = 1 + z_squared / trials
+    center = (proportion + z_squared / (2 * trials)) / denominator
+    margin = (
+        WILSON_95_Z
+        * math.sqrt(proportion * (1 - proportion) / trials + z_squared / (4 * trials ** 2))
+        / denominator
+    )
+    return max(0.0, center - margin), min(1.0, center + margin)
 
 
 def _dice_support(sides: list[int], modifier: int) -> Counter[int]:
@@ -142,6 +158,18 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
     band_ids, counts, sample_count = _validate_target(target)
     target_probabilities = {
         band_id: Fraction(counts[band_id], sample_count) for band_id in band_ids
+    }
+    target_uncertainty = {
+        band_id: {
+            "observedCount": counts[band_id],
+            "sampleCount": sample_count,
+            "observedProportion": round(float(target_probabilities[band_id]), 12),
+            "confidenceLevel": 0.95,
+            "method": "wilson-score",
+            "lower": round(_wilson_interval(counts[band_id], sample_count)[0], 12),
+            "upper": round(_wilson_interval(counts[band_id], sample_count)[1], 12),
+        }
+        for band_id in band_ids
     }
     candidates = document.get("candidates")
     if not isinstance(candidates, list) or not candidates:
@@ -237,6 +265,12 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
         "label": document.get("label", ""),
         "sampleCount": sample_count,
         "targetProbabilities": probability_map(target_probabilities),
+        "targetUncertainty": {
+            "method": "wilson-score",
+            "confidenceLevel": 0.95,
+            "interpretation": "Per-band marginal intervals; they are not simultaneous family-wise intervals.",
+            "bands": target_uncertainty,
+        },
         "metric": "total-variation-distance",
         "acceptanceThreshold": document.get("acceptanceThreshold"),
         "bestCandidateId": results[0]["id"],
@@ -246,7 +280,9 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
             "This analysis consumes supplied outcome-band counts; it does not sample Gestures or resolve Physics.",
             "Each candidate's explicit roll-total-to-outcome mapping is a game-design input, not inferred physical truth.",
             "Exact dice probabilities do not establish that the source histogram is measured, representative, or scientifically valid.",
-            "Acceptance is evaluated only when the caller supplies an explicit acceptanceThreshold.",
+            "Wilson intervals quantify marginal binomial sampling uncertainty only; they do not correct biased sampling or dependence between observations.",
+            "The per-band Wilson intervals are not simultaneous confidence intervals across all bands.",
+            "Acceptance is evaluated only when the caller supplies an explicit acceptanceThreshold; interval overlap is not used as an acceptance test.",
         ],
     }
 
