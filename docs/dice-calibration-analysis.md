@@ -35,7 +35,7 @@ A version-1 input contains:
 - `target.bands`: the ordered vocabulary of outcome-band IDs;
 - `target.counts`: observed counts keyed by exactly those IDs;
 - `candidates`: explicit dice expressions and explicit roll-total-to-band ranges;
-- optional `acceptanceThreshold`: a study policy value in [0, 1];
+- optional `acceptanceThreshold`: a finite numeric study policy value in [0, 1] (non-finite floats and out-of-range integers are rejected without lossy float coercion);
 - optional `sourceKind` and `label` for provenance/display.
 
 Every candidate must map every target band exactly once. Its inclusive integer ranges must be contiguous, non-overlapping, and cover every possible total from the minimum to maximum roll. D6-pool candidates may contain only d6; polyhedral candidates may use the standard d4/d6/d8/d10/d12/d20 set. Dice are independent fair dice in this exact enumeration model. To keep exact convolution bounded, the analyzer rejects any single candidate whose raw equally likely outcome space exceeds 2,000,000 combinations; this is a computational safety limit, not a game-design limit.
