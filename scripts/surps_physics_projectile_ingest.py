@@ -44,9 +44,15 @@ def _text(value: Any, label: str) -> str:
 
 
 def _number(value: Any, label: str, minimum: float | None = None) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or (isinstance(value, float) and not math.isfinite(value))):
         raise ProjectileIngestionError(f"{label} must be a finite number")
-    result = float(value)
+    try:
+        result = float(value)
+    except OverflowError as exc:
+        raise ProjectileIngestionError(f"{label} must be a finite number") from exc
+    if not math.isfinite(result):
+        raise ProjectileIngestionError(f"{label} must be a finite number")
     if minimum is not None and result < minimum:
         raise ProjectileIngestionError(f"{label} must be at least {minimum}")
     return result
