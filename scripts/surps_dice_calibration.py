@@ -115,6 +115,10 @@ def _map_to_bands(
             maximum = _integer(maximum, f"candidate.outcomeBands[{index}].maximum")
             if maximum < minimum:
                 raise CalibrationInputError(f"candidate outcome band {band_id} has maximum below minimum")
+        if maximum is None and index != len(ranges) - 1:
+            raise CalibrationInputError(
+                f"candidate outcome band {band_id} with no maximum must be the final range"
+            )
         if band_id in seen_ids:
             raise CalibrationInputError(f"candidate maps target band more than once: {band_id}")
         seen_ids.add(band_id)
