@@ -19,6 +19,7 @@ from typing import Any
 
 STANDARD_POLYHEDRAL = {4, 6, 8, 10, 12, 20}
 MAX_EXACT_OUTCOMES = 2_000_000
+MAX_STATISTICAL_SAMPLE_COUNT = 2**53
 WILSON_95_Z = 1.959963984540054
 
 
@@ -58,6 +59,11 @@ def _validate_target(target: dict[str, Any]) -> tuple[list[str], dict[str, int],
     total = sum(normalized.values())
     if total <= 0:
         raise CalibrationInputError("target counts must contain at least one observed outcome")
+    if total > MAX_STATISTICAL_SAMPLE_COUNT:
+        raise CalibrationInputError(
+            "target sample count exceeds the exact-integer statistical limit "
+            f"of {MAX_STATISTICAL_SAMPLE_COUNT:,}"
+        )
     return band_ids, normalized, total
 
 
