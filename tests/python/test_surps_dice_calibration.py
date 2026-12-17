@@ -63,6 +63,12 @@ class ExactDiceCalibrationTests(unittest.TestCase):
         with self.assertRaisesRegex(calibration.CalibrationInputError, "overlaps"):
             calibration.analyze_calibration(document)
 
+    def test_open_ended_outcome_band_must_be_final_range(self):
+        document = self.fixture()
+        document["candidates"][0]["outcomeBands"][0]["maximum"] = None
+        with self.assertRaisesRegex(calibration.CalibrationInputError, "must be the final range"):
+            calibration.analyze_calibration(document)
+
     def test_mapping_must_include_every_target_band(self):
         document = self.fixture()
         document["candidates"][0]["outcomeBands"].pop()
