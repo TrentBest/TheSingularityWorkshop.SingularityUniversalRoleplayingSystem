@@ -112,6 +112,12 @@ class ExactDiceCalibrationTests(unittest.TestCase):
         with self.assertRaisesRegex(calibration.CalibrationInputError, "finite number"):
             calibration.analyze_calibration(document)
 
+    def test_huge_integer_acceptance_threshold_is_rejected_as_out_of_range(self):
+        document = self.fixture()
+        document["acceptanceThreshold"] = 10 ** 400
+        with self.assertRaisesRegex(calibration.CalibrationInputError, "between 0 and 1"):
+            calibration.analyze_calibration(document)
+
     def test_cli_writes_deterministic_json_report(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "report.json"
