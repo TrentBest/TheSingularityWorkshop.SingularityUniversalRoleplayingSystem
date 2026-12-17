@@ -88,6 +88,30 @@ class ExactDiceCalibrationTests(unittest.TestCase):
         with self.assertRaisesRegex(calibration.CalibrationInputError, "standard"):
             calibration.analyze_calibration(document)
 
+    def test_candidate_enumeration_has_a_hard_resource_bound(self):
+        document = self.fixture()
+        document["candidates"][0]["dice"] = [6] * 9
+        with self.assertRaisesRegex(calibration.CalibrationInputError, "enumeration limit"):
+            calibration.analyze_calibration(document)
+
+    def test_schema_version_rejects_boolean_alias(self):
+        document = self.fixture()
+        document["schemaVersion"] = True
+        with self.assertRaisesRegex(calibration.CalibrationInputError, "schemaVersion 1"):
+            calibration.analyze_calibration(document)
+
+    def test_family_rejects_non_string_values_as_input_errors(self):
+        document = self.fixture()
+        document["candidates"][0]["family"] = []
+        with self.assertRaisesRegex(calibration.CalibrationInputError, "family"):
+            calibration.analyze_calibration(document)
+
+    def test_acceptance_threshold_rejects_non_finite_values(self):
+        document = self.fixture()
+        document["acceptanceThreshold"] = float("nan")
+        with self.assertRaisesRegex(calibration.CalibrationInputError, "finite number"):
+            calibration.analyze_calibration(document)
+
     def test_cli_writes_deterministic_json_report(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "report.json"
