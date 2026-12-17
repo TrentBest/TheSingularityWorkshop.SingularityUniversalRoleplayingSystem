@@ -30,6 +30,8 @@ These are **marginal per-band intervals**, not simultaneous family-wise interval
 
 ## Input contract
 
+The command-line parser rejects duplicate object member names at any nesting depth before domain validation. It does not rely on JSON parsers' differing last-value-wins behavior; ambiguous source documents fail as input errors.
+
 A version-1 input contains:
 
 - `target.bands`: the ordered vocabulary of outcome-band IDs;
