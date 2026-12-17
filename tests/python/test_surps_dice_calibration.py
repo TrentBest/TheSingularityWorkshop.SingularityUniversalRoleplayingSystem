@@ -76,6 +76,28 @@ class ExactDiceCalibrationTests(unittest.TestCase):
         with self.assertRaisesRegex(calibration.CalibrationInputError, "exactly match"):
             calibration.analyze_calibration(document)
 
+    def test_target_sample_count_rejects_wilson_float_overflow(self):
+        document = self.fixture()
+        document["target"]["counts"] = {
+            "miss": 10 ** 200,
+            "glancing": 0,
+            "solid": 0,
+            "critical": 0,
+        }
+        with self.assertRaisesRegex(calibration.CalibrationInputError, "exact-integer statistical limit"):
+            calibration.analyze_calibration(document)
+
+    def test_target_sample_count_accepts_exact_float_integer_boundary(self):
+        document = self.fixture()
+        document["target"]["counts"] = {
+            "miss": 2 ** 53,
+            "glancing": 0,
+            "solid": 0,
+            "critical": 0,
+        }
+        report = calibration.analyze_calibration(document)
+        self.assertEqual(report["sampleCount"], 2 ** 53)
+
     def test_d6_pool_rejects_non_d6_dice(self):
         document = self.fixture()
         document["candidates"][0]["dice"] = [8]
