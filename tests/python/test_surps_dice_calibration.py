@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -145,6 +147,13 @@ class ExactDiceCalibrationTests(unittest.TestCase):
         document["acceptanceThreshold"] = 10 ** 400
         with self.assertRaisesRegex(calibration.CalibrationInputError, "between 0 and 1"):
             calibration.analyze_calibration(document)
+
+    def test_cli_rejects_duplicate_json_object_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "duplicate.json"
+            source.write_text('{"schemaVersion":1,"target":{"bands":[],"bands":[]}}', encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(calibration.main([str(source)]), 1)
 
     def test_cli_writes_deterministic_json_report(self):
         with tempfile.TemporaryDirectory() as directory:
