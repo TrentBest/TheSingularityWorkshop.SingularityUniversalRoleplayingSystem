@@ -128,7 +128,7 @@ def _validate_run_record(value: Any) -> tuple[dict[str, Any], str]:
     record = _object(value, "trial.runRecord")
     if record.get("modelId") != RUN_MODEL or str(record.get("modelVersion")) != "1":
         raise ProjectileIngestionError("unsupported Physics projectile run-record model/version")
-    if record.get("schemaVersion") != 1:
+    if isinstance(record.get("schemaVersion"), bool) or record.get("schemaVersion") != 1:
         raise ProjectileIngestionError("Physics projectile run record must use schemaVersion 1")
     units = _object(record.get("units"), "trial.runRecord.units")
     for key, unit in REQUIRED_UNITS.items():
@@ -154,7 +154,8 @@ def _validate_run_record(value: Any) -> tuple[dict[str, Any], str]:
     samples = record.get("samples")
     if not isinstance(samples, list) or len(samples) != step_count + 1:
         raise ProjectileIngestionError("Physics run-record samples must contain the initial state plus every declared step")
-    if record.get("completedSteps") != step_count:
+    completed_steps = record.get("completedSteps")
+    if isinstance(completed_steps, bool) or completed_steps != step_count:
         raise ProjectileIngestionError("Physics run-record completedSteps does not match its definition")
     previous_time = -math.inf
     for index, raw_sample in enumerate(samples):
@@ -239,7 +240,9 @@ def _validate_trial(trial_value: Any, target_id: str, target_bounds: dict[str, A
 
 def ingest_projectile_records(document: dict[str, Any]) -> dict[str, Any]:
     """Validate Physics-owned projectile records and return SURPS outcome-band counts."""
-    if not isinstance(document, dict) or document.get("schemaVersion") != 1:
+    if (not isinstance(document, dict)
+            or isinstance(document.get("schemaVersion"), bool)
+            or document.get("schemaVersion") != 1):
         raise ProjectileIngestionError("input must be an object with schemaVersion 1")
     study_id = _text(document.get("studyId"), "studyId")
     source_revision = _text(document.get("physicsSourceRevision"), "physicsSourceRevision")
