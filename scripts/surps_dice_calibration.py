@@ -27,6 +27,16 @@ class CalibrationInputError(ValueError):
     """Raised when a calibration input is ambiguous or internally inconsistent."""
 
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject duplicate object members instead of silently accepting the last value."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise CalibrationInputError(f"duplicate JSON object key: {key}")
+        result[key] = value
+    return result
+
+
 def _integer(value: Any, label: str, minimum: int | None = None) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise CalibrationInputError(f"{label} must be an integer")
@@ -316,7 +326,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("output", type=Path, nargs="?", help="Optional report path; defaults to stdout")
     args = parser.parse_args(argv)
     try:
-        document = json.loads(args.input.read_text(encoding="utf-8"))
+        document = json.loads(
+            args.input.read_text(encoding="utf-8"),
+            object_pairs_hook=_reject_duplicate_json_keys,
+        )
         report = analyze_calibration(document)
         rendered = json.dumps(report, indent=2, sort_keys=True) + "\n"
         if args.output:
