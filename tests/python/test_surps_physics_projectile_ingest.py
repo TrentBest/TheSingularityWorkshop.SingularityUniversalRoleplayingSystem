@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
 import json
 import sys
 import tempfile
@@ -180,6 +182,13 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
         document["trials"][1]["impactDiagnostics"] = None
         with self.assertRaisesRegex(ingestion.ProjectileIngestionError, "impactDiagnostics"):
             ingestion.ingest_projectile_records(document)
+
+    def test_cli_rejects_duplicate_json_object_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "duplicate.json"
+            source.write_text('{"schemaVersion":1,"target":{"id":"first","id":"second"}}', encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(ingestion.main([str(source)]), 1)
 
     def test_cli_writes_deterministic_json(self):
         with tempfile.TemporaryDirectory() as directory:
