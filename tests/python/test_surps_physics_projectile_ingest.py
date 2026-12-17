@@ -137,6 +137,12 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
         with self.assertRaisesRegex(ingestion.ProjectileIngestionError, "duplicate Physics runId"):
             ingestion.ingest_projectile_records(document)
 
+    def test_rejects_unrepresentable_integer_measurements_as_input_errors(self):
+        document = self.fixture()
+        document["target"]["boundsMetres"]["minimum"]["x"] = 10 ** 400
+        with self.assertRaisesRegex(ingestion.ProjectileIngestionError, "must be a finite number"):
+            ingestion.ingest_projectile_records(document)
+
     def test_rejects_non_si_units_and_inconsistent_sample_count(self):
         document = self.fixture()
         document["trials"][0]["runRecord"]["units"]["position"] = "ft"
