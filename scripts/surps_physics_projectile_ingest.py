@@ -20,6 +20,16 @@ class ProjectileIngestionError(ValueError):
     """Raised when a supplied Physics record set cannot be safely reconciled."""
 
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject duplicate object members instead of silently accepting the last value."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ProjectileIngestionError(f"duplicate JSON object key: {key}")
+        result[key] = value
+    return result
+
+
 RUN_MODEL = "kinematics.constant-acceleration-projectile"
 INTERSECTION_MODEL = "collision.constant-acceleration-point-vs-aabb"
 IMPACT_MODEL = "collision.projectile-impact-diagnostics"
@@ -319,7 +329,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("output", type=Path, nargs="?", help="Optional output path; defaults to stdout")
     args = parser.parse_args(argv)
     try:
-        document = json.loads(args.input.read_text(encoding="utf-8"))
+        document = json.loads(
+            args.input.read_text(encoding="utf-8"),
+            object_pairs_hook=_reject_duplicate_json_keys,
+        )
         report = ingest_projectile_records(document)
         rendered = json.dumps(report, indent=2, sort_keys=True) + "\n"
         if args.output:
