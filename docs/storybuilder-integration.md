@@ -76,6 +76,10 @@ The next authored sequence should use StoryBuilder's shared cinematic grammar wh
 
 SURPS owns the book, rule and calibration facts; StoryBuilder owns scene/beat treatment, fictional continuity and visitor handoff; Renderer/Visualize own presentation; Gestures and Physics own their respective sampled and measured data. The current [Workshop Calibration Pipeline](calibration-pipeline.md) and [Singularity Games Shop contract](singularity-games-shop-experience.md) are the source-backed implementation handoff. The current site remains an illustrated 2D prototype, not a walkable 3D shop.
 
+### Destination identity and authored-beat binding
+
+The current StoryBuilder [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) is still marked proposed, and the [SURPS roster entry](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) records a documented handoff rather than an accepted route binding. The SURPS handoff does not yet include StoryBuilder-issued canonical destination/place/scene/revision identities and an exported ordered authored-beat manifest. Keep the canonical route unset; do not synthesize IDs or treat the five-beat technical outline above as StoryBuilder-authored canon. The binding gate is tracked in [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26). Once StoryBuilder supplies the declaration and beat manifest, SURPS can bind its source-backed proof assets to those exact authored identities without taking ownership of narrative continuity.
+
 The opening should be silent by default, skippable/replayable, reduced-motion aware, keyboard accessible, and usable without sound. Do not invent a live shopkeeper, synchronized campaign, animated miniature runtime, measured archery odds, or public deployment status.
 
 ## Governance
