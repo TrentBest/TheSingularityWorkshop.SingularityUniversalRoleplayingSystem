@@ -15,7 +15,7 @@ SURPS defines the roleplaying domain model: the concepts used to describe worlds
 - **Environment** — the circumstances and constraints in which entities exist and interact.
 - **Narrative** — the interpretation and organization of events, intentions, consequences, and change.
 
-These are initial working definitions, not a frozen schema. We will refine them against concrete use cases before committing to implementation contracts.
+These concepts remain an evolving domain vocabulary, but they are no longer only preliminary definitions: the repository now has concrete schemas and executable contracts for MicroBundles, rulebook views, scene entities and interactions, maps and nested Experiences, sourcebook composition, calibration studies, and provenance-bearing projections. The vocabulary is intentionally broader than any one schema; each bounded contract defines the validated shape and authority for its own concern. A concept being represented in a schema does not by itself imply that every runtime, persistence, federation, or provider integration is complete.
 
 ## Ecosystem boundaries
 
@@ -91,14 +91,18 @@ SURPS supplies the shared ontology through which inhabitants can be described. T
 5. Treat living illustrations as executable explanations, not decoration.
 6. Establish contracts from real use cases before proliferating abstractions.
 
-## Initial development sequence
+## Implementation maturity and next evolution
 
-1. Define the domain vocabulary and boundaries.
-2. Model a small set of representative entities and interactions.
-3. Validate the model against the dungeon inhabitant use case.
-4. Create the first source-book chapters from the validated vocabulary.
-5. Add living SVG explanations tied to those chapters.
-6. Introduce code and package boundaries only when the domain model warrants them.
+The repository has moved beyond vocabulary definition into several executable vertical slices:
+
+1. **Canonical content and views:** MicroBundle descriptors and content envelopes, local registries, audience-specific rulebook views, deterministic record resolution, and provenance-bearing projections are implemented. Cross-repository record federation, global collision detection, semantic dependency/version-range resolution, and runtime execution remain separate gates.
+2. **Provider discovery:** a pinned external-provider registry validates selected Physics-owned manifests without copying their domain records into SURPS. This is metadata discovery, not a general federated content loader or proof that a provider can execute in a host.
+3. **Interactive tabletop state:** the in-memory `SceneSession` owns revision-checked object lifecycle and adjudicated interaction intents, observer-scoped projections, portable snapshots, and a semantic event journal. Durable persistence, transport, purchase entitlement, terrain snapping, and physical input remain host/domain integrations.
+4. **Maps and Experiences:** stable map identities and validated nested-map relationships support parent-surface links to detailed child maps. Full spatial hosting and runtime composition remain responsibilities of the relevant Experience and execution domains.
+5. **Calibration and adapters:** SURPS validates study provenance, analyzes supplied outcome distributions, enumerates explicit dice candidates, and ingests source-pinned Physics projectile records. Production sampling, the missing Gestures release/aim channels, real multi-trial physical evidence, and approved calibrated sourcebook output remain outstanding.
+6. **Living publication:** sourcebook views, diagrams, interactive prototypes, and Pages artifacts expose the domain. Their maturity labels must distinguish executable behavior, generated artifacts, synthetic fixtures, conceptual presentation, and future immersive-host work.
+
+The next evolution should deepen these existing contracts against real provider and host evidence, then extend federation and runtime composition without moving ownership out of the domain repositories. New schemas, packages, and adapters should be introduced only where an executable use case demonstrates a real boundary.
 
 ## Development evidence and CiAi
 
