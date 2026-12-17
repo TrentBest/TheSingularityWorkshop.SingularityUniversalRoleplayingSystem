@@ -137,6 +137,22 @@ class PhysicsProjectileIngestionTests(unittest.TestCase):
         with self.assertRaisesRegex(ingestion.ProjectileIngestionError, "duplicate Physics runId"):
             ingestion.ingest_projectile_records(document)
 
+    def test_rejects_boolean_aliases_for_schema_and_step_versions(self):
+        document = self.fixture()
+        document["schemaVersion"] = True
+        with self.assertRaisesRegex(ingestion.ProjectileIngestionError, "schemaVersion 1"):
+            ingestion.ingest_projectile_records(document)
+
+        document = self.fixture()
+        document["trials"][0]["runRecord"]["schemaVersion"] = True
+        with self.assertRaisesRegex(ingestion.ProjectileIngestionError, "schemaVersion 1"):
+            ingestion.ingest_projectile_records(document)
+
+        document = self.fixture()
+        document["trials"][0]["runRecord"]["completedSteps"] = True
+        with self.assertRaisesRegex(ingestion.ProjectileIngestionError, "completedSteps"):
+            ingestion.ingest_projectile_records(document)
+
     def test_rejects_unrepresentable_integer_measurements_as_input_errors(self):
         document = self.fixture()
         document["target"]["boundsMetres"]["minimum"]["x"] = 10 ** 400
