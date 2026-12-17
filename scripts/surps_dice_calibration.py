@@ -179,7 +179,7 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
     if threshold_value is not None:
         if (isinstance(threshold_value, bool)
                 or not isinstance(threshold_value, (int, float))
-                or not math.isfinite(threshold_value)):
+                or (isinstance(threshold_value, float) and not math.isfinite(threshold_value))):
             raise CalibrationInputError("acceptanceThreshold must be a finite number")
         if threshold_value < 0 or threshold_value > 1:
             raise CalibrationInputError("acceptanceThreshold must be between 0 and 1")
