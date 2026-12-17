@@ -18,6 +18,7 @@ from typing import Any
 
 
 STANDARD_POLYHEDRAL = {4, 6, 8, 10, 12, 20}
+MAX_EXACT_OUTCOMES = 2_000_000
 WILSON_95_Z = 1.959963984540054
 
 
@@ -150,7 +151,9 @@ def _map_to_bands(
 
 def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
     """Rank explicit dice candidates by exact total-variation distance."""
-    if not isinstance(document, dict) or document.get("schemaVersion") != 1:
+    if (not isinstance(document, dict)
+            or isinstance(document.get("schemaVersion"), bool)
+            or document.get("schemaVersion") != 1):
         raise CalibrationInputError("input must be an object with schemaVersion 1")
     target = document.get("target")
     if not isinstance(target, dict):
@@ -171,6 +174,17 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
         }
         for band_id in band_ids
     }
+    threshold_value = document.get("acceptanceThreshold")
+    threshold = None
+    if threshold_value is not None:
+        if (isinstance(threshold_value, bool)
+                or not isinstance(threshold_value, (int, float))
+                or not math.isfinite(threshold_value)):
+            raise CalibrationInputError("acceptanceThreshold must be a finite number")
+        if threshold_value < 0 or threshold_value > 1:
+            raise CalibrationInputError("acceptanceThreshold must be between 0 and 1")
+        threshold = Fraction(str(threshold_value))
+
     candidates = document.get("candidates")
     if not isinstance(candidates, list) or not candidates:
         raise CalibrationInputError("candidates must be a non-empty array")
@@ -188,7 +202,7 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
         candidate_ids.add(candidate_id)
 
         family = candidate.get("family")
-        if family not in {"d6-pool", "polyhedral"}:
+        if not isinstance(family, str) or family not in {"d6-pool", "polyhedral"}:
             raise CalibrationInputError(f"candidate {candidate_id} family must be d6-pool or polyhedral")
         dice = candidate.get("dice")
         if not isinstance(dice, list) or not dice:
@@ -200,6 +214,14 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
             raise CalibrationInputError(
                 f"candidate {candidate_id} uses a die outside the standard d4/d6/d8/d10/d12/d20 set"
             )
+        exact_outcome_bound = 1
+        for side_count in sides:
+            exact_outcome_bound *= side_count
+            if exact_outcome_bound > MAX_EXACT_OUTCOMES:
+                raise CalibrationInputError(
+                    f"candidate {candidate_id} exceeds the exact enumeration limit "
+                    f"of {MAX_EXACT_OUTCOMES:,} raw outcomes"
+                )
         modifier = _integer(candidate.get("modifier", 0), f"candidate {candidate_id}.modifier")
         raw = _dice_support(sides, modifier)
         probabilities, outcome_count = _map_to_bands(
@@ -210,15 +232,6 @@ def analyze_calibration(document: dict[str, Any]) -> dict[str, Any]:
             for band_id in band_ids
         }
         distance = sum(absolute_errors.values(), Fraction(0, 1)) / 2
-        threshold_value = document.get("acceptanceThreshold")
-        threshold = None
-        if threshold_value is not None:
-            if isinstance(threshold_value, bool) or not isinstance(threshold_value, (int, float)):
-                raise CalibrationInputError("acceptanceThreshold must be a number")
-            if threshold_value < 0 or threshold_value > 1:
-                raise CalibrationInputError("acceptanceThreshold must be between 0 and 1")
-            threshold = Fraction(str(threshold_value))
-
         results.append({
             "id": candidate_id,
             "family": family,
