@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate local links, assets, and HTML anchors in the published SURPS site."""
+"""Validate local links, assets, and HTML/Markdown routes in the published SURPS site."""
 from __future__ import annotations
 
 import sys
@@ -48,15 +48,22 @@ def resolve_local_target(root: Path, source: Path, reference: str) -> tuple[Path
     if target.is_dir():
         candidates = (target / "index.html", target / "index.md", target / "README.md")
         target = next((candidate for candidate in candidates if candidate.is_file()), target / "index.html")
-    elif not target.exists() and not target.suffix:
-        candidates = (
-            target / "index.html",
-            target / "index.md",
-            target / "README.md",
-            target.with_suffix(".html"),
-            target.with_suffix(".md"),
-        )
-        target = next((candidate for candidate in candidates if candidate.is_file()), target)
+    elif not target.exists():
+        if not target.suffix:
+            candidates = (
+                target / "index.html",
+                target / "index.md",
+                target / "README.md",
+                target.with_suffix(".html"),
+                target.with_suffix(".md"),
+            )
+            target = next((candidate for candidate in candidates if candidate.is_file()), target)
+        elif target.suffix.lower() in {".html", ".htm"}:
+            # GitHub Pages/Jekyll publishes Markdown sources as HTML routes.
+            # Validate the source file when a link names that rendered route.
+            markdown_source = target.with_suffix(".md")
+            if markdown_source.is_file():
+                target = markdown_source
     return target, unquote(parts.fragment)
 
 
