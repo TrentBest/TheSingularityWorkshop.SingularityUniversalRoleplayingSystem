@@ -80,6 +80,20 @@ A terrain kit is a composable digital collection, not a one-off static model. It
 
 The shop may eventually present complete kits, individual components, themed collections, and expansion packs, but each must resolve to canonical content identities and truthful availability. The assembly editor/runtime belongs to its owning experience and spatial domains; SURPS defines only the roleplaying/session composition boundary.
 
+## Creator-authored artwork, painting, and asset reuse
+
+A book, miniature, terrain piece, or scene should be able to use creator-authored visual assets without SURPS owning the drawing, sculpting, painting, or rendering tools. A creator should be able to paint a book cover or illustration, paint a miniature or terrain surface, and reuse the resulting rights-cleared asset wherever its canonical content identity is referenced.
+
+The intended composition reuses existing Workshop capabilities:
+
+- **CreatorNetwork** owns creator projects, authored revisions, asset intake, provenance, attribution, licensing, and publication/distribution. A cover or miniature paint job remains a creator-owned artifact until it is accepted and published through the appropriate workflow.
+- **Experiences** owns the artist's authored stroke path, intent, and editable history.
+- **Physics** owns the supported brush/contact/material-transfer model and its physical observations. Its existing `BrushDepositionObservation` is a deterministic, provenance-bearing mass-accounting contract—not a complete paint-transfer solver. It records material mixture, substrate-local coordinates, brush inventory change, and evidence/source validity; it explicitly does not infer spreading, film thickness, absorption, evaporation, or drying. Do not present those effects as physically simulated until the owning Physics models support them.
+- **Visualize** owns retained surface updates and image payloads; **Renderer** owns their presentation. SURPS consumes the resulting approved asset references and does not create a parallel painting canvas or pixel pipeline.
+- **SURPS** owns only the relationship between the asset and the book/miniature/terrain/scene content that uses it: stable identity, revision, role (cover, illustration, miniature finish, terrain finish, scene art), compatibility, rights reference, and provenance.
+
+The same painting capability should serve multiple substrates and content kinds. A brush stroke is authored input; a Physics result is a model-backed transfer observation; a Visualize surface is a retained presentation artifact; a CreatorNetwork publication is a rights/provenance-governed deliverable. Those are related records, not interchangeable claims.
+
 ## Optional 3D-printing capability
 
 3D printing is an optional downstream use of suitable models—not the shop's pitch, required workflow, or primary measure of success.
@@ -118,7 +132,7 @@ A tracked-hand gesture is not a committed world action by itself. Reach, collisi
 | Scene representation, geometry presentation, rendering | Renderer / Visualize / GUI |
 | Semantic input mapping and modality adapters | FSM_UserIO / Gestures / host |
 | Collision, contact, reach constraints, physical outcomes | Physics / authoritative host |
-| Optional print-export rights and deliverable asset | Owning asset domain |
+| Creator projects, authored revisions, asset intake, provenance, licensing, and publication | CreatorNetwork |\n| Authored brush paths and editable creative history | Experiences |\n| Brush/contact/material-transfer physics and evidence | Physics |\n| Retained paint/surface payloads | Visualize |\n| Optional print-export rights and deliverable asset | Owning asset domain |
 
 ## Delivery gates
 
