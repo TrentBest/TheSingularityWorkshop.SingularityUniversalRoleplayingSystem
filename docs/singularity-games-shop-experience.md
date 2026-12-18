@@ -132,7 +132,11 @@ A tracked-hand gesture is not a committed world action by itself. Reach, collisi
 | Scene representation, geometry presentation, rendering | Renderer / Visualize / GUI |
 | Semantic input mapping and modality adapters | FSM_UserIO / Gestures / host |
 | Collision, contact, reach constraints, physical outcomes | Physics / authoritative host |
-| Creator projects, authored revisions, asset intake, provenance, licensing, and publication | CreatorNetwork |\n| Authored brush paths and editable creative history | Experiences |\n| Brush/contact/material-transfer physics and evidence | Physics |\n| Retained paint/surface payloads | Visualize |\n| Optional print-export rights and deliverable asset | Owning asset domain |
+| Creator projects, authored revisions, asset intake, provenance, licensing, and publication | CreatorNetwork |
+| Authored brush paths and editable creative history | Experiences |
+| Brush/contact/material-transfer physics and evidence | Physics |
+| Retained paint/surface payloads | Visualize |
+| Optional print-export rights and deliverable asset | Owning asset domain |
 
 ## Delivery gates
 
@@ -141,8 +145,9 @@ A tracked-hand gesture is not a committed world action by itself. Reach, collisi
 3. **Canonical content-to-scene binding:** every visible book, miniature, and terrain component resolves to a canonical domain identity and an approved asset. Planned content is visibly distinguished from available content.
 4. **Digital kit assembly:** validate terrain-kit manifests and demonstrate assembly/placement in a digital tabletop or game environment, with authoritative ownership and Physics boundaries.
 5. **MyVR manifestation:** reuse the host-neutral scene/content and semantic-intent contracts through MyVR's verified supported APIs. Hardware and tracked-hand support must be tested before being claimed.
-6. **Optional print export:** expose only where a domain provides a rights-cleared print representation and provenance. This gate must not block digital play.
-7. **Economy exchange:** add only through Economy's verified simulated purchase contract and a trusted host adapter. Keep purchase, entitlement, campaign selection, and rule activation distinct.
+6. **Creator painting and publication:** reuse the existing Experiences → Physics → Visualize → Renderer path for authored strokes, supported material transfer, retained surfaces, and presentation; publish accepted covers/illustrations/finishes through CreatorNetwork with rights and provenance. SURPS only binds those assets to canonical content identities.
+7. **Optional miniature/terrain manufacture:** where the owning domain supplies a rights-cleared, validated manufacturing representation, hand it to the Workshop's manufacturing/3D-printing capability with scale, units, material, orientation/support constraints, source revision, licence, and provenance intact. A digital preview is not a print-ready model, and SURPS does not implement a slicer or printer driver. This gate must not block digital play.
+8. **Economy exchange:** add only through Economy's verified simulated purchase contract and a trusted host adapter. Keep purchase, entitlement, campaign selection, and rule activation distinct.
 
 ## Regression coverage
 
