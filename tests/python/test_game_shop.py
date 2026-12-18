@@ -121,4 +121,18 @@ class GameShopTests(unittest.TestCase):
         self.assertIn("MyVR issue #48",brief)
         self.assertIn("never presented as manufacturing or fulfillment",brief)
 
+    def test_shop_exposes_honest_hermit_quest_adventure_campaign_path(self):
+        page=PAGE.read_text(encoding="utf-8")
+        contract=(ROOT/"docs"/"singularity-games-shop-experience.md").read_text(encoding="utf-8")
+        for token in ("The Adventure Forge", "01 · Quest", "02 · Adventure", "03 · Campaign",
+                      "Authoring lane · in progress", "not a live Hermit integration",
+                      "SURPS.SingularityUniversalRoleplayingSystem/issues/21"):
+            self.assertIn(token,page)
+        for token in ("Hermit-assisted content creation", "draft → preview → revise → submit for owner acceptance",
+                      "StoryBuilder", "Gauntlet", "CreatorNetwork",
+                      "generated draft", "must label it as in progress"):
+            self.assertIn(token,contract)
+        self.assertIn("The Adventure Forge", page)
+        self.assertNotIn("Hermit has published a campaign", page)
+
 if __name__=="__main__":unittest.main()
