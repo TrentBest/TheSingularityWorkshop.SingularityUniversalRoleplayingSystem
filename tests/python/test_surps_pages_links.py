@@ -35,6 +35,14 @@ class SurpsPagesLinkValidatorTests(unittest.TestCase):
             self.assertTrue(any("missing local href" in error for error in errors))
             self.assertTrue(any("missing anchor #absent" in error for error in errors))
 
+    def test_markdown_directory_indexes_are_valid_local_destinations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text('<a href="books/">Books</a>', encoding="utf-8")
+            (root / "books").mkdir()
+            (root / "books" / "index.md").write_text("# Books", encoding="utf-8")
+            self.assertEqual(validate(root), [])
+
     def test_parent_traversal_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "site"
