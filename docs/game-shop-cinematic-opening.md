@@ -1,6 +1,6 @@
 # SURPS Game Shop — Cinematic Opening Brief
 
-**Status:** first 2D browser cut implemented; bounded first-person WebGPU blockout prototype also implemented on `development`; authoritative Renderer/Visualize/SceneSession integration remains future work  
+**Status:** first 2D browser cut implemented; first-person WebGPU blockout prototype implemented (bounded; on `development`); authoritative Renderer/Visualize/SceneSession integration remains future work  
 **Owner:** SURPS Experience presentation  
 **Narrative coordination:** StoryBuilder  
 **Presentation targets:** Visualize for scene composition, Renderer for representation/execution, CreatorNetwork for rights-cleared music/SFX/voice assets  
@@ -51,7 +51,13 @@ The participant's primary destination is digital play in the Workshop's technolo
 
 This is a target design. The implemented opening remains the silent 24-second illustrated 2D cut. A separate first-person WebGPU blockout now provides bounded WASD/arrow movement, drag-look, a real catalogue-backed book focus/take/open flow, and a two-page reader loaded from the CORE Spying source. The blockout is local browser presentation: it does not yet consume a live SURPS SceneSession snapshot, Renderer-selected frame, Physics collision/contact, StoryBuilder scene manifest, miniature inventory, terrain assembly, MyVR, or print export.
 
-## Current shop implementation\n\nThe separate [`game-store-fps.html`](game-store-fps.html) preview is the first interactive spatial cut. It follows the custom WebGPU presentation pattern proven in Visualize's Starbase 01 WebGPU runner; it does not use Three.js or a third-party scene engine. The room, shelves, books, display cabinets, and table are a procedural blockout. Book entries are loaded from the generated canonical shop catalogue, and the CORE Spying reader fetches its authored Markdown source. Taking/staging is local presentation state only. The next integration step is to replace the blockout's local observer and interaction state with the owning host/Renderer/Visualize/Physics and SURPS SceneSession contracts, without duplicating those authorities.\n\nThe main `game-store.html` page remains the catalogue and tabletop-draft workspace; the first-person preview is a separate experimental destination while the host integration is proven.\n\n## Current shop implementation
+## Current shop implementation
+
+The separate [`game-store-fps.html`](game-store-fps.html) preview is the first interactive spatial cut. It follows the custom WebGPU presentation pattern proven in Visualize's Starbase 01 WebGPU runner; it does not use Three.js or a third-party scene engine. The room, shelves, books, display cabinets, and table are a procedural blockout. Book entries are loaded from the generated canonical shop catalogue, and the CORE Spying reader fetches its authored Markdown source. Taking/staging is local presentation state only. The next integration step is to replace the blockout's local observer and interaction state with the owning host/Renderer/Visualize/Physics and SURPS SceneSession contracts, without duplicating those authorities.
+
+The main `game-store.html` page remains the catalogue and tabletop-draft workspace; the first-person preview is a separate experimental destination while the host integration is proven.
+
+## Current shop implementation
 
 The browser shop loads the generated docs/assets/game-store-catalog.json projection of .surps/rulebook-backlog.json. Its category controls are generated from the category values actually present in that catalogue; the page does not maintain a second, hard-coded category list. The shelf count and category results therefore follow the canonical projection as it evolves.
 
