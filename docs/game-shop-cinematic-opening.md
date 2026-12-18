@@ -57,7 +57,7 @@ The separate [`game-store-fps.html`](game-store-fps.html) preview is the first i
 
 The main `game-store.html` page remains the catalogue and tabletop-draft workspace; the first-person preview is a separate experimental destination while the host integration is proven.
 
-## Current shop implementation
+## Catalogue and tabletop draft
 
 The browser shop loads the generated docs/assets/game-store-catalog.json projection of .surps/rulebook-backlog.json. Its category controls are generated from the category values actually present in that catalogue; the page does not maintain a second, hard-coded category list. The shelf count and category results therefore follow the canonical projection as it evolves.
 
