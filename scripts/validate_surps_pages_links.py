@@ -46,9 +46,16 @@ def resolve_local_target(root: Path, source: Path, reference: str) -> tuple[Path
     if not target.is_relative_to(root):
         raise ValueError(f"route escapes site root: {reference}")
     if target.is_dir():
-        target = target / "index.html"
+        candidates = (target / "index.html", target / "index.md", target / "README.md")
+        target = next((candidate for candidate in candidates if candidate.is_file()), target / "index.html")
     elif not target.exists() and not target.suffix:
-        candidates = (target / "index.html", target.with_suffix(".html"))
+        candidates = (
+            target / "index.html",
+            target / "index.md",
+            target / "README.md",
+            target.with_suffix(".html"),
+            target.with_suffix(".md"),
+        )
         target = next((candidate for candidate in candidates if candidate.is_file()), target)
     return target, unquote(parts.fragment)
 
