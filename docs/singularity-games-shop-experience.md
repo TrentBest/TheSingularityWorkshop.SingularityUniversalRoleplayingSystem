@@ -20,6 +20,27 @@ The shop presents digital content as meaningful in-world objects:
 
 The in-world object is a presentation of a digital asset or entitlement. It must not imply that a physical item has been manufactured, shipped, or delivered.
 
+## Hermit-assisted content creation
+
+The shop is also the discovery and eventual publication home for SURPS-related creative work: quests, adventures, campaigns, characters, scenarios, and supporting source material. Hermit is intended to help create this material, not to become a second SURPS rules engine or a second narrative authority.
+
+The first authoring vertical slice is deliberately ordered:
+
+1. **Quest draft.** Hermit proposes a self-contained premise, player-facing hook, objective, stakes, participants, choices, completion/failure/withdrawal conditions, selected SURPS book views, exact MicroBundle/rule revisions, and separated player/referee projections.
+2. **Adventure composition.** Accepted quests and additional authored scenes compose into a playable adventure. Branching and convergence reference canonical records rather than copying or renaming them.
+3. **Campaign composition.** An adventure becomes an installment in a continuing campaign with chronology, continuity requirements, open threads, and provenance-bound consequence proposals.
+
+The authoring lifecycle is **draft → preview → revise → submit for owner acceptance → accepted canonical content**. Hermit may use accepted content in play, but a generated draft, conversational response, or local preview is not canon and does not commit campaign state.
+
+Authority remains explicit:
+- **Hermit** proposes, drafts, revises, and assembles candidate creative material using approved specialist capabilities.
+- **SURPS** supplies the roleplaying ontology, rules, sourcebook/book-view identities, MicroBundle semantics, and adjudication contracts.
+- **StoryBuilder** assigns canonical quest/adventure/campaign/character/place/scene identities and owns chronology, choices, continuity, and accepted narrative consequences.
+- **Gauntlet** can provide deterministic conformance and adversarial evidence for accepted rule/content combinations; it does not author canon.
+- **CreatorNetwork** owns creator projects, revisions, finalized asset intake, provenance, and publication/distribution when a work is ready to publish.
+
+The first quest-to-campaign work item is tracked in [SURPS issue #21](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21). Until the authoring workflow is connected end-to-end, the shop may explain and link this pipeline but must label it as in progress; it must not imply that Hermit can already submit or publish canonical campaigns from this page.
+
 ## Participant journey
 
 1. **Arrival and orientation.** Start just inside the entrance. Give the participant a clear view toward the book walls, miniature displays, terrain collections, and central table. The shop's identity and its wayfinding should be diegetic, not a conventional landing-page hero.
