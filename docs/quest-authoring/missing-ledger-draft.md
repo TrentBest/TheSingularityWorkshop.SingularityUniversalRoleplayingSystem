@@ -2,7 +2,7 @@
 
 <small>Authoring state: **source-grounded draft / preview only** · Owner acceptance: **not requested or recorded** · Canonical StoryBuilder identity: **unassigned**</small>
 
-This packet turns the existing Missing Ledger scenario into a reviewable first quest candidate for the Adventure Forge. It is not a new scenario runtime, a second story schema, or a claim that Hermit has authored or accepted it. It deliberately reuses the existing SURPS experience graph and book selection.
+This packet turns the existing Missing Ledger scenario into a reviewable first quest candidate for the Adventure Forge. It is a SURPS-authored source packet, not a Hermit-generated artifact. It is not a new scenario runtime, a second story schema, or a claim that Hermit has authored or accepted it. It deliberately reuses the existing SURPS experience graph and book selection.
 
 ## Quest brief
 
