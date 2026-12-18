@@ -69,7 +69,7 @@ The final illustrated composition hands off to the existing shop page. The visit
 - bring a selected book to the central tabletop;
 - prepare and export a tabletop draft.
 
-The current implementation does **not** support walkable 3D navigation, authoritative inventory, checkout, purchase, ownership, multiplayer, or persistent shared campaigns. The cinematic must not imply those capabilities are live.
+The first-person WebGPU preview supports bounded camera walkabout and a local book take/open demonstration only. It does **not** yet provide Physics-backed collision/contact, authoritative inventory, actual tabletop placement, checkout, purchase, ownership, multiplayer, or persistent shared campaigns. The main catalogue page remains a 2D browser workspace. The cinematic must not imply those capabilities are live.
 
 ## StoryBuilder contract checkpoint
 
