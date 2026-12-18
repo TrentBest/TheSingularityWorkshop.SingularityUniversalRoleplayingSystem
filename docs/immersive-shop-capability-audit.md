@@ -14,7 +14,7 @@ The adjacent repositories contain important foundations. SURPS now has an exact-
 
 The first active-branch presentation slice is now committed on `development`: `docs/game-store.html`, `docs/assets/game-store-catalog.json`, `docs/assets/game-store-art/store-interior.svg`, `scripts/generate_surps_game_shop_catalog.py`, and `tests/python/test_game_shop.py`. The SURPS Pages landing page links to the shop. The Pages build checks the generated catalogue and the shop's local tabletop/payment boundary. The catalogue generator projects book identity/status/scope from `.surps/rulebook-backlog.json`; it does not create a second catalogue authority.
 
-The table currently composes books only. Miniatures/terrain remain withheld until domain-owned identities/assets are ready. Selecting a book for a session is not purchase, entitlement, or rule activation. No checkout UI is exposed in this slice. A new sample at samples/SurpsCatalogueSceneProof projects the generated catalogue through SceneSession → RenderSceneSnapshot → RenderFrame → RendererFrameAdapter → Visualizer → SvgVisualizerBackend and emits an SVG plus an identity/resource manifest. Exact-head Pages run 47767268303 passed at d8d4eef3; the artifact contains 103 sourcebook entities, 104 typed resources, and 103 ordered commands. The manifest records exact SURPS, Renderer, Visualize, FSM_API, ProtocolAi, and MicroBundleDomain commits. CiAi evidence run 47767268065 also passed. This does not establish a walkable host or GPU presentation; the Pages deploy job was skipped. The next milestones remain a real spatial/host path and a verified Economy-backed purchase-to-entitlement adapter.
+The table currently composes books only. Miniatures/terrain remain withheld until domain-owned identities/assets are ready. Selecting a book for a session is not purchase, entitlement, or rule activation. No checkout UI is exposed in this slice. A new sample at samples/SurpsCatalogueSceneProof projects the generated catalogue through SceneSession → RenderSceneSnapshot → RenderFrame → RendererFrameAdapter → Visualizer → SvgVisualizerBackend and emits an SVG plus an identity/resource manifest. Exact-head Pages run 47767268303 passed at d8d4eef3; the artifact contains 103 sourcebook entities, 104 typed resources, and 103 ordered commands. The manifest records exact SURPS, Renderer, Visualize, FSM_API, ProtocolAi, and MicroBundleDomain commits. CiAi evidence run 47767268065 also passed. This does not establish a production Experience-host integration or GPU presentation; the separate standalone FPS blockout is documented below, and the Pages deploy job was skipped. The next milestones remain a real spatial/host path and a verified Economy-backed purchase-to-entitlement adapter.
 
 ## Development follow-up — first-person spatial prototype (2026-12-18)
 
@@ -81,7 +81,7 @@ The earlier audit's statement that Economy lacked any coordinated purchase primi
 
 **Not established by the inspected sources**
 - A completed host provider catalogue and negotiation/activation path for the shop.
-- A runnable first-person scene host or a complete spatial input adapter.
+- A production runnable first-person Experience host or a complete spatial input adapter.
 - A production persistence/session authority for this shop.
 - A completed rendered Castle Siege or shop host Experience. Its tabletop vertical slice explicitly separates the implemented rules/report from future host presentation.
 
