@@ -74,6 +74,22 @@ class FirstPersonShopTests(unittest.TestCase):
         ):
             self.assertIn(token, brief)
 
+    def test_shop_contract_reuses_creator_painting_and_printing_domains(self):
+        contract = (ROOT / "docs" / "singularity-games-shop-experience.md").read_text(encoding="utf-8")
+        for token in (
+            "Creator-authored artwork, painting, and asset reuse",
+            "CreatorNetwork",
+            "Experiences",
+            "BrushDepositionObservation",
+            "not a complete paint-transfer solver",
+            "Visualize",
+            "Renderer",
+            "3D-printing capability",
+            "SURPS does not implement a slicer or printer driver",
+            "rights and provenance",
+        ):
+            self.assertIn(token, contract)
+
     def test_capability_audit_distinguishes_prototype_from_production_host(self):
         audit = AUDIT.read_text(encoding="utf-8")
         self.assertIn("first-person WebGPU blockout", audit)
