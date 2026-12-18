@@ -16,6 +16,16 @@ The first active-branch presentation slice is now committed on `development`: `d
 
 The table currently composes books only. Miniatures/terrain remain withheld until domain-owned identities/assets are ready. Selecting a book for a session is not purchase, entitlement, or rule activation. No checkout UI is exposed in this slice. A new sample at samples/SurpsCatalogueSceneProof projects the generated catalogue through SceneSession → RenderSceneSnapshot → RenderFrame → RendererFrameAdapter → Visualizer → SvgVisualizerBackend and emits an SVG plus an identity/resource manifest. Exact-head Pages run 47767268303 passed at d8d4eef3; the artifact contains 103 sourcebook entities, 104 typed resources, and 103 ordered commands. The manifest records exact SURPS, Renderer, Visualize, FSM_API, ProtocolAi, and MicroBundleDomain commits. CiAi evidence run 47767268065 also passed. This does not establish a walkable host or GPU presentation; the Pages deploy job was skipped. The next milestones remain a real spatial/host path and a verified Economy-backed purchase-to-entitlement adapter.
 
+## Development follow-up — first-person spatial prototype (2026-12-18)
+
+The first-person shop is no longer wholly future work. `docs/game-store-fps.html` now contains a bounded WebGPU room with first-person movement/look, shelf/book focus, a catalogue-backed take/open flow, and a two-page CORE Spying reader. The page remains an experimental, standalone browser presentation. It is not yet a production Workshop Experience host, and its local interaction state is not authoritative SURPS state.
+
+The existing generated Renderer/Visualize scene proof and the WebGPU blockout are separate artifacts:
+- **Renderer/Visualize proof:** canonical catalogue and participant-visible SceneSession projection → Renderer frame → Visualize SVG, with source revision evidence. CPU/SVG artifact generation only.
+- **WebGPU blockout:** locally rendered first-person spatial room and local book interaction. No live SceneSession proposal/adjudication, Physics collision/contact, Renderer/Visualize frame consumption, StoryBuilder scene manifest, or durable host integration yet.
+
+The next integration milestone is therefore not “add first-person navigation”; that bounded prototype exists. It is to replace the blockout's local observer/interaction state with the actual host and SURPS semantic lifecycle contracts, then verify the handoff with reproducible runtime evidence. Do not describe this as a completed playable Experience until the host can enter, inspect, take, open, stage/place, and adjudicate through the owning domains.
+
 ## Findings by owner
 
 ### SURPS — rules, book identity, and campaign composition
@@ -30,10 +40,15 @@ The table currently composes books only. Miniatures/terrain remain withheld unti
 - `samples/SurpsEconomyStore` checks out Economy `development`, builds against its source project, and composes the canonical book backlog into an Economy `CreatorShopCatalog`. The sample uses catalog identities/prices/media and export/import round-trip; it does **not** call `SimulationPurchaseBook` or execute a purchase.
 - The PR branch is divergent from current `development` (68 ahead / 7 behind) and remains draft. Its work is not treated as active-branch implementation.
 
-**Not present on `development`**
-- First-person navigation, a spatial input host, or a runnable interactive shop scene. The new console sample is a build-time scene projection/artifact generator, not a player host.
+**Present on `development` as a bounded prototype**
+- `docs/game-store-fps.html` is a first-person WebGPU blockout with bounded WASD/arrow movement, drag-look, catalogue-backed book focus/take/open, and a two-page reader loaded from the authored CORE Spying source. It is a real browser-side spatial presentation implementation, but browser runtime smoke evidence has not yet been recorded.
+- The blockout's camera, focus, take/open, and staging state are local presentation state. It does not submit authoritative `SceneSession` intents, use Physics collision/contact, consume a live Renderer-selected frame or Visualize scene, or run inside the production Workshop Experience/MyVR host.
+- The catalogue → `SceneSession` → Renderer → Visualize sample remains a separate deterministic CPU/SVG artifact proof. It does not make the WebGPU blockout a Renderer/Visualize-backed runtime.
+
+**Still not present on `development`**
 - An integrated Economy purchase adapter, authoritative shared basket, stock, ownership, or entitlement state.
 - A trusted campaign host that activates selected books/rules for a session.
+- A production spatial input/Experience provider path, durable session persistence, multiplayer coordination, or authoritative shop runtime.
 
 SURPS should continue to own canonical book identity, rule meaning, and the distinction between available, owned, selected, and active-in-session. It should not implement a parallel commerce ledger or claim the illustrated store is a walkable world.
 
