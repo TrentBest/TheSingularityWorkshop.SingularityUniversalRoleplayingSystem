@@ -23,6 +23,20 @@ class SurpsPagesLinkValidatorTests(unittest.TestCase):
             (root / "assets" / "shop.svg").write_text("<svg/>", encoding="utf-8")
             self.assertEqual(validate(root), [])
 
+    def test_markdown_source_satisfies_its_github_pages_html_route(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text(
+                '<a href="architecture.html">Architecture</a>'
+                '<a href="Theory/tabletop-campaign-composition.html">Campaign</a>',
+                encoding="utf-8",
+            )
+            (root / "architecture.md").write_text("# Architecture", encoding="utf-8")
+            theory = root / "Theory"
+            theory.mkdir()
+            (theory / "tabletop-campaign-composition.md").write_text("# Campaign", encoding="utf-8")
+            self.assertEqual(validate(root), [])
+
     def test_missing_targets_and_anchors_are_reported(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
