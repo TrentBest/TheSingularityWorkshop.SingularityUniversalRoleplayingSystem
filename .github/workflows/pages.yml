@@ -10,6 +10,8 @@ on:
       - 'tests/python/test_soviet_facility_opening.py'
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
       - 'tests/python/test_game_shop.py'
+      - 'tests/python/test_surps_pages_links.py'
+      - 'scripts/validate_surps_pages_links.py'
       - 'tests/python/test_surps_dice_calibration.py'
       - 'tests/python/test_surps_physics_projectile_ingest.py'
       - 'scripts/surps_physics_projectile_ingest.py'
@@ -173,6 +175,10 @@ jobs:
         run: |
           mkdir -p docs/schemas
           cp schemas/*.schema.json docs/schemas/
+      - name: Test the local Pages route validator
+        run: python tests/python/test_surps_pages_links.py
+      - name: Validate all generated Pages routes and HTML anchors
+        run: python scripts/validate_surps_pages_links.py docs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
