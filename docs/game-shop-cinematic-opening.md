@@ -1,10 +1,10 @@
 # SURPS Game Shop — Cinematic Opening Brief
 
-**Status:** first 2D browser cut and bounded first-person WebGPU blockout prototype implemented on `development`; authoritative Renderer/Visualize/SceneSession integration remains future work  
+**Status:** first 2D browser cut implemented; bounded first-person WebGPU blockout prototype also implemented on `development`; authoritative Renderer/Visualize/SceneSession integration remains future work  
 **Owner:** SURPS Experience presentation  
 **Narrative coordination:** StoryBuilder  
 **Presentation targets:** Visualize for scene composition, Renderer for representation/execution, CreatorNetwork for rights-cleared music/SFX/voice assets  
-**Implementation boundary:** the current shop is an illustrated browser prototype, not a walkable 3D/FPS host.
+**Implementation boundary:** the main shop remains an illustrated catalogue/tabletop workspace; a separate bounded first-person WebGPU blockout exists, but is not yet the authoritative production host.
 
 ## Creative intent
 
