@@ -27,7 +27,7 @@ These are authored narrative destinations already present in the graph; a human 
 
 | Role | Current source-backed description | Canonical identity |
 |---|---|---|
-| Mara | Source / clerk who copied part of the records | Awaiting StoryBuilder assignment |
+| Mara | Source / clerk who copied part of the records | awaiting StoryBuilder assignment |
 | The recipient | Person connected to the handoff | Unassigned; may remain unknown until play |
 | Boat repairer | Optional market contact with river-traffic knowledge | Awaiting StoryBuilder assignment if promoted to canon |
 | Player characters | Participating investigators | Supplied by the owning session/character contract |
