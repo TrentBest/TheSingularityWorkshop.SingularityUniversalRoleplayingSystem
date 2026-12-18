@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "docs" / "game-store-fps.html"
 CONTRACT = ROOT / "docs" / "game-shop-cinematic-opening.md"
+AUDIT = ROOT / "docs" / "immersive-shop-capability-audit.md"
 CATALOG = ROOT / "docs" / "assets" / "game-store-catalog.json"
 
 
@@ -72,6 +73,14 @@ class FirstPersonShopTests(unittest.TestCase):
             "The main `game-store.html` page remains the catalogue",
         ):
             self.assertIn(token, brief)
+
+    def test_capability_audit_distinguishes_prototype_from_production_host(self):
+        audit = AUDIT.read_text(encoding="utf-8")
+        self.assertIn("first-person WebGPU blockout", audit)
+        self.assertIn("local presentation state", audit)
+        self.assertIn("does not submit authoritative", audit)
+        self.assertIn("production Experience-host integration", audit)
+        self.assertNotIn("First-person navigation, a spatial input host, or a runnable interactive shop scene", audit)
 
 
 if __name__ == "__main__":
