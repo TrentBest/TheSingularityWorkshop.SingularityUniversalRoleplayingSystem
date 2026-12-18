@@ -63,6 +63,7 @@ class FirstPersonShopTests(unittest.TestCase):
 
     def test_documentation_marks_webgpu_cut_as_prototype_not_authoritative_host(self):
         brief = CONTRACT.read_text(encoding="utf-8")
+        self.assertNotIn("\\n", brief, "documentation must contain real line breaks, not escaped newline text")
         for token in (
             "first-person WebGPU blockout prototype implemented",
             "game-store-fps.html",
