@@ -126,7 +126,7 @@ class GameShopTests(unittest.TestCase):
         contract=(ROOT/"docs"/"singularity-games-shop-experience.md").read_text(encoding="utf-8")
         for token in ("The Adventure Forge", "01 · Quest", "02 · Adventure", "03 · Campaign",
                       "Authoring lane · in progress", "not a live Hermit integration",
-                      "SURPS.SingularityUniversalRoleplayingSystem/issues/21"):
+                      "TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21"):
             self.assertIn(token,page)
         for token in ("Hermit-assisted content creation", "draft → preview → revise → submit for owner acceptance",
                       "StoryBuilder", "Gauntlet", "CreatorNetwork",
