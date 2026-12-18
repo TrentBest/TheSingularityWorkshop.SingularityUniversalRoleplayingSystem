@@ -1,6 +1,6 @@
 # Singularity Games Shop — immersive destination contract
 
-**Status:** authored direction and delivery contract; the current Pages implementation remains an illustrated 2D browser shop.
+**Status:** authored direction and delivery contract; the main Pages shop remains an illustrated 2D catalogue/tabletop workspace, with a separate experimental first-person WebGPU blockout preview. The preview is not yet the authoritative Renderer/Visualize/SceneSession host.
 **Domain owner:** SURPS for book identity, registered sourcebook content, session composition, and roleplaying semantics.
 **Narrative coordinator:** StoryBuilder.
 **Presentation owners:** GUI, Renderer, and Visualize.
