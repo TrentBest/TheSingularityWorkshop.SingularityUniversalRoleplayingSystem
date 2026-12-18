@@ -135,4 +135,25 @@ class GameShopTests(unittest.TestCase):
         self.assertIn("The Adventure Forge", page)
         self.assertNotIn("Hermit has published a campaign", page)
 
+
+    def test_adventure_forge_quest_packet_is_source_grounded_and_unaccepted(self):
+        page=PAGE.read_text(encoding="utf-8")
+        packet=(ROOT/"docs"/"quest-authoring"/"missing-ledger-draft.md").read_text(encoding="utf-8")
+        graph=json.loads((ROOT/"experiences"/"missing-ledger"/"story-graph.json").read_text(encoding="utf-8"))
+        books=json.loads((ROOT/"experiences"/"missing-ledger"/"experience-books.json").read_text(encoding="utf-8"))
+        microbundle=json.loads((ROOT/".surps"/"microbundles"/"core-spying.microbundle.json").read_text(encoding="utf-8"))
+        self.assertIn('href="quest-authoring/missing-ledger-draft.md"',page)
+        self.assertIn("not a Hermit-generated artifact",packet)
+        self.assertIn("Canonical StoryBuilder identity: **unassigned**",packet)
+        self.assertIn("Owner acceptance: **not requested or recorded**",packet)
+        self.assertIn("No referee secrets are included in this public repository packet",packet)
+        self.assertIn("completion, failure, and withdrawal",packet.lower())
+        self.assertEqual(books["books"][0]["id"],"surps.core.spying")
+        self.assertEqual(microbundle["id"],"surps.microbundle.core.spying")
+        self.assertEqual(microbundle["version"],"0.1.0")
+        self.assertEqual(graph["experienceId"],books["experience"]["id"])
+        self.assertTrue(any(c.get("outcomeBranches") for n in graph["nodes"] for c in n["choices"]))
+        self.assertIn("surps.core.spying.resolution.outcome-bands",packet)
+        self.assertIn("awaiting StoryBuilder assignment",packet)
+
 if __name__=="__main__":unittest.main()
