@@ -76,6 +76,7 @@ class FirstPersonShopTests(unittest.TestCase):
 
     def test_shop_contract_reuses_creator_painting_and_printing_domains(self):
         contract = (ROOT / "docs" / "singularity-games-shop-experience.md").read_text(encoding="utf-8")
+        self.assertNotIn("\\\\n", contract, "shop contract must use real line breaks")
         for token in (
             "Creator-authored artwork, painting, and asset reuse",
             "CreatorNetwork",
