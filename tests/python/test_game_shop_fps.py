@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PAGE = ROOT / "docs" / "game-store-fps.html"
+CONTRACT = ROOT / "docs" / "game-shop-cinematic-opening.md"
+CATALOG = ROOT / "docs" / "assets" / "game-store-catalog.json"
+
+
+class FirstPersonShopTests(unittest.TestCase):
+    def test_first_person_page_is_a_real_webgpu_host_not_a_static_mockup(self):
+        page = PAGE.read_text(encoding="utf-8")
+        for token in (
+            '<canvas id="scene"',
+            "navigator.gpu.requestAdapter()",
+            "adapter.requestDevice()",
+            "createRenderPipeline",
+            "requestAnimationFrame(frame)",
+            "function move(dt)",
+            "function blocked(x,z)",
+            "pointermove",
+            "WASD",
+            "game-store.html",
+        ):
+            self.assertIn(token, page)
+        self.assertNotIn("three.js", page.lower())
+        self.assertNotIn("unpkg.com", page.lower())
+        self.assertNotIn("cdn.jsdelivr.net", page.lower())
+
+    def test_shelf_volumes_resolve_from_canonical_catalogue_and_book_source(self):
+        page = PAGE.read_text(encoding="utf-8")
+        catalogue = json.loads(CATALOG.read_text(encoding="utf-8"))
+        spying = next(book for book in catalogue["books"] if book["id"] == "surps.core.spying")
+        self.assertTrue(spying["sourcePath"])
+        for token in (
+            'fetch("assets/game-store-catalog.json")',
+            'b.id==="surps.core.spying"',
+            'fetch("books/core-spying.md")',
+            "function currentFocus()",
+            "function interact()",
+            "function openBook(book)",
+            "id=\"reader\"",
+            'id="previous"',
+            'id="next"',
+        ):
+            self.assertIn(token, page)
+        self.assertEqual(spying["status"], "draft")
+
+    def test_room_shows_table_and_honest_empty_asset_displays(self):
+        page = PAGE.read_text(encoding="utf-8")
+        for token in (
+            "Central assembly table",
+            "Empty display cabinets",
+            "no invented miniature inventory",
+            "Terrain component wall",
+            "Table staging request recorded",
+            "visible placement is the next interaction slice",
+        ):
+            self.assertIn(token, page)
+
+    def test_documentation_marks_webgpu_cut_as_prototype_not_authoritative_host(self):
+        brief = CONTRACT.read_text(encoding="utf-8")
+        for token in (
+            "first-person WebGPU blockout prototype implemented",
+            "game-store-fps.html",
+            "does not yet consume a live SURPS SceneSession snapshot",
+            "not use Three.js",
+            "The main `game-store.html` page remains the catalogue",
+        ):
+            self.assertIn(token, brief)
+
+
+if __name__ == "__main__":
+    unittest.main()
