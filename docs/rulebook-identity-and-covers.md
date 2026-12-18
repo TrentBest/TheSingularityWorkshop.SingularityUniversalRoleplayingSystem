@@ -48,7 +48,29 @@ Every published or CI-admissible rulebook must have a cover image. A title page 
 - The cover artwork is distinct from the small LOD badge. The badge communicates classification and level; the cover image communicates the book's subject and visual identity.
 - Canonical publisher assets are the only permitted remote image references in an otherwise self-contained cover. Do not replace them with a locally redrawn logo or personal avatar.
 
-## Descriptor-driven publication opt-in\n\nA book opts into the first automated asset pass by setting `publication.generate: true` in its entry in `.surps/participation.json`. The descriptor declares `coverArtwork`, `cover`, `lodBadge`, and `acknowledgementsPath`. The generator reads only opted-in entries by default and supports `--check` for deterministic CI verification.\n\nThe initial pilot is CORE Spying. Its subject artwork is separate from the generated cover frame; the generated cover combines that artwork with canonical publisher text, category, LOD badge, title, and edition. The generated acknowledgements page records only descriptor-supplied contributor, rights, and provenance data. An empty contributor list is reported honestly; no author or permission is inferred.\n\nThe animated Workshop moniker is rendered at the top of both the Markdown book presentation and the generated SVG cover. The generated cover also uses the canonical Workshop footer PNG. The publisher identity is sourced from the descriptor and the Workshop-wide branding contract; it is not replaced by a static text wordmark.\n\nTracking and next stages: [SURPS automated book publishing issue #14](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/14).\n\n## LOD badge
+## Descriptor-driven publication opt-in
+
+A book opts into the first automated asset pass by setting `publication.generate: true` in its entry in `.surps/participation.json`. The descriptor declares `coverArtwork`, `cover`, `lodBadge`, and `acknowledgementsPath`. The generator reads only opted-in entries by default and supports `--check` for deterministic CI verification.
+
+The initial pilot is CORE Spying. Its subject artwork is separate from the generated cover frame; the generated cover combines that artwork with canonical publisher text, category, LOD badge, title, and edition. The generated acknowledgements page records only descriptor-supplied contributor, rights, and provenance data. An empty contributor list is reported honestly; no author or permission is inferred.
+
+The animated Workshop moniker is rendered at the top of both the Markdown book presentation and the generated SVG cover. The generated cover also uses the canonical Workshop footer PNG. The publisher identity is sourced from the descriptor and the Workshop-wide branding contract; it is not replaced by a static text wordmark.
+
+Tracking and next stages: [SURPS automated book publishing issue #14](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/14).
+
+## Creator-authored cover artwork
+
+Book-specific cover artwork may be created with the Workshop's existing creator tooling rather than hand-authored as a SURPS-specific drawing pipeline.
+
+- A creator may paint or otherwise author the cover/illustration through the existing Experiences → Physics → Visualize → Renderer composition, using only the physical brush/material behavior that Physics actually supports.
+- CreatorNetwork owns the creator project, revision lineage, rights, attribution, licence, and publication decision.
+- SURPS publication admission consumes an accepted, rights-cleared artwork artifact and records its stable source identity/revision and provenance alongside the book descriptor. The repository-local `coverArtwork` input remains the deterministic source for the generated cover; a remote creator preview URL is not a reproducible build input.
+- The SURPS generator composes the admitted artwork with canonical publisher identity, book title, edition, and LOD presentation. It does not create or repaint the artwork itself.
+- A cover image may be generated as a publication frame around creator artwork; that does not make the underlying painting process physically simulated. Keep authored stroke history, Physics transfer observations, retained Visualize surface data, and the final published cover as distinct records.
+
+The same approved creator asset may be referenced by a book, an adventure, a miniature, terrain, or a scene where its owner grants the corresponding rights. Reuse does not transfer authorship or silently broaden the licence.
+
+## LOD badge
 
 Use the shared SVG badge family at `docs/assets/rulebook-lod-{N}.svg`. The numeric LOD in the descriptor must match the badge filename and visible badge text. Extend the family as needed; do not substitute a badge from another level.
 
