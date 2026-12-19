@@ -39,7 +39,7 @@ Authority remains explicit:
 - **Gauntlet** can provide deterministic conformance and adversarial evidence for accepted rule/content combinations; it does not author canon.
 - **CreatorNetwork** owns creator projects, revisions, finalized asset intake, provenance, and publication/distribution when a work is ready to publish.
 
-The first quest-to-campaign work item is tracked in [SURPS issue #21](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21). Until the authoring workflow is connected end-to-end, the shop may explain and link this pipeline but must label it as in progress; it must not imply that Hermit can already submit or publish canonical campaigns from this page.
+The creator-station expansion, provenance gates, and bounded Hermit permissions are detailed in the [Hermit Creator Workbench contract](hermit-creator-workbench.md). The first quest-to-campaign work item is tracked in [SURPS issue #21](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21). Until the authoring workflow is connected end-to-end, the shop may explain and link this pipeline but must label it as in progress; it must not imply that Hermit can already submit or publish canonical campaigns from this page.
 
 ## Participant journey
 
