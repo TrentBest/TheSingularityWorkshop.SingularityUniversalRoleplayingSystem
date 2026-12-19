@@ -1,89 +1,55 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Enter the SURPS Sourcebook Emporium: browse living sourcebooks, explore roleplaying rules, and prepare a new adventure.">
-  <title>SURPS — Singularity Games Shop</title>
-  <style>
-    :root { color-scheme: dark; --bg:#10151b; --panel:#18212b; --ink:#edf3f8; --muted:#a8b7c6; --line:#344453; --accent:#83d6c4; --gold:#e9c77b; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:radial-gradient(ellipse at 75% 0%,#263d48 0,transparent 45%),var(--bg); color:var(--ink); font:16px/1.65 system-ui,sans-serif; }
-    a { color:var(--accent); }
-    .wrap { width:min(1100px,calc(100% - 40px)); margin:auto; }
-    header { padding:22px 0; border-bottom:1px solid var(--line); }
-    .brand { letter-spacing:.16em; text-transform:uppercase; font-size:.78rem; color:var(--accent); }
-    .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:42px; align-items:center; padding:76px 0 64px; }
-    h1 { font-size:clamp(2.5rem,6vw,5.2rem); line-height:1.02; letter-spacing:-.045em; margin:.2em 0; }
-    h2 { line-height:1.15; }
-    .lead { color:var(--muted); font-size:1.2rem; max-width:660px; }
-    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; }
-    .scene { width:100%; margin:0; overflow:hidden; background:linear-gradient(145deg,#1d3039,#111a22); border:1px solid var(--line); border-radius:22px; box-shadow:0 25px 80px #0006; }
-    .scene img { display:block; width:100%; height:auto; }
-    .scene figcaption { padding:12px 16px; color:var(--muted); font-size:.78rem; border-top:1px solid var(--line); }
-    .links a.primary { background:var(--accent); color:#10201d; font-weight:800; }
-    .links a.primary.secondary { background:transparent; color:var(--ink); border-color:var(--gold); }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:12px 0 70px; }
-    article { background:#17212bce; border:1px solid var(--line); border-radius:16px; padding:22px; }
-    article p { color:var(--muted); margin-bottom:0; }
-    .links { display:flex; flex-wrap:wrap; gap:18px; margin-top:26px; }
-    .links a { display:inline-block; padding:10px 16px; border:1px solid var(--accent); border-radius:999px; text-decoration:none; }
-    footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:.9rem; }
-    @media(max-width:760px) { .hero { grid-template-columns:1fr; padding:48px 0; } .grid { grid-template-columns:1fr; } }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="Enter the SURPS Singularity Games Shop. Walk its first-person sourcebook floor and bring a world to the table.">
+<title>SURPS · Enter the Singularity Games Shop</title>
+<style>
+:root{color-scheme:dark;--ink:#edf4e9;--muted:#a9b9aa;--mint:#a8e5c1;--gold:#e8c783;--glass:rgba(8,18,14,.78);--line:rgba(207,236,210,.2)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101713;color:var(--ink);font-family:system-ui,sans-serif}
+#shop{position:fixed;inset:0;width:100%;height:100%;border:0;background:#101713}
+#veil{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 42%,rgba(24,53,39,.35),rgba(3,10,7,.88) 78%);transition:opacity .7s,visibility .7s}
+#veil.entered{opacity:0;visibility:hidden;pointer-events:none}
+.intro{width:min(720px,100%);padding:clamp(26px,5vw,54px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(20,43,32,.96),rgba(7,17,13,.97));box-shadow:0 35px 120px #000b;position:relative;overflow:hidden}
+.intro:after{content:"";position:absolute;width:360px;height:360px;right:-190px;top:-210px;border:1px solid #b7e9c12b;border-radius:50%;box-shadow:0 0 0 35px #b7e9c110,0 0 0 75px #b7e9c108;pointer-events:none}
+.kicker{font:11px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(42px,8vw,82px);line-height:.92;letter-spacing:-.065em;margin:20px 0 18px;max-width:600px}
+h1 em{font-style:normal;color:var(--mint)}
+p{max-width:560px;color:#bfd0c0;line-height:1.7;font-size:14px}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+button,a{font:inherit;text-decoration:none;cursor:pointer}
+#enter{border:0;border-radius:10px;padding:14px 20px;background:linear-gradient(110deg,#bde9c3,#e7d49b);color:#14281d;font-weight:850;letter-spacing:.04em}
+a{color:var(--mint);font-size:12px}
+.specs{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font:10px ui-monospace,monospace;color:#9db5a1;letter-spacing:.08em}
+.specs span:before{content:"◆";color:var(--mint);margin-right:7px}
+.hud{position:fixed;z-index:3;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.brand,.help{padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:var(--glass);backdrop-filter:blur(12px);font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.brand{color:var(--mint)}.help{color:#d0dfd1;text-align:right}
+#failure{display:none;position:fixed;z-index:6;inset:auto 18px 18px 18px;padding:14px 16px;border:1px solid #b98954;border-radius:10px;background:#1d1710;color:#f2d8ad;font:12px/1.5 ui-monospace,monospace}
+@media(max-width:600px){.hud{top:9px;left:9px;right:9px}.help{max-width:180px}.specs{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<header><div class="wrap brand">The Singularity Workshop · SURPS / Singularity Games Shop</div></header>
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <div class="eyebrow">A living library of worlds</div>
-      <h1>The Adventure<br>Is Waiting.</h1>
-      <p class="lead">The Singularity Games Shop is where worlds become playable. Browse sourcebooks, discover adventures and campaign material, and bring selected volumes to the central table. Hermit's quest → adventure → campaign creation path is taking shape alongside the shop; generated drafts remain proposals until their owners accept them as canon.</p>
-      <div class="links">
-        <a class="primary" href="game-store-opening.html">Watch the arrival · 24 seconds</a>
-        <a href="singularity-games-shop-experience.md">Singularity Games Shop · immersive destination &amp; digital terrain vision</a>
-        <a class="primary secondary" href="game-store.html">Enter the Singularity Games Shop</a>
-        <a href="game-store-fps.html">Walk the shop · first-person WebGPU preview</a>
-        <a href="game-manual.md">Read the SURPS Core Game Manual</a>
-        <a href="system-guide.html">Explore the Living System Guide</a>
-        <a href="behavior-and-adapters.md">One behavior · two adapters</a>
-        <a href="calibration-pipeline.md">Workshop Calibration Lab · simulation to dice</a>
-        <a href="living-rulebook-standard.md">Living rulebook standard</a>
-        <a href="participating-repository-adoption.md">Repository adoption tracker</a>
-        <a href="character-studio.html">Create a character · Character Studio</a>
-        <a href="living-world-and-character-studio.md">Living character sheets &amp; world surfaces</a>
-        <a href="map-studio.html">Compose a map · Map Workshop</a>
-        <a href="surface-assets-and-tiles.md">Living maps, tile library &amp; SVG contract</a>
-        <a href="architecture.html">Explore the architecture</a>
-        <a href="rulebooks.html">Explore domain rulebooks</a>
-        <a href="registration-and-behavior.html">Explore rule registration &amp; behavior</a>
-        <a href="book-contribution-contract.md">Book contributions &amp; experience composition</a>
-        <a href="player-and-editor-manual.md">Player &amp; editor technical companion</a>
-        <a href="Theory/">Theory: roleplaying history</a>
-        <a href="Theory/tabletop-campaign-composition.html">Tabletop campaign composition</a>
-        <a href="books/">Browse source books</a>        <a href="game-store-opening.html">Watch the game shop opening · The Adventure Is Waiting</a>
-        <a href="game-store.html">Enter the SURPS game shop · browse books &amp; prepare a table</a>
-        <a href="game-shop-cinematic-opening.md">Game shop cinematic · “The Adventure Is Waiting” production brief</a>
-        <a href="experiences/missing-ledger/">Play a short spy mission · The Missing Ledger</a>        <a href="experiences/soviet-facility-opening/">Enter a Cold War cinematic opening · Site K-17</a>
-        <a href="scenario-story-graphs.md">Explore choice-driven story graphs</a>
-        <a href="storybuilder-integration.md">StoryBuilder campaign and SURPS rules integration</a>
-        <a href="https://trentbest.github.io/StoryBuilder/">Visit StoryBuilder — The Archive</a>
-        <a href="visual-workshop.html">Open the GUI + Visualize workshop</a>
-        <a href="review.html">Human review checklist</a>
-        <a href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem">View repository</a>
-      </div>
-    </div>
-    <figure class="scene"><img src="assets/game-store-art/store-interior.svg" alt="The Singularity Games Shop: warm bookcases, illustrated sourcebooks, digital miniature displays, terrain shelves, and a central adventure table."><figcaption>The Singularity Games Shop is the current 2D Pages destination, with a canonical sourcebook catalogue and local tabletop draft. The Adventure Forge is an authoring preview, not yet a live Hermit integration. A separate first-person WebGPU blockout is available as an experimental preview; authoritative host integration and tracked-hand input remain future work.</figcaption></figure>
-  </section>
-  <section class="grid" aria-label="Project foundations">
-    <article><div class="eyebrow">01 · Library</div><h2>Books with identity</h2><p>Every registered volume keeps its stable book ID, edition, authored source, and publication provenance.</p></article>
-    <article><div class="eyebrow">02 · Rules</div><h2>Play with consequences</h2><p>Domain-owned actions are proposed, checked against the current scene revision, and committed only through adjudication.</p></article>
-    <article><div class="eyebrow">03 · Workshop</div><h2>Compose an adventure</h2><p>Bring selected books to the central table. The current draft stays local until a trusted campaign host exists.</p></article>
-    <article><div class="eyebrow">04 · Adventure Forge</div><h2>Quest to campaign</h2><p>Hermit-assisted authoring is in progress: draft a quest, compose an adventure, then build a campaign while StoryBuilder preserves canon and continuity. <a href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21">Track the first vertical slice</a>.</p></article>
-  </section>
-</main>
-<footer><div class="wrap">An evolving project of The Singularity Workshop · Browse the books, inspect the proof, and follow the rules back to their owning domain.</div></footer>
+<iframe id="shop" title="First-person SURPS Singularity Games Shop" src="game-store-fps.html"></iframe>
+<div class="hud"><div class="brand">SURPS / Singularity Games Shop</div><div class="help">WASD · MOVE &nbsp; MOUSE · LOOK<br>E · TAKE / OPEN &nbsp; F · TABLE REQUEST</div></div>
+<section id="veil" aria-label="Enter the shop">
+<div class="intro">
+<div class="kicker">The Singularity Workshop · A place to begin</div>
+<h1>The Adventure<br>Is <em>Waiting.</em></h1>
+<p>This is not a catalogue page. Step through the doors into the Singularity Games Shop. Walk the floor, approach the sourcebooks, take one in hand, and open its pages. The central table is where a world becomes a game.</p>
+<p>The shop is an experimental first-person WebGPU experience. Its current book interaction is a local preview; campaign activation, authoritative ownership and physical tabletop placement are not yet connected.</p>
+<div class="actions"><button id="enter" type="button">ENTER THE SHOP&nbsp; →</button><a href="singularity-games-shop-experience.md">Shop domain &amp; experience brief</a><a href="books/">Sourcebook library</a></div>
+<div class="specs"><span>FIRST-PERSON WALKTHROUGH</span><span>LIVE CATALOGUE VOLUMES</span><span>WEBGPU RENDERING</span></div>
+</div>
+</section>
+<div id="failure" role="status">The first-person renderer could not start. Try a current browser with WebGPU enabled, or open the shop preview directly.</div>
+<script>
+const frame=document.getElementById('shop'),veil=document.getElementById('veil'),enter=document.getElementById('enter');
+enter.addEventListener('click',()=>{veil.classList.add('entered');frame.focus();});
+frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d&&d.querySelector('#loading')){const loading=d.querySelector('#loading');const observer=new MutationObserver(()=>{if(loading.classList.contains('hidden'))observer.disconnect();else if(loading.textContent.includes('FAILED'))document.getElementById('failure').style.display='block';});observer.observe(loading,{attributes:true,childList:true,subtree:true});}}catch{}});
+</script>
 </body>
 </html>
