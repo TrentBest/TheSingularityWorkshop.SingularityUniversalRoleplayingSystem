@@ -73,6 +73,14 @@ class FirstPersonShopTests(unittest.TestCase):
 
     def test_room_shows_table_and_honest_empty_asset_displays(self):
         page = PAGE.read_text(encoding="utf-8")
+        for malformed in (
+            ";\\nconst stagedBooks",
+            "}};\\nconst tabletop",
+            "colors.gold);\\n // Staged volumes",
+            ";}\\nfunction currentTable",
+            ";}\\nfunction rebuildShopGeometry",
+        ):
+            self.assertNotIn(malformed, page, "WebGPU module must contain real source line breaks")
         for token in (
             "Central assembly table",
             "Empty display cabinets",
