@@ -62,9 +62,9 @@ static SceneSession CreateShopSession()
 {
     var actions = new[]
     {
-        new SceneAction("book.take", "manipulate", RequiresReferee: true, SceneActionEffect.TakeIntoInventory),
-        new SceneAction("book.open", "read", RequiresReferee: true, SceneActionEffect.OpenBook),
-        new SceneAction("book.turn-page", "read", RequiresReferee: true, SceneActionEffect.TurnBookSpread)
+        new SceneAction("book.take", "manipulate", true, SceneActionEffect.TakeIntoInventory),
+        new SceneAction("book.open", "read", true, SceneActionEffect.OpenBook),
+        new SceneAction("book.turn-page", "read", true, SceneActionEffect.TurnBookSpread)
     };
     return new SceneSession(
     [
