@@ -8,6 +8,19 @@ The Singularity Games Shop is also a creative Workshop. Hermit should be able to
 
 This is not a claim that the current Pages preview already hosts Hermit. The first-person WebGPU scene now includes a physical Creator Desk with a source-pinned local draft editor. It can save a draft in the current browser tab and export Markdown. It has no connected Hermit process, authenticated creator identity, durable CreatorNetwork project, rights service, or publication adapter.
 
+## Existing Hermit authoring capabilities to reuse
+
+Hermit already has SURPS-specific authoring modules; SURPS should integrate those contracts rather than duplicate their validators or creator journal:
+
+- [Hermit SURPS adventure authoring](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/blob/development/docs/SURPS_ADVENTURE_AUTHORING.md) documents `createHermitSurpsAdventureWorkflow` in `src/surps-adventure.js`. The host supplies `generateText`, cancellation/stage callbacks, optional research/environment adapters, and host-owned draft metadata. The workflow validates a bounded campaign proposal and creates an unpublished creator draft with the existing provenance path.
+- [Hermit SURPS quest authoring](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/blob/development/docs/SURPS_QUEST_AUTHORING.md) documents `createSurpsQuestDraft` in `src/surps-quest.js`. It validates a quest against an exact campaign snapshot plus host-supplied campaign ID, revision ID, and SHA-256 digest. It does not create canonical StoryBuilder IDs or resolve game rules.
+- [Hermit's creator workflow](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/blob/development/docs/CREATOR_WORKFLOW.md) and [creator workbench](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/blob/development/creator-workbench.html) already provide immutable draft revisions, source references, review records, journal import/export, and a CreatorNetwork handoff boundary. The static workbench is a local editor; it does not itself provide a live model provider or durable authenticated storage.
+- Hermit's generic content-production journal and production-to-draft projection preserve model/tool/source evidence where a trusted host supplies it. Those records should remain Hermit-owned; SURPS should pin references and validate roleplaying-specific inputs.
+
+The intended SURPS host integration is therefore: pin the selected book/rule/campaign snapshot and digest; call Hermit's adventure workflow through a host-supplied model adapter; validate a quest against that exact campaign revision; return an unpublished creator draft/revision to the Creator Desk; then require human review and rights declaration before any CreatorNetwork handoff. StoryBuilder receives accepted narrative proposals and assigns canonical scene/beat identities. A browser page must never hold provider credentials or invoke a privileged model adapter directly.
+
+**Current gap:** these Hermit modules are implemented in the Hermit repository, but SURPS Pages does not yet embed the Hermit workbench or call the host-supplied workflow. The local Creator Desk remains a deliberately limited drafting/export prototype.
+
 ## Ownership and authority
 
 | Concern | Owner |
