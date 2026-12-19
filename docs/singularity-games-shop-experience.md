@@ -9,7 +9,7 @@
 
 ## North star
 
-The participant should arrive in the **Singularity Games Shop** as a person entering a place, not as a visitor opening a product grid. The Pages root now makes that first-person view the default destination: a full-viewport shop scene with a diegetic arrival threshold, rather than a conventional catalogue landing page. The intended flagship is positioned just inside the shop entrance. The participant can orient themselves, see the shop floor, approach shelves and display cases, inspect individual objects, and discover a central tabletop area.
+The participant should arrive in the **Singularity Games Shop** as a person entering a place, not as a visitor opening a product grid. The Pages root now makes that first-person view the default destination: a full-viewport shop scene with a diegetic arrival threshold, rather than a conventional catalogue landing page. The intended flagship is a first-person view positioned just inside the shop entrance. The participant can orient themselves, see the shop floor, approach shelves and display cases, inspect individual objects, and discover a central tabletop area.
 
 The shop presents digital content as meaningful in-world objects:
 - Authored SURPS books appear as books on shelves, with stable book identity, edition, authorship, and source provenance.
