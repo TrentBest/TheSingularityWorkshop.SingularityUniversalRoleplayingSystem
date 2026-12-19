@@ -1,10 +1,10 @@
 # SURPS Game Shop — Cinematic Opening Brief
 
-**Status:** first 2D browser cut implemented; first-person WebGPU blockout prototype implemented (bounded; on `development`); authoritative Renderer/Visualize/SceneSession integration remains future work  
+**Status:** full-viewport first-person WebGPU shop entry and bounded walk-through implemented on `development`; the silent 2D opening remains available as a secondary experience; Creator Desk prototype added; authoritative Renderer/Visualize/SceneSession integration remains future work  
 **Owner:** SURPS Experience presentation  
 **Narrative coordination:** StoryBuilder  
 **Presentation targets:** Visualize for scene composition, Renderer for representation/execution, CreatorNetwork for rights-cleared music/SFX/voice assets  
-**Implementation boundary:** the main shop remains an illustrated catalogue/tabletop workspace; a separate bounded first-person WebGPU blockout exists, but is not yet the authoritative production host.
+**Implementation boundary:** the Pages root opens the first-person WebGPU shop. The illustrated `game-store.html` catalogue/tabletop workspace and silent 2D opening remain secondary workspaces; the FPS scene is not yet the authoritative production host.
 
 ## Creative intent
 
@@ -49,13 +49,13 @@ The future scene should reveal distinct content experiences:
 
 The participant's primary destination is digital play in the Workshop's technology, with MyVR as an intended host target when its actual contracts support the experience. Optional 3D-print export may be exposed for rights-cleared models, but it is secondary, never required, and never presented as manufacturing or fulfillment. See the [Singularity Games Shop experience contract](singularity-games-shop-experience.md) for identity, ownership, portability, and delivery gates.
 
-This is a target design. The implemented opening remains the silent 24-second illustrated 2D cut. A separate first-person WebGPU blockout now provides bounded WASD/arrow movement, drag-look, a real catalogue-backed book focus/take/open flow, and a two-page reader loaded from the CORE Spying source. The blockout is local browser presentation: it does not yet consume a live SURPS SceneSession snapshot, Renderer-selected frame, Physics collision/contact, StoryBuilder scene manifest, miniature inventory, terrain assembly, MyVR, or print export.
+This is a target design. The silent 24-second illustrated 2D cut remains available as a secondary opening. The Pages root now opens a first-person WebGPU blockout with bounded WASD/arrow movement, drag-look, catalogue-backed book focus/take/open, a two-page CORE Spying reader, and a source-pinned Creator Desk with tab-local draft save and Markdown export. The blockout is local browser presentation: it does not yet consume a live SURPS SceneSession snapshot, Renderer-selected frame, Physics collision/contact, StoryBuilder scene manifest, miniature inventory, terrain assembly, MyVR, or print export. The Creator Desk is not a connected Hermit or CreatorNetwork workspace.
 
 ## Current shop implementation
 
-The separate [`game-store-fps.html`](game-store-fps.html) preview is the first interactive spatial cut. It follows the custom WebGPU presentation pattern proven in Visualize's Starbase 01 WebGPU runner; it does not use Three.js or a third-party scene engine. The room, shelves, books, display cabinets, and table are a procedural blockout. Book entries are loaded from the generated canonical shop catalogue, and the CORE Spying reader fetches its authored Markdown source. Taking/staging is local presentation state only. The next integration step is to replace the blockout's local observer and interaction state with the owning host/Renderer/Visualize/Physics and SURPS SceneSession contracts, without duplicating those authorities.
+The [`game-store-fps.html`](game-store-fps.html) page is the first interactive spatial cut and is loaded by the full-viewport Pages root. It follows the custom WebGPU presentation pattern proven in Visualize's Starbase 01 WebGPU runner; it does not use Three.js or a third-party scene engine. The room, shelves, books, display cabinets, central table, and Creator Desk are a procedural blockout. Book entries are loaded from the generated canonical shop catalogue, and the CORE Spying reader fetches its authored Markdown source. The Creator Desk pins the CORE Spying book ID and provides browser-tab-local drafting/export; it is not a trusted creator project. Taking/staging remains local presentation state only. The next integration step is to replace the blockout's local observer and interaction state with the owning host/Renderer/Visualize/Physics and SURPS SceneSession contracts, without duplicating those authorities.
 
-The main `game-store.html` page remains the catalogue and tabletop-draft workspace; the first-person preview is a separate experimental destination while the host integration is proven.
+The main `game-store.html` page remains the illustrated catalogue and tabletop-draft workspace; the first-person shop is the default Pages destination while its host integration is proven.
 
 ## Catalogue and tabletop draft
 
@@ -75,7 +75,7 @@ The final illustrated composition hands off to the existing shop page. The visit
 - bring a selected book to the central tabletop;
 - prepare and export a tabletop draft.
 
-The first-person WebGPU preview supports bounded camera walkabout and a local book take/open demonstration only. It does **not** yet provide Physics-backed collision/contact, authoritative inventory, actual tabletop placement, checkout, purchase, ownership, multiplayer, or persistent shared campaigns. The main catalogue page remains a 2D browser workspace. The cinematic must not imply those capabilities are live.
+The first-person WebGPU preview supports bounded camera walkabout, local book take/open, and the tab-local Creator Desk prototype. It does **not** yet provide Physics-backed collision/contact, authoritative inventory, actual tabletop placement, checkout, purchase, ownership, multiplayer, or persistent shared campaigns. The main catalogue page remains a 2D browser workspace. The cinematic must not imply those capabilities are live.
 
 ## StoryBuilder contract checkpoint
 
@@ -106,7 +106,7 @@ The next meaningful visual proof should be built from SURPS-owned data, not a ha
 
 The concrete Renderer-to-Visualize handoff pattern is already demonstrated in Visualize's `integrations/RendererAdapter/Proof/Program.cs`: a platform-neutral Renderer `RenderFrame` is adapted by `RendererFrameAdapter.Adapt` into a `VisualizerFrame`; the proof checks command count, entity identity, geometry/material resource IDs, representation, and order before submitting the same frame to `Visualizer` with `SvgVisualizerBackend` and a `VisualizerResourceCatalog`. The generated Renderer JSON and SVG are inspectable artifacts. This is a proven cross-repository adapter pattern, not yet a SURPS-owned scene or a GPU presentation path. The SURPS scene should adopt this pattern only after its own stable sourcebook identities and resources are defined.
 
-This is a proposed integration sequence, not a claim that SURPS currently references Renderer/Visualize or that a shop scene has been rendered by them. The current page remains the illustrated 2D cut until the cross-repository proof exists.
+This is a proposed integration sequence, not a claim that SURPS currently references Renderer/Visualize or that the FPS shop has been rendered by them. The generated CPU/SVG specimen remains a separate cross-repository proof; the Pages root remains the local first-person blockout until the production host integration exists.
 
 ### CreatorNetwork media path
 
