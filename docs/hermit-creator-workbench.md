@@ -1,12 +1,12 @@
 # Hermit and the SURPS Creator Workbench
 
-**Status:** domain and interaction contract; an integrated Hermit runtime/workbench is not yet implemented.
+**Status:** domain contract plus a local Creator Desk prototype; an integrated Hermit runtime/workbench is not yet implemented.
 
 ## Purpose
 
 The Singularity Games Shop is also a creative Workshop. Hermit should be able to inhabit this environment as a bounded creative companion and use its source material, tabletop, and authoring stations to help produce SURPS content. The visitor experience and the creator workflow belong in the same place: a sourcebook can be inspected at a shelf, carried to a work surface, annotated, transformed into a draft, reviewed, and prepared for a later publication handoff.
 
-This is not a claim that the current Pages preview already hosts Hermit. The current first-person WebGPU scene is a development blockout with a local CORE Spying reader. It has no connected Hermit process, durable authoring workspace, creator identity, or publication adapter.
+This is not a claim that the current Pages preview already hosts Hermit. The first-person WebGPU scene now includes a physical Creator Desk with a source-pinned local draft editor. It can save a draft in the current browser tab and export Markdown. It has no connected Hermit process, authenticated creator identity, durable CreatorNetwork project, rights service, or publication adapter.
 
 ## Ownership and authority
 
@@ -43,7 +43,7 @@ The target shop layout should grow beyond the current book shelves and central t
 - **Rights and provenance cabinet:** inspect attribution, license declarations, restrictions, and unresolved rights questions before export.
 - **Publication hatch:** prepare a CreatorNetwork handoff only after human approval and contract validation.
 
-These are intended spatial stations, not claims that all stations are present in the current blockout.
+The Creator Desk is now present as a local prototype station. The sourcebook stacks and reader are present. The campaign/tabletop station still records a staging request only; the capture bay, rights/provenance cabinet, and publication hatch remain design targets, not implemented stations.
 
 ## Project and provenance invariants
 
@@ -69,10 +69,11 @@ These are intended spatial stations, not claims that all stations are present in
 
 ## Current evidence
 
-- The first-person Pages entry and WebGPU shop blockout are implemented and the exact development Pages artifact build passed.
+- The first-person Pages entry and WebGPU shop blockout are implemented. The exact Pages artifact build and CiAi evidence workflow passed at `be76c762bdcc29ebfb2ed455baab70d8c325d3ae`; the Pages deploy job was skipped.
 - The catalogue drives book volumes; CORE Spying has a local sourcebook reader.
+- The Creator Desk is a physical, proximity-targeted station. It accepts CORE Spying as its current source-pinned input, edits a separate local draft, saves only to tab-scoped `sessionStorage`, and exports Markdown with an explicit non-canonical/not-published notice.
 - The tabletop interaction currently records a staging request only. It does not place a book into a persistent tabletop inventory or activate a campaign.
-- Hermit integration, creator projects, durable revisions, capture, rights clearance, CreatorNetwork delivery, and a complete creator station are not yet implemented.
+- Hermit integration, authenticated creator identity, durable CreatorNetwork projects/revisions, capture, rights clearance, and publication delivery are not implemented. The local desk is not a trusted authoring host.
 - See [StoryBuilder integration](storybuilder-integration.md), [shop experience contract](singularity-games-shop-experience.md), [book contribution contract](book-contribution-contract.md), and [experience composition](experience-composition.md).
 
 ## Governance
