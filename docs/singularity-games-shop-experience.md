@@ -1,6 +1,6 @@
 # Singularity Games Shop — immersive destination contract
 
-**Status:** authored direction and delivery contract; the main Pages shop remains an illustrated 2D catalogue/tabletop workspace, with a separate experimental first-person WebGPU blockout preview. The preview is not yet the authoritative Renderer/Visualize/SceneSession host.
+**Status:** the Pages front door now opens as a full-viewport first-person shop entry, loading the experimental WebGPU walk-through behind a diegetic arrival screen. The underlying walk-through remains a greybox preview, not yet the authoritative Renderer/Visualize/SceneSession host; the illustrated catalogue remains available as a secondary domain workspace.
 **Domain owner:** SURPS for book identity, registered sourcebook content, session composition, and roleplaying semantics.
 **Narrative coordinator:** StoryBuilder.
 **Presentation owners:** GUI, Renderer, and Visualize.
@@ -9,7 +9,7 @@
 
 ## North star
 
-The participant should arrive in the **Singularity Games Shop** as a person entering a place, not as a visitor opening a product grid. The intended flagship is an immersive first-person view positioned just inside the shop entrance. The participant can orient themselves, see the shop floor, approach shelves and display cases, inspect individual objects, and discover a central tabletop area.
+The participant should arrive in the **Singularity Games Shop** as a person entering a place, not as a visitor opening a product grid. The Pages root now makes that first-person view the default destination: a full-viewport shop scene with a diegetic arrival threshold, rather than a conventional catalogue landing page. The intended flagship is positioned just inside the shop entrance. The participant can orient themselves, see the shop floor, approach shelves and display cases, inspect individual objects, and discover a central tabletop area.
 
 The shop presents digital content as meaningful in-world objects:
 - Authored SURPS books appear as books on shelves, with stable book identity, edition, authorship, and source provenance.
@@ -149,7 +149,7 @@ A tracked-hand gesture is not a committed world action by itself. Reach, collisi
 
 ## Delivery gates
 
-1. **Current browser proof:** retain the honest 2D catalogue, book inspection, local tabletop draft, generated scene artifact, and executable domain traces. Do not label these as FPS.
+1. **Current browser proof:** the Pages root enters through the full-viewport first-person WebGPU greybox; retain the illustrated catalogue, book inspection, local tabletop draft, generated scene artifact, and executable domain traces as supporting workspaces and evidence. Do not label the greybox as the authoritative Renderer/Visualize/SceneSession host.
 2. **Walkable shop greybox:** a real first-person host presents the entrance, shelves, display cases, terrain wall, and central table. Prove movement, focus/inspect, open/read, carry, and place with stable identities. Checkout is not required for this gate.
 3. **Canonical content-to-scene binding:** every visible book, miniature, and terrain component resolves to a canonical domain identity and an approved asset. Planned content is visibly distinguished from available content.
 4. **Digital kit assembly:** validate terrain-kit manifests and demonstrate assembly/placement in a digital tabletop or game environment, with authoritative ownership and Physics boundaries.
@@ -164,6 +164,6 @@ The SURPS shop regression suite now asserts that this MyVR handoff remains linke
 
 ## Current maturity and non-claims
 
-The current docs/game-store.html is an illustrated 2D browser prototype with a generated canonical book catalogue, local tabletop draft, and explicit book-lifecycle proof. The Renderer → Visualize shop specimen is a CPU/SVG artifact with provenance. These are useful foundations, not a walkable 3D shop, production FPS host, GPU-rendered world, MyVR integration, miniature catalogue, terrain-kit assembler, tracked-hand experience, durable multiplayer session, or checkout implementation.
+The Pages root is now a full-viewport immersive entry shell around docs/game-store-fps.html. The underlying FPS scene is still a procedural WebGPU greybox with limited local book interaction; docs/game-store.html remains an illustrated 2D browser workspace with a generated canonical book catalogue, local tabletop draft, and explicit book-lifecycle proof. The Renderer → Visualize shop specimen is a CPU/SVG artifact with provenance. These are useful foundations, not a walkable 3D shop, production FPS host, GPU-rendered world, MyVR integration, miniature catalogue, terrain-kit assembler, tracked-hand experience, durable multiplayer session, or checkout implementation.
 
 This document records the target and the gates. It does not change those maturity claims.
