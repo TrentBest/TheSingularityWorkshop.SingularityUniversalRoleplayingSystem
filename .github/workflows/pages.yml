@@ -10,6 +10,8 @@ on:
       - 'tests/python/test_soviet_facility_opening.py'
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
       - 'tests/python/test_game_shop.py'
+      - 'tests/python/test_game_shop_fps.py'
+      - 'tests/js/shop-navigation.test.mjs'
       - 'tests/python/test_surps_pages_links.py'
       - 'scripts/validate_surps_pages_links.py'
       - 'tests/python/test_surps_dice_calibration.py'
@@ -142,6 +144,9 @@ jobs:
         run: python tests/python/test_game_shop.py
       - name: Validate the first-person WebGPU shop preview
         run: python tests/python/test_game_shop_fps.py
+      - name: Syntax-check the first-person WebGPU module
+        run: |
+          python -c 'import pathlib,re; source=pathlib.Path("docs/game-store-fps.html").read_text(encoding="utf-8"); match=re.search(r"<script type=\\"module\\">(.*?)</script>", source, re.S); assert match, "WebGPU module script not found"; print(match.group(1), end="")' | node --check --input-type=module
       - name: Test browser first-person navigation semantics
         run: node --test tests/js/shop-navigation.test.mjs
       - name: Validate exact SURPS dice distribution analysis
