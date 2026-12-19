@@ -27,7 +27,7 @@ Require(session.Observe(visitor).Entities.Single(x => x.Id == "surps.core.spying
 
 var takeCommit = session.Adjudicate(take.Proposal!.Intent.Id, true, "sample-referee", "The visitor can reach and take the sourcebook.");
 Require(takeCommit.Intent.Status == IntentStatus.Committed, "Adjudicated take did not commit.");
-Require(session.Observe(visitor).Entities.Single(x => x.Id == "surps.core.spying").ParentId == "inventory", "Committed take did not update the inventory parent.");
+Require(session.CaptureSnapshot().Entities.Single(x => x.Id == "surps.core.spying").ParentId == "inventory", "Committed take did not update the authoritative inventory parent.");
 
 var open = Submit(session, CreateBookAction(
     session, visitor, "surps.scene.book.open", "book.open", "surps.core.spying", null, null, Guid.Parse("10000000-0000-0000-0000-000000000003")), withinRange: true);
