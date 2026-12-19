@@ -145,3 +145,9 @@ Keep the engineering build record separate from fictional canon. Label every sho
 ## Current answer to “do we have an opening cinematic?”
 
 **Yes — the first cut now exists on `development` as a silent, illustrated 2D browser sequence.** It is not a walkable 3D scene, a Visualize/Renderer-backed cinematic, or a deployed public route. The Site K-17 cinematic remains a separate SURPS experience.
+
+## Singularity City exterior — implemented first pass
+
+The first-person WebGPU shop now continues beyond its entrance into a walkable city plaza. The SURPS Shop threshold is marked, and the boulevard opens toward eight stepped low-poly towers with architectural ribs, gold accents, and elevated bridges. The player can walk out of the room and explore the plaza; authored tower footprints participate in the local collision checks.
+
+This is a procedural visual blockout using the existing custom WebGPU path. It is not a simulated city, does not expose skyscraper interiors, and is not yet a Renderer/Visualize/Physics-backed host scene. The separate SingularityBunnies confirmation dialog and cross-site navigation/return adapter remain unimplemented. The SURPS destination itself is now large enough to see the intended relationship: a recognizable shop at human scale, surrounded by a much larger future city.
