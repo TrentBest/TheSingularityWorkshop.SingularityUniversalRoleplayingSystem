@@ -55,7 +55,7 @@ This is a target design. The silent 24-second illustrated 2D cut remains availab
 
 The [`game-store-fps.html`](game-store-fps.html) page is the first interactive spatial cut and is loaded by the full-viewport Pages root. It follows the custom WebGPU presentation pattern proven in Visualize's Starbase 01 WebGPU runner; it does not use Three.js or a third-party scene engine. The room, shelves, books, display cabinets, central table, and Creator Desk are a procedural blockout. Book entries are loaded from the generated canonical shop catalogue, and the CORE Spying reader fetches its authored Markdown source. The Creator Desk pins the CORE Spying book ID and provides browser-tab-local drafting/export; it is not a trusted creator project. Taking/staging remains local presentation state only. The next integration step is to replace the blockout's local observer and interaction state with the owning host/Renderer/Visualize/Physics and SURPS SceneSession contracts, without duplicating those authorities.
 
-The main `game-store.html` page remains the illustrated catalogue and tabletop-draft workspace; the first-person shop is the default Pages destination while its host integration is proven.
+The main `game-store.html` page remains the catalogue and tabletop-draft workspace (with its illustrated presentation retained as a secondary view); the first-person shop is the default Pages destination while its host integration is proven.
 
 ## Catalogue and tabletop draft
 
