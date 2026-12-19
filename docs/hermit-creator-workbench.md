@@ -1,0 +1,80 @@
+# Hermit and the SURPS Creator Workbench
+
+**Status:** domain and interaction contract; an integrated Hermit runtime/workbench is not yet implemented.
+
+## Purpose
+
+The Singularity Games Shop is also a creative Workshop. Hermit should be able to inhabit this environment as a bounded creative companion and use its source material, tabletop, and authoring stations to help produce SURPS content. The visitor experience and the creator workflow belong in the same place: a sourcebook can be inspected at a shelf, carried to a work surface, annotated, transformed into a draft, reviewed, and prepared for a later publication handoff.
+
+This is not a claim that the current Pages preview already hosts Hermit. The current first-person WebGPU scene is a development blockout with a local CORE Spying reader. It has no connected Hermit process, durable authoring workspace, creator identity, or publication adapter.
+
+## Ownership and authority
+
+| Concern | Owner |
+|---|---|
+| SURPS rules, ontology, sourcebook identity, book views, session composition and game semantics | SURPS and the relevant domain repositories |
+| World canon, places, characters as narrative records, scenes, beats, continuity and accepted story events | StoryBuilder |
+| Hermit's bounded narration and creative assistance | Hermit, under explicit host permissions |
+| Human-facing semantic interaction | FSM_UserIO / GUI and the host |
+| Rendering, scene projection and spatial presentation | Renderer / Visualize / host |
+| Creator project, revision, media reference, rights declaration and publication delivery | CreatorNetwork under its actual contracts |
+| Authentication, authorization, durable persistence and consequential commits | Trusted host and owning domains |
+
+Hermit is a collaborator, not an authority substitute. It may propose, draft, explain, summarize, annotate, generate alternatives, and help prepare capture scripts. It must not silently change canonical SURPS rules, promote StoryBuilder proposals into canon, adjudicate a game outcome, grant itself permissions, or publish on a creator's behalf.
+
+## Creator journey
+
+1. **Discover** — Hermit and the human creator can inspect available sourcebooks, catalog entries, scenarios, maps, and approved assets. Every item retains its owner, canonical identity, revision, and source.
+2. **Study** — open a book at a shelf or reading station. Hermit can summarize or answer questions against the selected source revision; responses retain citations to that source and are distinguishable from the source itself.
+3. **Compose** — bring selected material to a creator work surface. A project records its purpose, selected sources, exact revisions, draft assets, and proposed changes. Drafts never overwrite sourcebooks or canonical StoryBuilder records.
+4. **Revise** — the human and Hermit can iterate on text, scene outlines, rules explanations, maps, character concepts, and tutorial/capture plans. Every revision is attributable and reviewable.
+5. **Review** — validate SURPS rule references and schemas; verify StoryBuilder scene/beat references; inspect asset provenance, rights declarations, and missing permissions. Unknown or conflicting references fail closed.
+6. **Stage** — prepare an exportable creator-project revision and a review packet. Mark each item as draft, reviewed, rights-pending, or ready for handoff. “Ready” is not the same as published.
+7. **Publish handoff** — CreatorNetwork may receive an explicitly approved project revision through its supported project/content contracts. SURPS does not invent a CreatorNetwork API or treat a delivery URI as proof of ownership or permission.
+
+## In-world stations
+
+The target shop layout should grow beyond the current book shelves and central table:
+
+- **Sourcebook stacks:** inspect canonical books and audience-specific views.
+- **Campaign/tabletop table:** compose the books and assets selected for a particular play session. Session selection remains separate from purchase or ownership.
+- **Creator desk:** open or create a project, select source revisions, draft and revise material, and review provenance.
+- **Capture bay:** prepare tutorial scripts, shot/scene lists, narration text, and capture checklists. Actual screen/audio capture remains a host capability and must be explicitly authorized.
+- **Rights and provenance cabinet:** inspect attribution, license declarations, restrictions, and unresolved rights questions before export.
+- **Publication hatch:** prepare a CreatorNetwork handoff only after human approval and contract validation.
+
+These are intended spatial stations, not claims that all stations are present in the current blockout.
+
+## Project and provenance invariants
+
+- A project pins the exact sourcebook, scene, asset, and dependency revisions it used.
+- A generated draft is a derivative proposal with its own identity and revision; it is not a mutation of its source.
+- Hermit's output is labelled as generated assistance and retains the prompt/context and source references needed for review where the host supports that record.
+- A StoryBuilder scene/beat manifest is read-only input. Preserve scene ID, revision ID, beat IDs, order, and the exact exported bytes/digest. Do not mint replacement narrative IDs.
+- A rights declaration is provenance metadata, not legal advice or an automatic license grant. Unspecified, restricted, or review-required assets cannot be treated as cleared for redistribution.
+- A creator's approval is explicit and scoped to an exact project revision and intended destination.
+- Preview, save, export, and publish are distinct operations. A successful local preview is not a durable save or publication.
+- Hermit may recommend a rule interpretation or content change, but the owning domain and trusted host decide whether it is valid and accepted.
+
+## Implementation sequence
+
+1. Define the portable creator-project and revision contract using existing CreatorNetwork contracts where they fit; do not duplicate them in SURPS.
+2. Add a SURPS-owned source-selection manifest that pins book/view and rule dependencies without copying source content.
+3. Add a local, explicitly non-authoritative creator-desk prototype with draft/revision state and source citations.
+4. Integrate FSM_UserIO semantic intents for navigation, selection, annotation, save proposal, and review. Raw browser keys remain an adapter, not the domain interaction model.
+5. Add a host-mediated Hermit adapter with capability-scoped permissions, provenance, and explicit human review gates.
+6. Add StoryBuilder authored-scene/beat manifest ingestion as a read-only, exact-revision input.
+7. Add CreatorNetwork export only after its real connected contracts and rights/provenance requirements are verified.
+8. Test stale source revisions, missing rights, duplicate export attempts, denied permissions, prompt injection in source content, and attempted canonical mutation.
+
+## Current evidence
+
+- The first-person Pages entry and WebGPU shop blockout are implemented and the exact development Pages artifact build passed.
+- The catalogue drives book volumes; CORE Spying has a local sourcebook reader.
+- The tabletop interaction currently records a staging request only. It does not place a book into a persistent tabletop inventory or activate a campaign.
+- Hermit integration, creator projects, durable revisions, capture, rights clearance, CreatorNetwork delivery, and a complete creator station are not yet implemented.
+- See [StoryBuilder integration](storybuilder-integration.md), [shop experience contract](singularity-games-shop-experience.md), [book contribution contract](book-contribution-contract.md), and [experience composition](experience-composition.md).
+
+## Governance
+
+Implement on `development`. Do not change `master`, publish NuGet, merge/delete branches, or deploy Pages without the applicable explicit authorization. Static Pages and local browser state are not trusted authoring or persistence hosts.
