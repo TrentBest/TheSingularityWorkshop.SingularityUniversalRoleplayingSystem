@@ -50,6 +50,23 @@ class FirstPersonShopTests(unittest.TestCase):
             self.assertIn(token, page)
         self.assertEqual(spying["status"], "draft")
 
+    def test_creator_desk_is_source_pinned_and_explicitly_local(self):
+        page = PAGE.read_text(encoding="utf-8")
+        for token in (
+            'id="creator-workbench"',
+            'id="draft-source"',
+            'id="draft-body"',
+            "function currentStation()",
+            "function openCreatorDesk()",
+            'sessionStorage.setItem("surps.creator-workbench.v1"',
+            "function saveCreatorDraft()",
+            "function exportCreatorDraft()",
+            "creatorSource.id",
+            "Local draft · not canonical · not published",
+            "no Hermit or CreatorNetwork connection is active",
+        ):
+            self.assertIn(token, page)
+
     def test_room_shows_table_and_honest_empty_asset_displays(self):
         page = PAGE.read_text(encoding="utf-8")
         for token in (
