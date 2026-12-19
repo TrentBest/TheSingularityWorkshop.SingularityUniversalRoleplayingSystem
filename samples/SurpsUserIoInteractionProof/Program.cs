@@ -14,12 +14,12 @@ var sourceRevision = Environment.GetEnvironmentVariable("FSM_USERIO_SOURCE_REVIS
 var visitor = "shop-visitor";
 
 var outOfRange = Submit(session, CreateBookAction(
-    session, visitor, "surps.scene.book.take", "book.take", "surps.core.spying", "inventory", null, 0x10000000_0000_0000_0000_0000_0000_0001), withinRange: false);
+    session, visitor, "surps.scene.book.take", "book.take", "surps.core.spying", "inventory", null, Guid.Parse("10000000-0000-0000-0000-000000000001")), withinRange: false);
 Require(outOfRange.Feedback.Kind == FeedbackKind.Rejected, "Out-of-range inspection/action was not rejected.");
 Require(session.Revision == 0, "A rejected out-of-range action mutated the scene.");
 
 var take = Submit(session, CreateBookAction(
-    session, visitor, "surps.scene.book.take", "book.take", "surps.core.spying", "inventory", null, 0x10000000_0000_0000_0000_0000_0000_0002), withinRange: true);
+    session, visitor, "surps.scene.book.take", "book.take", "surps.core.spying", "inventory", null, Guid.Parse("10000000-0000-0000-0000-000000000002")), withinRange: true);
 Require(take.Feedback.Kind == FeedbackKind.Accepted, "Host did not accept the valid take proposal for adjudication.");
 Require(take.Proposal?.Intent.Status == IntentStatus.PendingAdjudication, "Take did not remain a proposal.");
 Require(session.Revision == 0, "Proposal changed the scene before adjudication.");
@@ -30,19 +30,19 @@ Require(takeCommit.Intent.Status == IntentStatus.Committed, "Adjudicated take di
 Require(session.Observe(visitor).Entities.Single(x => x.Id == "surps.core.spying").ParentId == "inventory", "Committed take did not update the inventory parent.");
 
 var open = Submit(session, CreateBookAction(
-    session, visitor, "surps.scene.book.open", "book.open", "surps.core.spying", null, null, 0x10000000_0000_0000_0000_0000_0000_0003), withinRange: true);
+    session, visitor, "surps.scene.book.open", "book.open", "surps.core.spying", null, null, Guid.Parse("10000000-0000-0000-0000-000000000003")), withinRange: true);
 Require(open.Proposal?.Intent.Status == IntentStatus.PendingAdjudication, "Open did not become a pending SURPS proposal.");
 var openCommit = session.Adjudicate(open.Proposal!.Intent.Id, true, "sample-referee", "The selected book may be opened.");
 Require(openCommit.Intent.Status == IntentStatus.Committed, "Adjudicated open did not commit.");
 Require(session.Observe(visitor).Entities.Single(x => x.Id == "surps.core.spying").IsOpen, "Book open state was not committed.");
 
 var stale = Submit(session, CreateBookAction(
-    session, visitor, "surps.scene.book.turn-spread", "book.turn-page", "surps.core.spying", null, 2, 0x10000000_0000_0000_0000_0000_0000_0004, expectedRevision: 1), withinRange: true);
+    session, visitor, "surps.scene.book.turn-spread", "book.turn-page", "surps.core.spying", null, 2, Guid.Parse("10000000-0000-0000-0000-000000000004"), expectedRevision: 1), withinRange: true);
 Require(stale.Proposal?.Intent.Status == IntentStatus.Stale, "Stale source revision was not rejected by SceneSession.");
 Require(session.Revision == 2, "Stale proposal changed the scene revision.");
 
 var wrongSession = CreateBookAction(
-    session, visitor, "surps.scene.book.take", "book.take", "surps.core.spying", "inventory", null, 0x10000000_0000_0000_0000_0000_0000_0005,
+    session, visitor, "surps.scene.book.take", "book.take", "surps.core.spying", "inventory", null, Guid.Parse("10000000-0000-0000-0000-000000000005"),
     sessionId: Guid.NewGuid());
 var wrongSessionResult = Submit(session, wrongSession, withinRange: true);
 Require(wrongSessionResult.Feedback.Kind == FeedbackKind.Rejected && wrongSessionResult.Proposal is null, "Mismatched session identity was not rejected at the host boundary.");
