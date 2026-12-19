@@ -78,8 +78,12 @@ class FirstPersonShopTests(unittest.TestCase):
             "Empty display cabinets",
             "no invented miniature inventory",
             "Terrain component wall",
-            "Table staging request recorded",
-            "visible placement is the next interaction slice",
+            "Staged volumes are visible tabletop instances",
+            "function currentTable()",
+            "function stageBook()",
+            "function rebuildShopGeometry()",
+            "stagedBooks.length>=8",
+            "Face the central tabletop before staging a held volume.",
         ):
             self.assertIn(token, page)
 
