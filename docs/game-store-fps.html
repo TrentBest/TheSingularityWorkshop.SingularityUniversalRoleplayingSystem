@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080e12">
-<meta name="description" content="A first-person WebGPU blockout of the SURPS Singularity Games Shop.">
-<title>Singularity Games Shop · First-person preview</title>
+<meta name="description" content="Explore the first-person SURPS Singularity Games Shop and its monumental, walkable Singularity City exterior.">
+<title>Singularity Games Shop · Singularity City</title>
 <style>
 :root{color-scheme:dark;font:14px/1.5 system-ui,sans-serif;background:#080e12;color:#e8eee8}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
@@ -60,7 +60,7 @@ button:hover,.link:hover{background:#293b2e;border-color:#d0b177}
 <canvas id="scene" aria-label="First-person WebGPU view of the SURPS Singularity Games Shop"></canvas>
 <div class="crosshair" aria-hidden="true"></div><div id="focus">LOOK AROUND THE SHOP</div>
 <div class="hud">
- <div class="top"><div><div class="brand">The Singularity Workshop · SURPS</div><h1>SINGULARITY GAMES SHOP</h1><div class="sub">FIRST-PERSON SHOP FLOOR · DEVELOPMENT BLOCKOUT</div></div><div class="readout"><b>HOST</b> / BROWSER WEBGPU<br><b>MOVE</b> / WASD · ARROWS<br><b>LOOK</b> / DRAG · TOUCH<br><b>INTERACT</b> / E · TABLE REQUEST F<br><b>EXIT READER</b> / ESC</div></div>
+ <div class="top"><div><div class="brand">The Singularity Workshop · SURPS</div><h1>SINGULARITY GAMES SHOP</h1><div class="sub">FIRST-PERSON SHOP FLOOR · CITY DISTRICT PREVIEW</div></div><div class="readout"><b>HOST</b> / BROWSER WEBGPU<br><b>MOVE</b> / WASD · ARROWS<br><b>LOOK</b> / DRAG · TOUCH<br><b>INTERACT</b> / E · TABLE REQUEST F<br><b>EXIT READER</b> / ESC</div></div>
  <div class="bottom"><div class="footer">APPROACH THE BOOK WALL · FOCUS A VOLUME · PRESS E TO TAKE / OPEN<br>THE CENTRAL TABLE IS THE NEXT ASSEMBLY LOOP · MINIATURE STOCK IS NOT YET INVENTORIED</div><div class="controls"><a class="link" href="game-store.html">Return to shop</a><button id="reset">Reset position</button></div></div>
 </div>
 <div id="status" role="status" aria-live="polite">Loading the canonical SURPS book catalogue…</div>
@@ -169,6 +169,23 @@ function buildRoom(catalogue){
  box(0,3.62,8.08,6.6,.72,.34,colors.darkWood);
  box(0,3.62,7.88,6.15,.48,.08,colors.gold);
  box(0,3.62,7.82,5.85,.34,.04,[.13,.24,.20]);
+ // A ceremonial shopfront makes the destination legible from the boulevard.
+ // The open central bay preserves the walkable route between shop and city.
+ box(0,4.48,8.55,8.2,.22,2.1,colors.darkWood);
+ box(0,4.62,8.55,8.45,.10,2.28,colors.gold);
+ for(const x of [-3.85,3.85]){
+  box(x,2.15,8.72,.42,4.3,.62,colors.darkWood);
+  box(x,2.15,8.37,.12,4.12,.08,colors.gold);
+  box(x,4.32,8.72,.72,.18,.82,colors.gold);
+  box(x,.10,8.72,.78,.20,.96,colors.wood);
+ }
+ // Floating lintel and layered canopy create a deliberate, monumental threshold.
+ box(0,4.02,9.05,5.9,.18,1.25,colors.wood);
+ box(0,4.16,9.05,6.15,.08,1.42,colors.gold);
+ box(0,4.38,9.05,4.8,.12,.88,colors.glass);
+ // A broad, shallow forecourt step marks the transition without closing the route.
+ box(0,-.035,9.4,9.2,.10,2.6,[.24,.29,.26]);
+ box(0,.025,9.4,9.35,.045,2.72,colors.gold);
  // Singularity City: a walkable plaza and monumental, deliberately impossible skyline.
  // This is authored environmental art, not a simulated city or navigable building interiors.
  box(0,-.22,43,86,.35,70,[.12,.17,.16]);
@@ -190,13 +207,36 @@ function buildRoom(catalogue){
    for(const side of [-1,1])box(x+side*w*.36,level,z,.12,.9,d*.76,colors.glass);
    box(x,level,z+d*.36,w*.72,.9,.12,colors.glass);
   }
-  // Narrow crown spires and luminous architectural ribs.
-  box(x,h+3.1,z,.18,2.6,.18,colors.gold);
+  // Offset sky-lobbies and cantilevered terraces break the monolithic silhouette.
+  for(const side of [-1,1]){
+   const tier=h*(side===-1?.34:.66);
+   box(x+side*w*.30,tier,z,w*.72,.24,d*1.08,colors.darkWood);
+   box(x+side*w*.30,tier+.15,z,w*.74,.07,d*1.10,colors.gold);
+   box(x+side*w*.22,tier+1.0,z,w*.48,1.25,d*.56,colors.glass);
+  }
+  // Open crown frames, offset crown masses, and luminous ribs create impossible-but-plausible silhouettes.
+  box(x,h+2.2,z,w*.64,.16,.16,colors.gold);
+  box(x,h+2.2,z-d*.30,.16,.16,d*.60,colors.gold);
+  box(x,h+2.2,z+d*.30,.16,.16,d*.60,colors.gold);
+  box(x+(x<0?-1:1)*w*.20,h+3.05,z,w*.48,1.35,d*.52,colors.darkWood);
+  box(x+(x<0?-1:1)*w*.20,h+3.76,z,w*.50,.10,d*.54,colors.gold);
+  box(x+(x<0?-1:1)*w*.20,h+4.85,z,.16,2.0,.16,colors.gold);
   for(const side of [-1,1])box(x+side*w*.43,h*.52,z,.12,h*.94,.12,colors.gold);
  }
- // Distant elevated bridges frame the boulevard as monumental civic infrastructure.
- box(-23,24,31,18,.55,1.2,colors.glass);
- box(23,30,47,18,.55,1.2,colors.glass);
+ // Elevated transit bridges frame the boulevard as monumental civic infrastructure.
+ for(const [x,y,z,width] of [[-23,24,31,18],[23,30,47,18],[-22,39,61,22],[22,43,68,22]]){
+  box(x,y,z,width,.52,1.25,colors.glass);
+  box(x,y+.34,z,width,.12,1.34,colors.gold);
+  for(const side of [-1,1])box(x,y+.72,z+side*.58,width,.72,.10,colors.darkWood);
+ }
+ // Distant crown silhouettes extend the city beyond the immediate plaza horizon.
+ for(const [x,z,w,d,h,color] of [[-12,83,9,10,52,[.16,.24,.29]],[12,86,10,11,74,[.20,.25,.34]],[-29,91,11,12,62,[.23,.27,.30]],[30,94,12,12,88,[.17,.23,.31]],[-40,82,8,10,43,[.24,.28,.26]],[41,89,9,11,57,[.20,.29,.30]]]){
+  box(x,h*.5,z,w,h,d,color);
+  box(x,h+1,z,w*.68,2,d*.68,colors.darkWood);
+  box(x,h+2.08,z,w*.70,.12,d*.70,colors.gold);
+  box(x+(x<0?-1:1)*w*.22,h+3.4,z,w*.42,2.6,d*.42,colors.glass);
+  box(x+(x<0?-1:1)*w*.22,h+4.8,z,.16,3.2,.16,colors.gold);
+ }
  return new Float32Array(vertices);
 }
 function normalize(v){const l=Math.hypot(...v)||1;return v.map(x=>x/l);}
