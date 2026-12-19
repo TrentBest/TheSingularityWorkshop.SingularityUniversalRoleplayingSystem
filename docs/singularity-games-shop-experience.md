@@ -68,7 +68,7 @@ A shelf slot, display case, bin, table placement, and rendered mesh are projecti
 
 ### Books
 
-SURPS owns sourcebook identity, registration, reader semantics, and campaign-selection meaning. The canonical rulebook backlog remains the book identity authority. The current shop can browse the generated book projection and stage selected books in a local tabletop draft.
+SURPS owns sourcebook identity, registration, reader semantics, and campaign-selection meaning. The canonical rulebook backlog remains the book identity authority. The current shop can browse the generated book projection and stage up to eight selected catalogue volumes as visible local 3D instances on the central tabletop. The staging action rebuilds the scene geometry from the same catalogue-backed identities; it is a presentation-only local arrangement, not a durable basket, inventory mutation, ownership grant, campaign selection, or cross-session tabletop composition. Miniature and terrain stock remain absent until their owning domains provide canonical identities, assets, compatibility, and rights.
 
 ### Miniatures
 
