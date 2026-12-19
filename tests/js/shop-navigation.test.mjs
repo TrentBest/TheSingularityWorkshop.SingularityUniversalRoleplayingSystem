@@ -40,7 +40,7 @@ test("movement caps frame delta and resolves collisions per axis", () => {
 
 test("look is independent, bounded, and produces a unit view direction", () => {
   const state = createNavigationState();
-  rotateNavigation(state, 100, 10000);
+  rotateNavigation(state, 100, -10000);
   assert.equal(state.yaw, -0.4);
   assert.equal(state.pitch, 0.85);
   const direction = navigationViewDirection(state);
