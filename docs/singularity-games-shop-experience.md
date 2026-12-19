@@ -167,3 +167,9 @@ The SURPS shop regression suite now asserts that this MyVR handoff remains linke
 The Pages root is now a full-viewport immersive entry shell around docs/game-store-fps.html. The underlying FPS scene is still a procedural WebGPU greybox with limited local book interaction, a tested but browser-local navigation state module, and a source-pinned, tab-local Creator Desk prototype; docs/game-store.html remains an illustrated 2D browser workspace with a generated canonical book catalogue, local tabletop draft, and explicit book-lifecycle proof. The Renderer → Visualize shop specimen is a CPU/SVG artifact with provenance. These are useful foundations, not a walkable 3D shop, production FPS host, GPU-rendered world, MyVR integration, miniature catalogue, terrain-kit assembler, tracked-hand experience, durable multiplayer session, or checkout implementation.
 
 This document records the target and the gates. It does not change those maturity claims.
+
+## Singularity City exterior — implemented first pass
+
+The first-person WebGPU shop now continues beyond its entrance into a walkable city plaza. The SURPS Shop threshold is marked, and the boulevard opens toward eight stepped low-poly towers with architectural ribs, gold accents, and elevated bridges. The player can walk out of the room and explore the plaza; authored tower footprints participate in the local collision checks.
+
+This is a procedural visual blockout using the existing custom WebGPU path. It is not a simulated city, does not expose skyscraper interiors, and is not yet a Renderer/Visualize/Physics-backed host scene. The separate SingularityBunnies confirmation dialog and cross-site navigation/return adapter remain unimplemented. The SURPS destination itself is now large enough to see the intended relationship: a recognizable shop at human scale, surrounded by a much larger future city.
