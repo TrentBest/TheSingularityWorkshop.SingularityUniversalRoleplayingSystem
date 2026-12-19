@@ -1,12 +1,12 @@
 # Immersive SURPS shop — capability audit
 
-**Audit date:** 2026-12-07  
+**Audit date:** 2026-12-18  
 **Scope:** SURPS, Economy, Experiences, and Renderer development branches  
 **Purpose:** Complete the discovery gate for issue #18 before adding runtime or commerce primitives.
 
 ## Executive finding
 
-At the inspected `development` head, SURPS has canonical book identity/catalogue contracts, a minimal authoritative scene-session proof, and a newly integrated interactive shop-floor prototype. The active-branch prototype reads a generated projection of the canonical 103-book backlog, supports category filtering and sourcebook inspection, lets participants bring selected books to a central tabletop, and saves/restores/exports a versioned browser-local session draft. It deliberately has no prices, checkout, authoritative stock, ownership, or miniatures. The illustrated shop interior is not a walkable 3D/FPS runtime. Draft PR #17 still contains a separate, broader illustrated storefront and Economy build-time catalogue composition; it remains divergent and is not merged. Treat its additional assets and Economy integration as reference material, not active-branch implementation.
+At the inspected `development` head, SURPS has canonical book identity/catalogue contracts, a minimal authoritative scene-session proof, and a newly integrated interactive shop-floor prototype. The active-branch prototype reads a generated projection of the canonical 103-book backlog, supports category filtering and sourcebook inspection, lets participants bring selected books to a central tabletop, and saves/restores/exports a versioned browser-local session draft. It deliberately has no prices, checkout, authoritative stock, ownership, or miniatures. The illustrated shop interior remains a secondary 2D workspace; the separate FPS blockout is walkable but not host-integrated. Draft PR #17 still contains a separate, broader illustrated storefront and Economy build-time catalogue composition; it remains divergent and is not merged. Treat its additional assets and Economy integration as reference material, not active-branch implementation.
 
 The adjacent repositories contain important foundations. SURPS now has an exact-head validated catalogue-driven scene-generation sample connecting its participant-visible SceneSession projection to Renderer and Visualize. The Pages artifact and CiAi evidence runs passed at d8d4eef3; the scene emitted 103 ordered commands and a 104-entry resource catalogue, with exact source commits recorded in its manifest. This is a bounded CPU/SVG proof, not a complete first-person shop → inspect → select → tabletop → simulated checkout path. The vertical slice must continue through the existing ownership boundaries, not by adding a second shop engine inside SURPS.
 
@@ -18,13 +18,13 @@ The table currently composes books only. Miniatures/terrain remain withheld unti
 
 ## Development follow-up — first-person spatial prototype (2026-12-18)
 
-The first-person shop is no longer wholly future work. `docs/game-store-fps.html` now contains a bounded WebGPU room with first-person movement/look, shelf/book focus, a catalogue-backed take/open flow, and a two-page CORE Spying reader. The page remains an experimental, standalone browser presentation. It is not yet a production Workshop Experience host, and its local interaction state is not authoritative SURPS state.
+The first-person shop is no longer wholly future work. `docs/game-store-fps.html` now contains a bounded WebGPU room with first-person movement/look, shelf/book focus, a catalogue-backed take/open flow, a two-page CORE Spying reader, and a proximity-targeted Creator Desk. The desk pins the CORE Spying book identity, supports a separate local draft, saves only in tab-scoped session storage, and exports Markdown with a non-canonical/not-published notice. The page remains an experimental browser presentation. It is not yet a production Workshop Experience host, and its local interaction state is not authoritative SURPS state.
 
 The existing generated Renderer/Visualize scene proof and the WebGPU blockout are separate artifacts:
 - **Renderer/Visualize proof:** canonical catalogue and participant-visible SceneSession projection → Renderer frame → Visualize SVG, with source revision evidence. CPU/SVG artifact generation only.
-- **WebGPU blockout:** locally rendered first-person spatial room and local book interaction. No live SceneSession proposal/adjudication, Physics collision/contact, Renderer/Visualize frame consumption, StoryBuilder scene manifest, or durable host integration yet.
+- **WebGPU blockout:** locally rendered first-person spatial room, local book interaction, and source-pinned tab-local Creator Desk. No live SceneSession proposal/adjudication, Physics collision/contact, Renderer/Visualize frame consumption, StoryBuilder scene manifest, connected Hermit runtime, durable creator project, or trusted host integration yet.
 
-The next integration milestone is therefore not “add first-person navigation”; that bounded prototype exists. It is to replace the blockout's local observer/interaction state with the actual host and SURPS semantic lifecycle contracts, then verify the handoff with reproducible runtime evidence. Do not describe this as a completed playable Experience until the host can enter, inspect, take, open, stage/place, and adjudicate through the owning domains.
+The next integration milestone is therefore not “add first-person navigation”; that bounded prototype and its first creator station exist. It is to replace the blockout's local observer/interaction state with the actual host and SURPS semantic lifecycle contracts, connect a capability-scoped Hermit adapter through a trusted host, and then verify the handoff with reproducible runtime evidence. Do not describe this as a completed playable Experience until the host can enter, inspect, take, open, stage/place, and adjudicate through the owning domains.
 
 ## Findings by owner
 
@@ -41,7 +41,7 @@ The next integration milestone is therefore not “add first-person navigation�
 - The PR branch is divergent from current `development` (68 ahead / 7 behind) and remains draft. Its work is not treated as active-branch implementation.
 
 **Present on `development` as a bounded prototype**
-- `docs/game-store-fps.html` is a first-person WebGPU blockout with bounded WASD/arrow movement, drag-look, catalogue-backed book focus/take/open, and a two-page reader loaded from the authored CORE Spying source. It is a real browser-side spatial presentation implementation, but browser runtime smoke evidence has not yet been recorded.
+- `docs/game-store-fps.html` is a first-person WebGPU blockout with bounded WASD/arrow movement, drag-look, catalogue-backed book focus/take/open, a two-page reader loaded from the authored CORE Spying source, and a proximity-targeted Creator Desk. The desk saves only in the current browser tab and exports Markdown; it does not create a durable creator project or invoke Hermit. It is a real browser-side spatial presentation implementation, but browser runtime smoke evidence has not yet been recorded.
 - The blockout's camera, focus, take/open, and staging state are local presentation state. It does not submit authoritative `SceneSession` intents, use Physics collision/contact, consume a live Renderer-selected frame or Visualize scene, or run inside the production Workshop Experience/MyVR host.
 - The catalogue → `SceneSession` → Renderer → Visualize sample remains a separate deterministic CPU/SVG artifact proof. It does not make the WebGPU blockout a Renderer/Visualize-backed runtime.
 
