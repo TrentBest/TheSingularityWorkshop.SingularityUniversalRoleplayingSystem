@@ -146,7 +146,7 @@ jobs:
         run: python tests/python/test_game_shop_fps.py
       - name: Syntax-check the first-person WebGPU module
         run: |
-          python -c 'import pathlib,re; source=pathlib.Path("docs/game-store-fps.html").read_text(encoding="utf-8"); match=re.search(r"<script type=\\"module\\">(.*?)</script>", source, re.S); assert match, "WebGPU module script not found"; print(match.group(1), end="")' | node --check --input-type=module
+          python -c 'import pathlib,re; source=pathlib.Path("docs/game-store-fps.html").read_text(encoding="utf-8"); match=re.search(r"<script type=.module.>(.*?)</script>", source, re.S); assert match, "WebGPU module script not found"; print(match.group(1), end="")' | node --check --input-type=module
       - name: Test browser first-person navigation semantics
         run: node --test tests/js/shop-navigation.test.mjs
       - name: Validate exact SURPS dice distribution analysis
