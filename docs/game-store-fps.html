@@ -106,7 +106,7 @@ const pressed=navigation.pressed,books=[],obstacles=[
 let heldBook=null,focusedBook=null,spreads=[],spreadIndex=0,creatorSource=null,creatorRevision=0;
 const creatorDesk={bounds:{minX:2.15,maxX:4.55,minY:.45,maxY:2.35,minZ:-4.75,maxZ:-3.05}};
 const colors={wood:[.30,.19,.11],darkWood:[.16,.12,.09],wall:[.31,.34,.29],floor:[.22,.27,.22],gold:[.73,.54,.27],glass:[.22,.39,.34],Core:[.58,.27,.16],Domain:[.18,.39,.43],Setting:[.45,.34,.20],Rules:[.38,.30,.53],Play:[.25,.43,.29],Reference:[.50,.43,.25],Warfare:[.47,.22,.20],default:[.35,.37,.31]};
-const vertices=[];
+const vertices=[],cityObstacles=[];
 function tri(a,b,c,color){for(const p of [a,b,c])vertices.push(p[0],p[1],p[2],color[0],color[1],color[2]);}
 function quad(a,b,c,d,color){tri(a,b,c,color);tri(a,c,d,color);}
 function box(x,y,z,sx,sy,sz,color){
@@ -162,9 +162,41 @@ function buildRoom(catalogue){
  }
  // Terrain component wall is an empty modular display, not fake product stock.
  for(let i=0;i<5;i++){const x=-2+i;box(x,1.25,-7.45,.82,1.2,.32,colors.wood);box(x,1.85,-7.45,.86,.08,.36,colors.gold);}
- // Entrance frame and overhead warm lights.
+ // Entrance frame and overhead warm lights. The threshold opens onto the city.
  for(const x of [-2.6,2.6])box(x,2.1,7.8,.18,4.2,.2,colors.gold);
  box(0,4.15,2.5,5.4,.12,.25,colors.gold);
+ // Exterior identity: the shop remains a recognizable, human-scaled destination.
+ box(0,3.62,8.08,6.6,.72,.34,colors.darkWood);
+ box(0,3.62,7.88,6.15,.48,.08,colors.gold);
+ box(0,3.62,7.82,5.85,.34,.04,[.13,.24,.20]);
+ // Singularity City: a walkable plaza and monumental, deliberately impossible skyline.
+ // This is authored environmental art, not a simulated city or navigable building interiors.
+ box(0,-.22,43,86,.35,70,[.12,.17,.16]);
+ box(0,-.015,42,13,.035,68,[.18,.23,.22]);
+ for(const x of [-7.2,7.2])box(x,.015,42,.18,.05,68,colors.gold);
+ const towers=[
+  [-18,18,10,12,27,[.20,.30,.29]], [18,19,11,13,35,[.24,.27,.34]],
+  [-31,37,12,14,48,[.17,.25,.27]], [31,39,13,14,57,[.27,.24,.31]],
+  [-17,58,9,12,40,[.22,.31,.30]], [17,62,12,13,68,[.19,.26,.34]],
+  [-36,65,9,12,32,[.29,.27,.24]], [36,68,10,12,44,[.20,.31,.28]]
+ ];
+ for(const [x,z,w,d,h,color] of towers){
+  cityObstacles.push({minX:x-w*.5,maxX:x+w*.5,minZ:z-d*.5,maxZ:z+d*.5});
+  box(x,h*.5,z,w,h,d,color);
+  // Layered setbacks create skyline silhouettes without relying on external art assets.
+  box(x,h+.9,z,w*.72,1.8,d*.72,colors.darkWood);
+  box(x,h+1.85,z,w*.74,.12,d*.74,colors.gold);
+  for(let level=2.2;level<h-2;level+=3.4){
+   for(const side of [-1,1])box(x+side*w*.36,level,z,.12,.9,d*.76,colors.glass);
+   box(x,level,z+d*.36,w*.72,.9,.12,colors.glass);
+  }
+  // Narrow crown spires and luminous architectural ribs.
+  box(x,h+3.1,z,.18,2.6,.18,colors.gold);
+  for(const side of [-1,1])box(x+side*w*.43,h*.52,z,.12,h*.94,.12,colors.gold);
+ }
+ // Distant elevated bridges frame the boulevard as monumental civic infrastructure.
+ box(-23,24,31,18,.55,1.2,colors.glass);
+ box(23,30,47,18,.55,1.2,colors.glass);
  return new Float32Array(vertices);
 }
 function normalize(v){const l=Math.hypot(...v)||1;return v.map(x=>x/l);}
@@ -180,7 +212,7 @@ function rayBox(origin,dir,b){let lo=0,hi=12;for(const axis of ["x","y","z"]){co
 function viewRay(){return navigationViewDirection(navigation);}
 function currentFocus(){const dir=viewRay();let best=Infinity,target=null;for(const book of books){const d=rayBox(position,dir,book.bounds);if(d<best){best=d;target=book;}}return best<=3.4?target:null;}
 function currentStation(){const d=rayBox(position,viewRay(),creatorDesk.bounds);return d<=3.4?creatorDesk:null;}
-function blocked(x,z){if(x< -6.35||x>6.35||z< -7.45||z>7.55)return true;for(const b of obstacles)if(x>b.minX-.22&&x<b.maxX+.22&&z>b.minZ-.22&&z<b.maxZ+.22)return true;return false;}
+function blocked(x,z){if(x< -41||x>41||z< -7.45||z>77)return true;for(const b of obstacles)if(x>b.minX-.22&&x<b.maxX+.22&&z>b.minZ-.22&&z<b.maxZ+.22)return true;for(const b of cityObstacles)if(x>b.minX-.65&&x<b.maxX+.65&&z>b.minZ-.65&&z<b.maxZ+.65)return true;return false;}
 function move(dt){stepNavigation(navigation,dt,blocked);position=navigation.position;}
 function parseBlocks(md){return md.replace(/\r/g,"").split(/\n\s*\n/).map(s=>s.replace(/^#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1").replace(/\[(.*?)\]\(.*?\)/g,"$1").trim()).filter(Boolean);}
 function renderSpread(){const left=spreads[spreadIndex*2]||"",right=spreads[spreadIndex*2+1]||"";document.querySelector("#page-left").textContent=left;document.querySelector("#page-right").textContent=right;document.querySelector("#counter").textContent="Spread "+(spreadIndex+1)+" / "+Math.ceil(spreads.length/2);document.querySelector("#previous").disabled=spreadIndex===0;document.querySelector("#next").disabled=(spreadIndex+1)*2>=spreads.length;}
