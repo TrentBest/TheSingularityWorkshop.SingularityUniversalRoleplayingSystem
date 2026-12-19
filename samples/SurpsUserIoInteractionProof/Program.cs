@@ -13,6 +13,8 @@ var session = CreateShopSession();
 var sourceRevision = Environment.GetEnvironmentVariable("FSM_USERIO_SOURCE_REVISION") ?? "local-checkout";
 var visitor = "shop-visitor";
 
+NavigationProof.Run(session);
+
 var outOfRange = Submit(session, CreateBookAction(
     session, visitor, "surps.scene.book.take", "book.take", "surps.core.spying", "inventory", null, Guid.Parse("10000000-0000-0000-0000-000000000001")), withinRange: false);
 Require(outOfRange.Feedback.Kind == FeedbackKind.Rejected, "Out-of-range inspection/action was not rejected.");
