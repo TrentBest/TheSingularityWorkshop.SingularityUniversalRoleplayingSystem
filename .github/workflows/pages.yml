@@ -63,6 +63,13 @@ jobs:
     steps:
       - name: Checkout SURPS
         uses: actions/checkout@v4
+      - name: Checkout FSM_UserIO development source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/FSM_UserIO
+          ref: development
+          path: dependencies/FSM_UserIO
+          token: ${{ github.token }}
       - name: Checkout GUI development source
         uses: actions/checkout@v4
         with:
@@ -121,6 +128,7 @@ jobs:
           echo "FSM_API_SOURCE_REVISION=$(git -C dependencies/FSM_API rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "PROTOCOL_AI_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.ProtocolAi rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "MICROBUNDLE_DOMAIN_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.MicroBundleDomain rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "FSM_USERIO_SOURCE_REVISION=$(git -C dependencies/FSM_UserIO rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Set up Python for publication generation
         uses: actions/setup-python@v5
         with:
@@ -151,6 +159,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Run SURPS and FSM_UserIO semantic interaction proof
+        run: dotnet run --project samples/SurpsUserIoInteractionProof/SurpsUserIoInteractionProof.csproj --configuration Release -- --self-test
       - name: Generate opted-in SURPS publication assets
         run: python scripts/generate_surps_book_assets.py
       - name: Generate SURPS living diagram through GUI.Core and GUI.SVG
