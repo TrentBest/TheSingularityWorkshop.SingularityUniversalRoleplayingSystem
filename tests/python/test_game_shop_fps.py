@@ -93,6 +93,17 @@ class FirstPersonShopTests(unittest.TestCase):
             "3D-printing capability",
             "SURPS does not implement a slicer or printer driver",
             "rights and provenance",
+            "Existing creator contracts to consume",
+            "Experiences/issues/75",
+            "feature/diegetic-painter-studio/experiences/VisualArts/PAINTER_STUDIO.md",
+            "does not claim an executable painter",
+            "ContentReference",
+            "MediaAssetDescriptor",
+            "CreatorProjectRevision",
+            "ProvenanceRecord",
+            "RightsDeclaration",
+            "A delivery URI is a location hint",
+            "must not infer a blanket licence",
         ):
             self.assertIn(token, contract)
 
