@@ -142,6 +142,8 @@ jobs:
         run: python tests/python/test_game_shop.py
       - name: Validate the first-person WebGPU shop preview
         run: python tests/python/test_game_shop_fps.py
+      - name: Test browser first-person navigation semantics
+        run: node --test tests/js/shop-navigation.test.mjs
       - name: Validate exact SURPS dice distribution analysis
         run: python tests/python/test_surps_dice_calibration.py
       - name: Validate source-pinned Physics projectile ingestion
