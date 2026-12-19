@@ -90,12 +90,14 @@ Begin writing here. This is a local proposal, not canonical content.</textarea><
  </div>
 </section>
 <script type="module">
+import { createNavigationState, setNavigationKey, clearNavigationInput, stepNavigation, rotateNavigation, resetNavigation, navigationViewDirection } from "./assets/shop-navigation.mjs";
 const canvas=document.querySelector("#scene"),status=document.querySelector("#status"),loading=document.querySelector("#loading");
 const focusLabel=document.querySelector("#focus"),reader=document.querySelector("#reader");
 const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let device,context,pipeline,depthTexture,uniformBuffer,bindGroup,vertexBuffer,vertexCount=0;
-let position=[0,1.65,6.2],yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,lastTime=0;
-const pressed=new Set(),books=[],obstacles=[
+const navigation=createNavigationState();
+let position=navigation.position,yaw=navigation.yaw,pitch=navigation.pitch,dragging=false,lastX=0,lastY=0,lastTime=0;
+const pressed=navigation.pressed,books=[],obstacles=[
  {minX:-6.25,maxX:-5.05,minZ:-5.8,maxZ:5.6},
  {minX:5.05,maxX:6.25,minZ:-5.8,maxZ:5.6},
  {minX:-1.75,maxX:1.75,minZ:-2.2,maxZ:0.25},
@@ -175,11 +177,11 @@ function cameraMatrix(){const cp=Math.cos(pitch),dir=[Math.sin(yaw)*cp,Math.sin(
 function updateCamera(){if(!device)return;device.queue.writeBuffer(uniformBuffer,0,cameraMatrix());}
 function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width===w&&canvas.height===h)return;canvas.width=w;canvas.height=h;if(device){depthTexture?.destroy();depthTexture=device.createTexture({size:[w,h,1],format:"depth24plus",usage:GPUTextureUsage.RENDER_ATTACHMENT});updateCamera();}}
 function rayBox(origin,dir,b){let lo=0,hi=12;for(const axis of ["x","y","z"]){const i=axis==="x"?0:axis==="y"?1:2,o=origin[i],d=dir[i],mn=b["min"+axis.toUpperCase()],mx=b["max"+axis.toUpperCase()];if(Math.abs(d)<1e-6){if(o<mn||o>mx)return Infinity;continue;}let a=(mn-o)/d,c=(mx-o)/d;if(a>c)[a,c]=[c,a];lo=Math.max(lo,a);hi=Math.min(hi,c);if(hi<lo)return Infinity;}return lo;}
-function viewRay(){const cp=Math.cos(pitch);return[Math.sin(yaw)*cp,Math.sin(pitch),-Math.cos(yaw)*cp];}
+function viewRay(){return navigationViewDirection(navigation);}
 function currentFocus(){const dir=viewRay();let best=Infinity,target=null;for(const book of books){const d=rayBox(position,dir,book.bounds);if(d<best){best=d;target=book;}}return best<=3.4?target:null;}
 function currentStation(){const d=rayBox(position,viewRay(),creatorDesk.bounds);return d<=3.4?creatorDesk:null;}
 function blocked(x,z){if(x< -6.35||x>6.35||z< -7.45||z>7.55)return true;for(const b of obstacles)if(x>b.minX-.22&&x<b.maxX+.22&&z>b.minZ-.22&&z<b.maxZ+.22)return true;return false;}
-function move(dt){const forward=(pressed.has("w")||pressed.has("arrowup")?1:0)-(pressed.has("s")||pressed.has("arrowdown")?1:0),strafe=(pressed.has("d")||pressed.has("arrowright")?1:0)-(pressed.has("a")||pressed.has("arrowleft")?1:0);if(!forward&&!strafe)return;const len=Math.hypot(forward,strafe),f=forward/len,s=strafe/len,speed=3.2*dt,fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);const nx=position[0]+(fx*f+rx*s)*speed,nz=position[2]+(fz*f+rz*s)*speed;if(!blocked(nx,position[2]))position[0]=nx;if(!blocked(position[0],nz))position[2]=nz;}
+function move(dt){stepNavigation(navigation,dt,blocked);position=navigation.position;}
 function parseBlocks(md){return md.replace(/\r/g,"").split(/\n\s*\n/).map(s=>s.replace(/^#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1").replace(/\[(.*?)\]\(.*?\)/g,"$1").trim()).filter(Boolean);}
 function renderSpread(){const left=spreads[spreadIndex*2]||"",right=spreads[spreadIndex*2+1]||"";document.querySelector("#page-left").textContent=left;document.querySelector("#page-right").textContent=right;document.querySelector("#counter").textContent="Spread "+(spreadIndex+1)+" / "+Math.ceil(spreads.length/2);document.querySelector("#previous").disabled=spreadIndex===0;document.querySelector("#next").disabled=(spreadIndex+1)*2>=spreads.length;}
 async function openBook(book){if(book.id!=="surps.core.spying"){status.textContent=book.title+" is catalogued; its reader source is not yet wired into this first slice.";return;}try{const response=await fetch("books/core-spying.md");if(!response.ok)throw Error("The canonical CORE Spying source could not be loaded.");const md=await response.text();const blocks=parseBlocks(md);spreads=[];for(let i=0;i<blocks.length;i+=2)spreads.push(blocks.slice(i,i+2).join("\n\n"));spreadIndex=0;renderSpread();document.querySelector("#reader-title").textContent=book.title+" · "+book.status.toUpperCase();document.querySelector("#statusline").textContent="Source: docs/books/core-spying.md · canonical book ID: "+book.id+" · draft content";reader.classList.add("open");}catch(error){status.textContent=String(error.message||error);}}
@@ -206,12 +208,12 @@ struct Out { @builtin(position) position: vec4f, @location(0) color: vec3f };
 @vertex fn vs(@location(0) position: vec3f,@location(1) color: vec3f)->Out{var o:Out;o.position=camera.viewProjection*vec4f(position,1.0);o.color=color;return o;}
 @fragment fn fs(input:Out)->@location(0) vec4f{let light=normalize(vec3f(-0.4,0.85,-0.3));let shade=0.38+0.62*abs(dot(normalize(vec3f(.0,1.0,.0)),light));return vec4f(input.color*shade,1.0);}
 `});const info=await shader.getCompilationInfo(),errors=info.messages.filter(m=>m.type==="error");if(errors.length)throw Error(errors.map(e=>e.message).join(" | "));pipeline=device.createRenderPipeline({layout:"auto",vertex:{module:shader,entryPoint:"vs",buffers:[{arrayStride:24,attributes:[{shaderLocation:0,offset:0,format:"float32x3"},{shaderLocation:1,offset:12,format:"float32x3"}]}]},fragment:{module:shader,entryPoint:"fs",targets:[{format}]},primitive:{topology:"triangle-list",cullMode:"none"},depthStencil:{format:"depth24plus",depthWriteEnabled:true,depthCompare:"less"}});bindGroup=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:uniformBuffer}}]});resize();window.addEventListener("resize",resize);loading.classList.add("hidden");status.textContent="Shop ready. Walk to the left book wall; CORE Spying is a real catalogue volume. WASD to move, drag to look.";requestAnimationFrame(frame);}catch(error){loading.textContent="SHOP INITIALIZATION FAILED\n"+String(error?.message||error);status.textContent="This browser/device could not initialize the WebGPU shop preview.";}}
-window.addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(key)){pressed.add(key);e.preventDefault();}if(key==="e"&&!e.repeat){interact();}if(key==="f"&&!e.repeat){stageBook();}if(key==="escape"){if(reader.classList.contains("open"))reader.classList.remove("open");document.querySelector("#creator-workbench").classList.remove("open");}if(reader.classList.contains("open")&&key==="arrowright"){spreadIndex=Math.min(spreadIndex+1,Math.ceil(spreads.length/2)-1);renderSpread();}if(reader.classList.contains("open")&&key==="arrowleft"){spreadIndex=Math.max(0,spreadIndex-1);renderSpread();}});
-window.addEventListener("keyup",e=>pressed.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>pressed.clear());
+window.addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(key)){setNavigationKey(navigation,key,true);e.preventDefault();}if(key==="e"&&!e.repeat){interact();}if(key==="f"&&!e.repeat){stageBook();}if(key==="escape"){if(reader.classList.contains("open"))reader.classList.remove("open");document.querySelector("#creator-workbench").classList.remove("open");}if(reader.classList.contains("open")&&key==="arrowright"){spreadIndex=Math.min(spreadIndex+1,Math.ceil(spreads.length/2)-1);renderSpread();}if(reader.classList.contains("open")&&key==="arrowleft"){spreadIndex=Math.max(0,spreadIndex-1);renderSpread();}});
+window.addEventListener("keyup",e=>setNavigationKey(navigation,e.key,false));window.addEventListener("blur",()=>clearNavigationInput(navigation));
 canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=clamp(pitch-dy*.003,-.85,.85);});
+canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotateNavigation(navigation,dx,dy);yaw=navigation.yaw;pitch=navigation.pitch;});
 canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
-document.querySelector("#reset").addEventListener("click",()=>{position=[0,1.65,6.2];yaw=0;pitch=0;status.textContent="Returned to the entrance."});
+document.querySelector("#reset").addEventListener("click",()=>{resetNavigation(navigation);position=navigation.position;yaw=navigation.yaw;pitch=navigation.pitch;status.textContent="Returned to the entrance."});
 document.querySelector("#close-reader").addEventListener("click",()=>reader.classList.remove("open"));
 document.querySelector("#close-creator").addEventListener("click",()=>document.querySelector("#creator-workbench").classList.remove("open"));
 document.querySelector("#save-draft").addEventListener("click",saveCreatorDraft);
