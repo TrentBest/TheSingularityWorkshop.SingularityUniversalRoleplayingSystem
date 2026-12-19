@@ -25,6 +25,7 @@ on:
       - 'scripts/validate_surps_ontology_views.py'
       - 'scripts/validate_surps_external_providers.py'
       - 'samples/SurpsCatalogueSceneProof/**'
+      - 'samples/SurpsUserIoInteractionProof/**'
       - 'samples/SurpsBookLifecycleProof/**'
       - 'src/TheSingularityWorkshop.SURPS.Core/**'
       - 'tests/TheSingularityWorkshop.SURPS.Tests/**'
