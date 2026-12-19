@@ -1,6 +1,6 @@
 # SURPS Game Shop — Cinematic Opening Brief
 
-**Status:** full-viewport first-person WebGPU shop entry and bounded walk-through implemented on `development`; the silent 2D opening remains available as a secondary experience; Creator Desk prototype added; authoritative Renderer/Visualize/SceneSession integration remains future work  
+**Status:** first 2D browser cut implemented; full-viewport first-person WebGPU shop entry and bounded walk-through implemented on `development`; the silent 2D opening remains available as a secondary experience; Creator Desk prototype added; authoritative Renderer/Visualize/SceneSession integration remains future work  
 **Owner:** SURPS Experience presentation  
 **Narrative coordination:** StoryBuilder  
 **Presentation targets:** Visualize for scene composition, Renderer for representation/execution, CreatorNetwork for rights-cleared music/SFX/voice assets  
