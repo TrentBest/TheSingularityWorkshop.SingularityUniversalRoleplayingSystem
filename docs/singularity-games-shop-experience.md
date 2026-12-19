@@ -1,6 +1,6 @@
 # Singularity Games Shop — immersive destination contract
 
-**Status:** the Pages front door now opens as a full-viewport first-person shop entry, loading the experimental WebGPU walk-through behind a diegetic arrival screen. The underlying walk-through remains a greybox preview, not yet the authoritative Renderer/Visualize/SceneSession host; the illustrated catalogue remains available as a secondary domain workspace.
+**Status:** the Pages front door now opens as a full-viewport first-person shop entry, loading the experimental WebGPU walk-through behind a diegetic arrival screen. The underlying walk-through remains a greybox preview, not yet the authoritative Renderer/Visualize/SceneSession host. It now includes catalogue-driven book volumes, the local CORE Spying reader, and a source-pinned Creator Desk prototype; the illustrated catalogue remains available as a secondary domain workspace.
 **Domain owner:** SURPS for book identity, registered sourcebook content, session composition, and roleplaying semantics.
 **Narrative coordinator:** StoryBuilder.
 **Presentation owners:** GUI, Renderer, and Visualize.
@@ -39,7 +39,7 @@ Authority remains explicit:
 - **Gauntlet** can provide deterministic conformance and adversarial evidence for accepted rule/content combinations; it does not author canon.
 - **CreatorNetwork** owns creator projects, revisions, finalized asset intake, provenance, and publication/distribution when a work is ready to publish.
 
-The creator-station expansion, provenance gates, and bounded Hermit permissions are detailed in the [Hermit Creator Workbench contract](hermit-creator-workbench.md). The first quest-to-campaign work item is tracked in [SURPS issue #21](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21). Until the authoring workflow is connected end-to-end, the shop may explain and link this pipeline but must label it as in progress; it must not imply that Hermit can already submit or publish canonical campaigns from this page.
+The creator-station expansion, provenance gates, and bounded Hermit permissions are detailed in the [Hermit Creator Workbench contract](hermit-creator-workbench.md). The first Creator Desk prototype is a browser-tab-local draft editor with Markdown export; it is not a Hermit connection, durable project, rights clearance, or CreatorNetwork publication. The first quest-to-campaign work item is tracked in [SURPS issue #21](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/21). Until the authoring workflow is connected end-to-end, the shop may explain and link this pipeline but must label it as in progress; it must not imply that Hermit can already submit or publish canonical campaigns from this page.
 
 ## Participant journey
 
@@ -164,6 +164,6 @@ The SURPS shop regression suite now asserts that this MyVR handoff remains linke
 
 ## Current maturity and non-claims
 
-The Pages root is now a full-viewport immersive entry shell around docs/game-store-fps.html. The underlying FPS scene is still a procedural WebGPU greybox with limited local book interaction; docs/game-store.html remains an illustrated 2D browser workspace with a generated canonical book catalogue, local tabletop draft, and explicit book-lifecycle proof. The Renderer → Visualize shop specimen is a CPU/SVG artifact with provenance. These are useful foundations, not a walkable 3D shop, production FPS host, GPU-rendered world, MyVR integration, miniature catalogue, terrain-kit assembler, tracked-hand experience, durable multiplayer session, or checkout implementation.
+The Pages root is now a full-viewport immersive entry shell around docs/game-store-fps.html. The underlying FPS scene is still a procedural WebGPU greybox with limited local book interaction and a source-pinned, tab-local Creator Desk prototype; docs/game-store.html remains an illustrated 2D browser workspace with a generated canonical book catalogue, local tabletop draft, and explicit book-lifecycle proof. The Renderer → Visualize shop specimen is a CPU/SVG artifact with provenance. These are useful foundations, not a walkable 3D shop, production FPS host, GPU-rendered world, MyVR integration, miniature catalogue, terrain-kit assembler, tracked-hand experience, durable multiplayer session, or checkout implementation.
 
 This document records the target and the gates. It does not change those maturity claims.
