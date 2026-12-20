@@ -1,6 +1,6 @@
 # SURPS Game Store and Economy integration
 
-**Status:** Integration contract and build-time composition proposal. The current first-person shop and catalogue are SURPS-owned presentation prototypes; they do not yet consume an Economy-generated catalog.
+**Status:** First build-time Economy catalog projection implemented on `development`; the shop reads the generated catalog as display metadata. This is not a live commerce or transaction integration.
 
 ## Ownership
 
@@ -12,15 +12,15 @@
 
 Economy's `CommerceCatalogEntryState` describes creator catalog presentation. It is not SURPS manuscript publication status. Keep SURPS status and LOD as explicit SURPS metadata.
 
-## Proposed build-time composition
+## Implemented build-time composition
 
-The tracked work is [SURPS issue #23](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/23), coordinated with [Economy issue #36](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36).
+The tracked work is [SURPS issue #23](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/23), coordinated with [Economy issue #36](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36). The Pages workflow now checks out Economy `development`, records its exact SHA, builds `samples/SurpsEconomyStore` against the current root-level project, and emits `docs/assets/economy-shop-catalog.json` plus `docs/assets/economy-source-provenance.json`. The first-person WebGPU shop validates the Economy schema and joins products to SURPS books by stable `surps:book-id` tags. It displays fictional SCR price metadata and catalog state; it does not perform checkout.
 
-1. Check out `TrentBest/TheSingularityWorkshop.Economy` from `development` and record the exact commit SHA used by the build.
-2. Build a small SURPS sample against Economy's current root-level `TheSingularityWorkshop.Economy.csproj` (not the stale nested path in the original PR donor).
-3. Convert every record in `.surps/rulebook-backlog.json` into an Economy `CommerceItem` with deterministic product identity, source reference, category, SURPS status/LOD tags, and generated media.
-4. Compose the shop with `EconomyShop` and `CreatorShopCatalogEditor`; serialize and import with `CreatorShopCatalog` to prove canonical round-trip compatibility.
-5. Publish the resulting Economy catalog and source provenance as generated Pages assets. SURPS remains the sole authority for book identities and publication semantics; Economy owns the commerce projection.
+1. The Pages workflow checks out `TrentBest/TheSingularityWorkshop.Economy` from `development` and records the exact commit SHA used by the build.
+2. `samples/SurpsEconomyStore` builds against Economy's current root-level `TheSingularityWorkshop.Economy.csproj` (not the stale nested path in the original PR donor).
+3. The sample converts every record in `.surps/rulebook-backlog.json` into an Economy `CommerceItem` with deterministic product identity, source reference, category, and SURPS status/LOD tags.
+4. The sample composes the shop with `EconomyShop`; it serializes and imports with `CreatorShopCatalog` to prove canonical round-trip compatibility.
+5. The resulting Economy catalog and source provenance are generated Pages assets. The first-person shop reads the projection, while SURPS remains the sole authority for book identities and publication semantics and Economy owns the commerce projection.
 
 This is a build-time projection, not a live federated catalog or runtime dependency. Do not copy Economy classes into SURPS or assume a NuGet release.
 
