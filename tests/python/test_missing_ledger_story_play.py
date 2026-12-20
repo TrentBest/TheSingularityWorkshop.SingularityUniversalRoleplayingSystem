@@ -62,6 +62,31 @@ class MissingLedgerStoryPlayTests(unittest.TestCase):
         self.assertIn('choice.outcomeBranches[$("storyOutcome").value]', page)
         self.assertIn("Transition blocked: select a declared outcome branch.", page)
 
+
+    def test_player_session_persists_locally_and_restores_story_continuity(self) -> None:
+        page = PLAYER_PAGE.read_text(encoding="utf-8")
+        self.assertIn('id="sessionContinuity"', page)
+        self.assertIn('localStorage.setItem(STORAGE_KEY,JSON.stringify(state))', page)
+        self.assertIn('localStorage.getItem(STORAGE_KEY)', page)
+        self.assertIn('schemaVersion:2', page)
+        self.assertIn('experienceId:EXPERIENCE_ID', page)
+        self.assertIn('story:{nodeId:storyNodeId,flags:[...storyFlags]', page)
+        self.assertIn("function restoreStory()", page)
+        self.assertIn("storyGraph.nodes.some(n=>n.id===s.nodeId)", page)
+        self.assertIn('$("clearSession").addEventListener("click",clearSession)', page)
+        self.assertIn('$("clearSessionInline").addEventListener("click",clearSession)', page)
+        self.assertIn("storyNodeId=destination;pendingStoryChoice=null;storyElements.pending.hidden=true;renderStory();persistSession();", page)
+        self.assertIn("not authoritative campaign state", page)
+        self.assertIn("not a shared campaign save", page)
+
+    def test_local_restore_validates_fields_clocks_notes_and_story_flags(self) -> None:
+        page = PLAYER_PAGE.read_text(encoding="utf-8")
+        self.assertIn("allowedValues[id]", page)
+        self.assertIn("Number.isInteger(v)&&v>=0&&v<=4", page)
+        self.assertIn("n.text.length>500", page)
+        self.assertIn("known.has(v)", page)
+        self.assertIn("saved.history.slice(-200)", page)
+
     def test_graph_is_reachable_and_endings_are_terminal(self) -> None:
         graph = json.loads(SOURCE_GRAPH.read_text(encoding="utf-8"))
         nodes = {node["id"]: node for node in graph["nodes"]}
