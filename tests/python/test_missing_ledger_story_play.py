@@ -13,9 +13,19 @@ PLAYER_PAGE = ROOT / "docs" / "experiences" / "missing-ledger" / "index.html"
 class MissingLedgerStoryPlayTests(unittest.TestCase):
     def test_pages_graph_is_an_exact_copy_of_the_canonical_experience_graph(self) -> None:
         source = json.loads(SOURCE_GRAPH.read_text(encoding="utf-8"))
-        published = json.loads(PUBLISHED_GRAPH.read_text(encoding="utf-8"))
-        self.assertEqual(source, published)
-        self.assertEqual("surps.demo.missing-ledger", published["experienceId"])
+        self.assertEqual("surps.demo.missing-ledger", source["experienceId"])
+        if PUBLISHED_GRAPH.exists():
+            published = json.loads(PUBLISHED_GRAPH.read_text(encoding="utf-8"))
+            self.assertEqual(source, published)
+        else:
+            # The general content-test workflow does not stage Pages output.
+            # The Pages workflow must copy this exact canonical source before
+            # running this same test and uploading the static artifact.
+            pages_workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+            self.assertIn(
+                "cp experiences/missing-ledger/story-graph.json docs/experiences/missing-ledger/story-graph.json",
+                pages_workflow,
+            )
 
     def test_player_page_loads_the_published_graph_and_starts_at_its_entry(self) -> None:
         page = PLAYER_PAGE.read_text(encoding="utf-8")
