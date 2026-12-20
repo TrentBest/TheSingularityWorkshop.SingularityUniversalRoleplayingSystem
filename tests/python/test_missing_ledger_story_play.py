@@ -85,7 +85,7 @@ class MissingLedgerStoryPlayTests(unittest.TestCase):
         self.assertIn("Number.isInteger(v)&&v>=0&&v<=4", page)
         self.assertIn("n.text.length>500", page)
         self.assertIn("known.has(v)", page)
-        self.assertIn("saved.history.slice(-200)", page)
+        self.assertIn("s.history.slice(-200)", page)
 
     def test_graph_is_reachable_and_endings_are_terminal(self) -> None:
         graph = json.loads(SOURCE_GRAPH.read_text(encoding="utf-8"))
