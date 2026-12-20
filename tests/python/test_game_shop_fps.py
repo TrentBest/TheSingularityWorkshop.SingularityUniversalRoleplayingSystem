@@ -43,6 +43,7 @@ class FirstPersonShopTests(unittest.TestCase):
         self.assertIn("NOT YET RENDERER + VISUALIZE", page)
         self.assertIn("shop-rendering-stack-audit.md", page)
         self.assertIn("RENDERING STACK AUDIT", page)
+        self.assertIn("assets/generated/surps-catalogue-shop.svg", page)
         self.assertIn("RendererFrameAdapter", proof)
         self.assertIn("SvgVisualizerBackend", proof)
         self.assertIn("not GPU execution", proof)
