@@ -37,7 +37,7 @@ class LivingCodexTests(unittest.TestCase):
         text = contract.read_text(encoding="utf-8")
         self.assertIn("Three presentation fidelities", text)
         self.assertIn("Human-first tracking", text)
-        self.assertIn("FPS Pages destination", text)
+        self.assertIn("First-person Pages destination", text)
         self.assertIn("pen-and-paper", text)
         self.assertIn("never invent a damage ladder", text)
 
