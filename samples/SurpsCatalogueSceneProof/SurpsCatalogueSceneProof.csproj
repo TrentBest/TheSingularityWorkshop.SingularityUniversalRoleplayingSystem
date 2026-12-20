@@ -10,6 +10,7 @@
     <ProjectReference Include="../../src/TheSingularityWorkshop.SURPS.Core/TheSingularityWorkshop.SURPS.Core.csproj" />
     <ProjectReference Include="../../dependencies/TheSingularityWorkshop.Renderer/TheSingularityWorkshop.Renderer.csproj"
                       AdditionalProperties="WorkshopUseRepositorySources=true;WorkshopSourceRoot=$(MSBuildThisFileDirectory)../../dependencies" />
+    <ProjectReference Include="../../dependencies/Visualize/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj" />
     <ProjectReference Include="../../dependencies/Visualize/integrations/RendererAdapter/TheSingularityWorkshop.Renderer.VisualizeAdapter.csproj"
                       AdditionalProperties="WorkshopUseRepositorySources=true;WorkshopSourceRoot=$(MSBuildThisFileDirectory)../../dependencies" />
   </ItemGroup>
