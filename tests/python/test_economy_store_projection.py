@@ -46,7 +46,7 @@ class EconomyStoreProjectionTests(unittest.TestCase):
         self.assertIn("catalogState", page)
         self.assertIn("SCR", page)
         self.assertIn("local catalogue projection", page.lower())
-        self.assertNotIn("checkout", page.lower())
+        self.assertIn("no checkout or transaction", page.lower())
         self.assertNotIn("payment provider", page.lower())
 
     def test_sample_uses_current_root_level_economy_project(self):
