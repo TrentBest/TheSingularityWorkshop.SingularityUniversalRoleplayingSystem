@@ -70,7 +70,8 @@ function move(dt){
 function frame(time){
  if(disposed||!backend||!submission)return;
  const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;move(dt);resize();
- const liveFrame={...submission,view:{...submission.view,observerPosition:[...position],viewMatrix:viewMatrix(),projectionMatrix:projectionMatrix()}};
+ const liveView=Object.freeze({...submission.view,observerPosition:Object.freeze([...position]),viewMatrix:Object.freeze(viewMatrix()),projectionMatrix:Object.freeze(projectionMatrix())});
+ const liveFrame=Object.freeze({...submission,view:liveView});
  try{backend.render(liveFrame);}catch(error){status.textContent="Visualize backend stopped: "+(error?.message||String(error));cancelAnimationFrame(raf);return;}
  raf=requestAnimationFrame(frame);
 }
