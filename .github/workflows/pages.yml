@@ -191,6 +191,17 @@ jobs:
           dotnet-version: 10.0.x
       - name: Generate source-pinned Economy creator catalog
         run: dotnet run --project samples/SurpsEconomyStore/SurpsEconomyStore.csproj --configuration Release
+      - name: Verify deterministic Economy catalog and stock artwork
+        shell: bash
+        run: |
+          snapshot() {
+            sha256sum docs/assets/economy-shop-catalog.json docs/assets/economy-source-provenance.json docs/assets/game-store-art/stock/*.svg | sha256sum | cut -d' ' -f1
+          }
+          before="$(snapshot)"
+          dotnet run --project samples/SurpsEconomyStore/SurpsEconomyStore.csproj --configuration Release --no-build
+          after="$(snapshot)"
+          test "$before" = "$after"
+          echo "Economy catalog, provenance, and eight stock illustrations are deterministic for the pinned source revisions."
       - name: Validate Economy catalog projection and provenance
         run: python tests/python/test_economy_store_projection.py
       - name: Run SURPS and FSM_UserIO semantic interaction proof
