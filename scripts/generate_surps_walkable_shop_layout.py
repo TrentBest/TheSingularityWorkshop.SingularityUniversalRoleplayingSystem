@@ -43,7 +43,7 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
                 "bounds": {
                     "minX": x - 0.19, "maxX": x + 0.19,
                     "minY": y - 0.38, "maxY": y + 0.38,
-                    "minZ": z - 0.27, "maxZ": z + 0.27,
+                    "minZ": z - 0.16, "maxZ": z + 0.16,
                 },
                 "affordances": ["inspect", "take"],
             })
