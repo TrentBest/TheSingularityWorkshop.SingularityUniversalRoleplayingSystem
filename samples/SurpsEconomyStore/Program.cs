@@ -64,12 +64,14 @@ foreach (var stock in stockItems)
         owner,
         stock.Title,
         new Money(stock.Price, "SCR"),
-        kind: CommerceProductKind.Physical,
+        kind: CommerceProductKind.Digital,
         description: stock.Description,
         category: stock.Category,
         tags: new[]
         {
             "surps:stock",
+            "surps:experience-stock",
+            "surps:asset-fidelity=illustrative",
             $"surps:stock-id={stock.Id}",
             $"surps:stock-kind={stock.Kind}",
             $"surps:catalog-order={stock.Order:D3}"
