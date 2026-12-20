@@ -71,7 +71,7 @@ class FirstPersonShopTests(unittest.TestCase):
         ):
             self.assertIn(token, page)
 
-    def test_room_shows_table_and_honest_empty_asset_displays(self):
+    def test_room_shows_economy_backed_illustrative_stock_displays(self):
         page = PAGE.read_text(encoding="utf-8")
         for malformed in (
             ";\\nconst stagedBooks",
@@ -83,9 +83,13 @@ class FirstPersonShopTests(unittest.TestCase):
             self.assertNotIn(malformed, page, "WebGPU module must contain real source line breaks")
         for token in (
             "Central assembly table",
-            "Empty display cabinets",
-            "no invented miniature inventory",
-            "Terrain component wall",
+            "Economy-backed miniature and terrain sets",
+            "stockCatalogue.forEach",
+            "stockItems.push",
+            "function currentStockFocus()",
+            "function stageStock()",
+            "stagedStock.length>=8",
+            "illustrative miniature/terrain blockout sets",
             "Staged volumes are visible tabletop instances",
             "function currentTable()",
             "function stageBook()",
