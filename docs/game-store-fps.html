@@ -140,8 +140,8 @@ function buildRoom(catalogue){
    if(!book)continue;
    const {x,y,z}=placement.position;
    const c=colors[book.category]||colors.default;
-   box(x,y,z,.30,.66,.48,c);
-   box(x+side*.16,y,z,.035,.62,.46,colors.gold);
+   box(x,y,z,.30,.66,.28,c);
+   box(x+side*.16,y,z,.035,.62,.26,colors.gold);
    books.push({id:book.id,sceneEntityId:placement.sceneEntityId,title:book.title,category:book.category,status:book.status,bookUrl:book.bookUrl,sourcePath:book.sourcePath,descriptorPath:book.descriptorPath,economyProduct:book.economyProduct,position:[x,y,z],bounds:placement.bounds});
   }
  }
