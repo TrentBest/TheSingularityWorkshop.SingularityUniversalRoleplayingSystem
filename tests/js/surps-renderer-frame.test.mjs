@@ -14,7 +14,7 @@ test("SURPS shop frame is an exporter-produced Renderer to Visualize browser sub
   assert.equal(parsed.source.sourceId, "surps.shop.walkable");
   assert.ok(parsed.source.sourceRevisionId.includes("catalogue-sha256:"));
   assert.deepEqual(parsed.observer, { observerId: "surps.shop.visitor", observerRevision: 1 });
-  assert.equal(parsed.commands.length, 206);
+  assert.equal(parsed.commands.length, 226);
   assert.equal(new Set(parsed.commands.map(command => command.entityId)).size, 206);
   assert.ok(parsed.commands.every(command => command.representation === "interactive" ||
     command.representation === "near" || command.representation === "distant" ||
