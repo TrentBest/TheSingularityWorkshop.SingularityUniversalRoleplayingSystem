@@ -40,12 +40,16 @@ internal static class WalkableShopFrameExport
             instances.Any(item => !categories.ContainsKey(item.BookId)))
             throw new InvalidOperationException("The walkable layout has incomplete or duplicate sourcebook display identities.");
 
+        var environment = BuildEnvironment();
         var entities = new List<SceneEntity>
         {
             new("world", "SURPS world", "world", new HashSet<string>(), false),
             new("shop-floor", "SURPS sourcebook shop", "world", new HashSet<string>()),
             new("visitor-inventory", "Visitor inventory", "shop-floor", new HashSet<string>(), false)
         };
+        entities.AddRange(environment.Select(item => new SceneEntity(
+            item.Id, item.Id.Replace("surps.shop.environment.", string.Empty, StringComparison.Ordinal),
+            "shop-floor", new HashSet<string>())));
         entities.AddRange(instances.Select(item => new SceneEntity(
             item.SceneEntityId, categories[item.BookId] + " sourcebook display", "shop-floor",
             new HashSet<string>(["inspect", "take"], StringComparer.Ordinal))));
@@ -60,8 +64,9 @@ internal static class WalkableShopFrameExport
         var observed = projection.Entities.ToDictionary(item => item.Id, StringComparer.Ordinal);
         if (instances.Any(item => !observed.TryGetValue(item.SceneEntityId, out var visible) ||
             !visible.AvailableActions.Contains("inspect", StringComparer.Ordinal) ||
-            !visible.AvailableActions.Contains("take", StringComparer.Ordinal)))
-            throw new InvalidOperationException("The authoritative SURPS projection lost a visible display identity or affordance.");
+            !visible.AvailableActions.Contains("take", StringComparer.Ordinal)) ||
+            environment.Any(item => !observed.ContainsKey(item.Id)))
+            throw new InvalidOperationException("The authoritative SURPS projection lost a visible environment or display identity/affordance.");
 
         var observerPosition = new Vector3(0, 1.7f, 6.2f);
         var observerTarget = new Vector3(0, 1.3f, 0);
@@ -104,7 +109,7 @@ internal static class WalkableShopFrameExport
         var materialIds = new Dictionary<string, RenderResourceId>(StringComparer.Ordinal);
         var colors = new Dictionary<string, Vector4>(StringComparer.Ordinal);
         var renderEntities = new List<RenderSceneEntity>(instances.Length);
-        foreach (var category in categories.Values.Distinct(StringComparer.Ordinal))
+        foreach (var category in categories.Values.Concat(["Architecture", "Wood", "Gold"]).Distinct(StringComparer.Ordinal))
         {
             var id = new RenderResourceId(StableId("material:surps.shop.category:" + category));
             if (!materialIds.TryAdd(category, id))
@@ -113,6 +118,19 @@ internal static class WalkableShopFrameExport
             colors.Add(category, color);
             resourceCatalog.SetMaterial(new VisualizerResourceId(id.Value), new VisualizerMaterial(1, color));
             renderResources.Add(new RenderSceneResource(id, RenderSceneResourceKind.Material, projection.Revision));
+        }
+
+        foreach (var item in environment)
+        {
+            var distance = Vector3.Distance(observerPosition, item.Position);
+            var decision = policy.Select(distance, RepresentationTarget.Semantic);
+            var representation = Enum.Parse<RendererRepresentation>(decision.Representation.ToString(), ignoreCase: false);
+            var entityId = new RenderEntityId(StableId("entity:" + item.Id));
+            var transform = Matrix4x4.CreateScale(item.Scale) * Matrix4x4.CreateTranslation(item.Position);
+            renderEntities.Add(new RenderSceneEntity(
+                entityId, "surps.shop.environment." + item.Category.ToLowerInvariant(),
+                transform, geometryId, materialIds[item.Category], geometry.Indices.Count,
+                0, 0, representation));
         }
 
         foreach (var instance in instances)
@@ -165,7 +183,7 @@ internal static class WalkableShopFrameExport
         var output = Path.Combine(root, "docs", "assets", "generated", "surps-walkable-shop-frame.json");
         await File.WriteAllTextAsync(output, json, new UTF8Encoding(false));
         Console.WriteLine($"Renderer → Visualize browser frame: {output}");
-        Console.WriteLine($"Source={adapted.SourceId}@{adapted.SourceRevision}; observer={adapted.ObserverId}@{adapted.ObserverRevision}; commands={adapted.Frame.Commands.Count}; categories={materialIds.Count}");
+        Console.WriteLine($"Source={adapted.SourceId}@{adapted.SourceRevision}; observer={adapted.ObserverId}@{adapted.ObserverRevision}; commands={adapted.Frame.Commands.Count}; bookDisplays={instances.Length}; environment={environment.Length}; materials={materialIds.Count}");
     }
 
     private static string Required(JsonElement value, string property) =>
@@ -189,8 +207,34 @@ internal static class WalkableShopFrameExport
         return id == 0 ? 1UL : id;
     }
 
+    private static EnvironmentInstance[] BuildEnvironment() =>
+    [
+        new("surps.shop.environment.floor", "Architecture", new Vector3(0,-.18f,0), new Vector3(13.8f,.35f,16.4f)),
+        new("surps.shop.environment.wall.left", "Architecture", new Vector3(-6.85f,2.1f,-.1f), new Vector3(.3f,4.2f,16.2f)),
+        new("surps.shop.environment.wall.right", "Architecture", new Vector3(6.85f,2.1f,-.1f), new Vector3(.3f,4.2f,16.2f)),
+        new("surps.shop.environment.wall.back", "Architecture", new Vector3(0,2.1f,-8), new Vector3(13.8f,4.2f,.3f)),
+        new("surps.shop.environment.shelf.left.body", "Wood", new Vector3(-5.65f,1.85f,0), new Vector3(1.05f,3.7f,12)),
+        new("surps.shop.environment.shelf.right.body", "Wood", new Vector3(5.65f,1.85f,0), new Vector3(1.05f,3.7f,12)),
+        ..Enumerable.Range(0,4).SelectMany(level => new[]
+        {
+            new EnvironmentInstance($"surps.shop.environment.shelf.left.level.{level}", "Gold",
+                new Vector3(-5.65f,.55f+level*.95f,0), new Vector3(1.12f,.10f,12.05f)),
+            new EnvironmentInstance($"surps.shop.environment.shelf.right.level.{level}", "Gold",
+                new Vector3(5.65f,.55f+level*.95f,0), new Vector3(1.12f,.10f,12.05f))
+        }),
+        new("surps.shop.environment.shelf.left.front", "Wood", new Vector3(-5.65f,1.85f,-5.7f), new Vector3(1.08f,3.7f,.14f)),
+        new("surps.shop.environment.shelf.left.rear", "Wood", new Vector3(-5.65f,1.85f,5.7f), new Vector3(1.08f,3.7f,.14f)),
+        new("surps.shop.environment.shelf.right.front", "Wood", new Vector3(5.65f,1.85f,-5.7f), new Vector3(1.08f,3.7f,.14f)),
+        new("surps.shop.environment.shelf.right.rear", "Wood", new Vector3(5.65f,1.85f,5.7f), new Vector3(1.08f,3.7f,.14f)),
+        new("surps.shop.environment.table.base", "Wood", new Vector3(0,1.05f,-1), new Vector3(3.8f,.22f,2.8f)),
+        new("surps.shop.environment.table.surface", "Gold", new Vector3(0,1.18f,-1), new Vector3(3.5f,.04f,2.5f))
+    ];
+
     private static Vector4 CategoryColor(string category)
     {
+        if (category == "Architecture") return new Vector4(.31f,.34f,.29f,1);
+        if (category == "Wood") return new Vector4(.30f,.19f,.11f,1);
+        if (category == "Gold") return new Vector4(.73f,.54f,.27f,1);
         var colors = new[]
         {
             new Vector4(.24f,.72f,.91f,1), new Vector4(.35f,.78f,.58f,1),
@@ -201,4 +245,5 @@ internal static class WalkableShopFrameExport
     }
 
     private sealed record LayoutInstance(string SceneEntityId, string BookId, float X, float Y, float Z);
+    private sealed record EnvironmentInstance(string Id, string Category, Vector3 Position, Vector3 Scale);
 }
