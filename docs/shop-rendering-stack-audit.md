@@ -2,6 +2,8 @@
 
 **Status:** The walkable shop now has a second, Renderer-backed WebGPU proof page at `game-store-renderer.html`. Pages generates its frame from the SURPS scene projection through Renderer `ObserverRepresentationPolicy` → `RenderSceneSnapshot` → `RenderFrame` → Visualize `RendererFrameAdapter` → `VisualizerFrameSubmissionExporter`; the browser validates the exported envelope and submits it through Visualize's own WebGPU backend. The original `game-store-fps.html` remains the richer standalone WebGPU prototype while the new path is proven and expanded.
 
+The original `game-store-fps.html` remains the standalone WebGPU prototype and does **not yet consume that shared pipeline**; the companion catalogue-scene proof and the new `game-store-renderer.html` are separate, explicit integration proofs. This preserves the richer prototype while the Renderer-backed page is exercised independently.
+
 ## Three.js check
 
 The current `docs/game-store-fps.html` implementation initializes the browser's WebGPU API directly and builds its own triangle stream, buffers, shader module, render pipeline, and draw submission. Its only local module import is the shop navigation helper. The inspected shop source contains no Three.js import or Three.js API usage.
