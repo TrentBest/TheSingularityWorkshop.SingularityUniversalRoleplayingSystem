@@ -191,6 +191,7 @@ Console.WriteLine($"Renderer source snapshot: {snapshot.SourceId}@{snapshot.Sour
 Console.WriteLine($"Adapted Visualize commands: {adapted.Frame.Commands.Count}");
 Console.WriteLine($"Visualize SVG/CPU artifact: {outputPath}");
 Console.WriteLine($"Identity and resource manifest: {manifestPath}");
+await WalkableShopFrameExport.GenerateAsync(root);
 
 static string RequiredEnvironment(string name) =>
     Environment.GetEnvironmentVariable(name) is { Length: > 0 } value
