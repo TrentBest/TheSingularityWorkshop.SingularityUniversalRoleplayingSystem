@@ -35,6 +35,21 @@ class FirstPersonShopTests(unittest.TestCase):
         self.assertNotIn("unpkg.com", page.lower())
         self.assertNotIn("cdn.jsdelivr.net", page.lower())
 
+    def test_interactive_shop_is_honest_about_shared_renderer_integration(self):
+        page = PAGE.read_text(encoding="utf-8")
+        audit = (ROOT / "docs" / "shop-rendering-stack-audit.md").read_text(encoding="utf-8")
+        proof = (ROOT / "docs" / "catalogue-driven-shop-scene.md").read_text(encoding="utf-8")
+        self.assertIn("STANDALONE WEBGPU PROTOTYPE", page)
+        self.assertIn("NOT YET RENDERER + VISUALIZE", page)
+        self.assertIn("shop-rendering-stack-audit.md", page)
+        self.assertIn("assets/generated/surps-catalogue-shop.svg", page)
+        self.assertIn("RendererFrameAdapter", proof)
+        self.assertIn("SvgVisualizerBackend", proof)
+        self.assertIn("not GPU execution", proof)
+        self.assertIn("companion catalogue-scene proof", audit)
+        self.assertIn("does not yet consume that shared pipeline", audit)
+        self.assertIn("No Three.js", audit)
+
     def test_shelf_volumes_resolve_from_canonical_catalogue_and_book_source(self):
         page = PAGE.read_text(encoding="utf-8")
         catalogue = json.loads(CATALOG.read_text(encoding="utf-8"))
