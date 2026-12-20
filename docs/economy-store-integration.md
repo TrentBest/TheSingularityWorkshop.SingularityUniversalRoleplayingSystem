@@ -1,0 +1,44 @@
+# SURPS Game Store and Economy integration
+
+**Status:** Integration contract and build-time composition proposal. The current first-person shop and catalogue are SURPS-owned presentation prototypes; they do not yet consume an Economy-generated catalog.
+
+## Ownership
+
+- **SURPS** owns the rulebook backlog, sourcebook identity, publication status, LOD, roleplaying content, and the meaning of each book. It owns the player-facing tabletop draft and paper-reproducible play path.
+- **Economy** owns shared commerce vocabulary and catalog serialization: `CommerceItem`, `Money`, `EconomyShop`, `CommerceMediaReference`, `CreatorShopCatalog`, and immutable catalog editing through `CreatorShopCatalogEditor`. Shared cart, purchase, inventory, and checkout behavior belongs in Economy as those capabilities are designed.
+- **The Pages experience** owns visual arrangement, browse interactions, and local demonstration state. It does not redefine Economy product or transaction contracts.
+- **A trusted host/runtime** must supply authorization, persistence, execution adapters, and verified outcomes. A static Pages site cannot provide those guarantees.
+- **StoryBuilder** remains authoritative for campaign canon and continuity; a local tabletop draft is not a campaign record.
+
+Economy's `CommerceCatalogEntryState` describes creator catalog presentation. It is not SURPS manuscript publication status. Keep SURPS status and LOD as explicit SURPS metadata.
+
+## Proposed build-time composition
+
+The tracked work is [SURPS issue #23](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/23), coordinated with [Economy issue #36](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36).
+
+1. Check out `TrentBest/TheSingularityWorkshop.Economy` from `development` and record the exact commit SHA used by the build.
+2. Build a small SURPS sample against Economy's current root-level `TheSingularityWorkshop.Economy.csproj` (not the stale nested path in the original PR donor).
+3. Convert every record in `.surps/rulebook-backlog.json` into an Economy `CommerceItem` with deterministic product identity, source reference, category, SURPS status/LOD tags, and generated media.
+4. Compose the shop with `EconomyShop` and `CreatorShopCatalogEditor`; serialize and import with `CreatorShopCatalog` to prove canonical round-trip compatibility.
+5. Publish the resulting Economy catalog and source provenance as generated Pages assets. SURPS remains the sole authority for book identities and publication semantics; Economy owns the commerce projection.
+
+This is a build-time projection, not a live federated catalog or runtime dependency. Do not copy Economy classes into SURPS or assume a NuGet release.
+
+## Checkout and simulation boundary
+
+Any fictional `SCR` (SURPS Store Credit) amount is illustrative play currency. A browser basket, pretend balance, or owned-item list is local presentation state; it does not create an authoritative account, reserve stock, execute a transfer, or fulfill an order. Do not add real payment credentials or payment-provider integration to this prototype.
+
+Economy's process-local simulation ledger is a shared foundation for simulated issuance and transfers, not by itself a cart, purchase coordinator, durable account service, or stock-fulfillment system. Design missing shared commerce behavior in Economy rather than recreating a SURPS-specific ledger. A future trusted host can compose Economy contracts with authorization and persistence, then present verified outcomes.
+
+Likewise, browser-local miniature placement and adventure notes are portable drafts, not shared campaign persistence or authoritative SURPS rules execution.
+
+## Source contracts
+
+- [Economy development](https://github.com/TrentBest/TheSingularityWorkshop.Economy/tree/development)
+- [Commerce vocabulary](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/Commerce.cs)
+- [Economy shop](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/EconomyShop.cs)
+- [Creator shop catalog](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/CreatorShopCatalog.cs)
+- [Immutable catalog editor](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/CreatorShopCatalogEditor.cs)
+- [SURPS integration work item](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/23)
+
+No merge, NuGet publication, real payment, or branch deletion is authorized by this integration note.
