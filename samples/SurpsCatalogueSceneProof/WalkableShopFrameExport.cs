@@ -169,8 +169,8 @@ internal static class WalkableShopFrameExport
             adapted.SourceId != SourceId || adapted.ObserverId != ObserverId ||
             adapted.SourceRevision != projection.Revision ||
             adapted.ObserverRevision != 1 ||
-            adapted.Frame.Commands.Count != instances.Length ||
-            adapted.Frame.Commands.Select(command => command.Entity.Value).Distinct().Count() != instances.Length)
+            adapted.Frame.Commands.Count != renderEntities.Count ||
+            adapted.Frame.Commands.Select(command => command.Entity.Value).Distinct().Count() != renderEntities.Count)
             throw new InvalidOperationException("Renderer → Visualize adapter lost shop entity identity or source/observer provenance.");
 
         var provenance = new VisualizerFrameProvenance(
