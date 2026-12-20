@@ -105,7 +105,7 @@ class FirstPersonShopTests(unittest.TestCase):
             "function currentStockFocus()",
             "function stageStock()",
             "stagedStock.length>=8",
-            "illustrative miniature/terrain blockout sets",
+            "Economy-backed miniature and terrain sets occupy the glass display cases.",
             "Staged volumes are visible tabletop instances",
             "function currentTable()",
             "function stageBook()",
