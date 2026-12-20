@@ -166,6 +166,7 @@ function restoreStory(){
 }
 function clearSession(){
  try{localStorage.removeItem(STORAGE_KEY);}catch{}
+ savedSession=null;
  fieldIds.forEach(id=>{const el=$(id);if(el.tagName==="SELECT")el.selectedIndex=0;else el.value=el.defaultValue;});
  Object.keys(clocks).forEach(k=>clocks[k]=0);notes.length=0;
  if(storyGraph){storyNodeId=storyGraph.entryNodeId;storyFlags.clear();storyHistory=[];pendingStoryChoice=null;storyElements.pending.hidden=true;renderStory();}
