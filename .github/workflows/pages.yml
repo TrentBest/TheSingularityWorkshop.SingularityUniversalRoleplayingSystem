@@ -37,6 +37,8 @@ on:
       - 'src/TheSingularityWorkshop.SURPS.Core/**'
       - 'tests/TheSingularityWorkshop.SURPS.Tests/**'
       - 'scripts/generate_surps_game_shop_catalog.py'
+      - 'scripts/generate_surps_walkable_shop_layout.py'
+      - 'tests/python/test_walkable_shop_layout.py'
       - 'scripts/surps_dice_calibration.py'
       - 'samples/SurpsGuiSvg/**'
       - 'samples/SurpsCinematicFlow/**'
@@ -157,6 +159,10 @@ jobs:
         run: python tests/python/test_game_shop.py
       - name: Validate the first-person WebGPU shop preview
         run: python tests/python/test_game_shop_fps.py
+      - name: Generate the revision-pinned walkable shop scene layout
+        run: python scripts/generate_surps_walkable_shop_layout.py
+      - name: Validate the walkable shop layout projection
+        run: python tests/python/test_walkable_shop_layout.py
       - name: Syntax-check the first-person WebGPU module
         run: |
           python -c 'import pathlib,re; source=pathlib.Path("docs/game-store-fps.html").read_text(encoding="utf-8"); match=re.search(r"<script type=.module.>(.*?)</script>", source, re.S); assert match, "WebGPU module script not found"; print(match.group(1), end="")' | node --check --input-type=module
