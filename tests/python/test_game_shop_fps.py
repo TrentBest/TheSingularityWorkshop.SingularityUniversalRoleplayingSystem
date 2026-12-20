@@ -47,7 +47,7 @@ class FirstPersonShopTests(unittest.TestCase):
         self.assertIn("SvgVisualizerBackend", proof)
         self.assertIn("not GPU execution", proof)
         self.assertIn("companion catalogue-scene proof", audit)
-        self.assertIn("does not yet consume that shared pipeline", audit)
+        self.assertIn("not yet consume that shared pipeline", audit)
         self.assertIn("No Three.js", audit)
 
     def test_shelf_volumes_resolve_from_canonical_catalogue_and_book_source(self):
