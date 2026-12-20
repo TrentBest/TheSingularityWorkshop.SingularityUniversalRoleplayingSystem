@@ -41,6 +41,9 @@ test("Renderer-backed shop page syntax-checks and loads staged Visualize modules
   const start = page.indexOf(marker);
   const end = page.indexOf("</script>", start);
   assert.ok(start >= 0 && end > start, "the Renderer-backed page must contain its module host");
+  const moduleSource = page.slice(start + marker.length, end);
+  assert.match(moduleSource, /const liveView=Object\.freeze\(/, "each observer update must create an immutable view snapshot");
+  assert.match(moduleSource, /const liveFrame=Object\.freeze\(/, "the derived frame must preserve the immutable-submission contract");
   const syntax = spawnSync(process.execPath, ["--check", "--input-type=module"], {
     input: page.slice(start + marker.length, end), encoding: "utf8"
   });
