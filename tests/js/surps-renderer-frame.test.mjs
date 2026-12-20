@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { parseVisualizerBrowserSubmission } from "../../dependencies/Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs";
@@ -32,4 +33,21 @@ test("SURPS Renderer frame exporter source retains the actual sibling integratio
   assert.match(source, /CreateFrame\(view, ObserverId, observerRevision: 1\)/);
   assert.match(source, /RendererFrameAdapter/);
   assert.match(source, /VisualizerFrameSubmissionExporter\.Export/);
+});
+
+test("Renderer-backed shop page syntax-checks and loads staged Visualize modules", async () => {
+  const page = await readFile(resolve(root, "docs/game-store-renderer.html"), "utf8");
+  const match = page.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+  assert.ok(match, "the Renderer-backed page must contain its module host");
+  const syntax = spawnSync(process.execPath, ["--check", "--input-type=module"], {
+    input: match[1], encoding: "utf8"
+  });
+  assert.equal(syntax.status, 0, syntax.stderr || syntax.stdout);
+  for (const file of [
+    "docs/assets/visualize-browser-submission.mjs",
+    "docs/assets/visualize-browser-webgpu-backend.mjs"
+  ]) {
+    const content = await readFile(resolve(root, file), "utf8");
+    assert.ok(content.length > 1000, file + " must be staged from Visualize");
+  }
 });
