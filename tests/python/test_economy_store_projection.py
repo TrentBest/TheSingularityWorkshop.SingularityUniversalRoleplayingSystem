@@ -40,7 +40,7 @@ class EconomyStoreProjectionTests(unittest.TestCase):
             self.assertIn("surps:stock", product["tags"])
             self.assertIn("surps:experience-stock", product["tags"])
             self.assertIn("surps:asset-fidelity=illustrative", product["tags"])
-            self.assertEqual(product["kind"], "Digital")
+            self.assertEqual(product["kind"], 2)  # CommerceProductKind.Digital
             self.assertTrue(any(tag.startswith("surps:stock-kind=") for tag in product["tags"]))
             self.assertEqual(len(product["media"]), 1)
             self.assertTrue(product["media"][0]["uri"].endswith(f"/{stock_id}.svg"))
