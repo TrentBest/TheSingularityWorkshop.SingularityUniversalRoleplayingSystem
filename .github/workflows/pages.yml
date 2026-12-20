@@ -7,6 +7,8 @@ on:
       - 'docs/**'
       - 'experiences/**'
       - 'tests/python/test_embassy_reception_boundary.py'
+      - 'tests/python/test_missing_ledger_story_play.py'
+      - 'experiences/missing-ledger/**'
       - 'tests/python/test_soviet_facility_opening.py'
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
       - 'tests/python/test_game_shop.py'
@@ -157,6 +159,15 @@ jobs:
         run: python tests/python/test_character_sheet_assets.py
       - name: Validate Embassy Reception player/referee boundary and composition
         run: python tests/python/test_embassy_reception_boundary.py
+      - name: Publish canonical Missing Ledger story graph into Pages output
+        run: |
+          mkdir -p docs/experiences/missing-ledger
+          cp experiences/missing-ledger/story-graph.json docs/experiences/missing-ledger/story-graph.json
+      - name: Validate Missing Ledger graph-driven player flow
+        run: python tests/python/test_missing_ledger_story_play.py
+      - name: Syntax-check Missing Ledger browser interaction
+        run: |
+          python -c 'import pathlib,re; source=pathlib.Path("docs/experiences/missing-ledger/index.html").read_text(encoding="utf-8"); scripts=re.findall(r"<script>(.*?)</script>", source, re.S); assert scripts, "Missing Ledger script not found"; print(scripts[-1], end="")' | node --check --input-type=module
       - name: Validate Soviet Facility cinematic opening
         run: python tests/python/test_soviet_facility_opening.py
       - name: Validate integer-backed cinematic flow integration
