@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e12">
+<meta name="description" content="Explore the first-person SURPS Singularity Games Shop and its monumental, walkable Singularity City exterior.">
+<title>Singularity Games Shop · Singularity City</title>
+<style>
+:root{color-scheme:dark;font:14px/1.5 system-ui,sans-serif;background:#080e12;color:#e8eee8}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;inset:0;padding:clamp(14px,2.5vw,34px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.top,.bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.brand{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c9a66c}
+h1{font-size:clamp(24px,4vw,44px);font-weight:500;letter-spacing:.08em;margin:4px 0}
+.sub,.footer{font:10px/1.7 ui-monospace,monospace;letter-spacing:.1em;color:#9eafa8}
+.readout{border-left:1px solid #8c7146;padding:7px 0 7px 12px;color:#a9b9b1;font:10px/1.8 ui-monospace,monospace}
+.readout b{color:#e7d4ad;font-weight:500}
+.crosshair{position:fixed;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);pointer-events:none;opacity:.72}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#e9d5a9}
+.crosshair:before{width:1px;height:20px;left:9px}.crosshair:after{height:1px;width:20px;top:9px}
+#focus{position:fixed;left:50%;top:calc(50% + 20px);transform:translateX(-50%);padding:4px 9px;background:#07100ddd;border:1px solid #80683f;color:#e8d6b2;font:10px ui-monospace,monospace;letter-spacing:.08em;pointer-events:none;white-space:nowrap}
+#status{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);max-width:min(90vw,700px);padding:8px 12px;background:#07100ddd;border:1px solid #45594c;color:#b9d5c1;font:11px ui-monospace,monospace;text-align:center;pointer-events:none}
+.controls{pointer-events:auto;display:flex;gap:7px;flex-wrap:wrap}
+button,.link{background:#17251f;border:1px solid #6e795c;color:#e5e8d6;padding:8px 12px;border-radius:2px;font:10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+button:hover,.link:hover{background:#293b2e;border-color:#d0b177}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#080e12;color:#d9c18f;text-align:center;padding:24px;font:12px/1.8 ui-monospace,monospace;letter-spacing:.1em}
+#reader{position:fixed;inset:0;z-index:5;background:#080e12ed;display:none;align-items:center;justify-content:center;padding:18px}
+#reader.open{display:flex}
+.reader-shell{width:min(1100px,100%);max-height:94vh;overflow:auto;background:#1a211c;border:1px solid #96794a;box-shadow:0 25px 90px #000b;padding:clamp(16px,3vw,34px)}
+.reader-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.reader-head h2{margin:0;color:#e8d3a7;font:500 clamp(22px,3vw,34px) Georgia,serif}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:20px 0;background:#e9dfc7;color:#30271c;min-height:340px;border:8px solid #4a321f;box-shadow:0 12px 35px #0008}
+.page{padding:clamp(15px,3vw,30px);white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 Georgia,serif;min-height:340px}
+.page:first-child{border-right:1px solid #bca982}
+.reader-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+#counter{font:11px ui-monospace,monospace;color:#cbbd9e;min-width:120px;text-align:center}
+#statusline{font:11px ui-monospace,monospace;color:#a9cdb8}
+#creator-workbench{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;padding:18px;background:#050b09ed}
+#creator-workbench.open{display:flex}
+.creator-shell{width:min(920px,100%);max-height:94vh;overflow:auto;padding:clamp(18px,3vw,34px);background:linear-gradient(145deg,#1c2b23,#101914);border:1px solid #a88a55;box-shadow:0 25px 90px #000c}
+.creator-head,.creator-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.creator-head h2{margin:3px 0;color:#e8d3a7;font:500 clamp(25px,4vw,38px) Georgia,serif}
+.creator-kicker,.creator-note,.creator-source small{font:10px/1.7 ui-monospace,monospace;letter-spacing:.08em;color:#a9b9aa}
+.creator-shell>p{max-width:none;font-size:12px}
+.creator-shell label{display:grid;gap:7px;margin:14px 0;color:#d8c9a7;font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.creator-shell input,.creator-shell textarea{width:100%;padding:11px 12px;border:1px solid #596c5c;background:#0b130f;color:#edf4e9;border-radius:2px;font:13px/1.6 ui-monospace,monospace}
+.creator-shell textarea{min-height:230px;resize:vertical}
+.creator-source{display:grid;gap:4px;padding:12px;border-left:2px solid #a88a55;background:#0c1510;color:#e7d4ad}
+.creator-source strong{font:12px ui-monospace,monospace}
+.creator-actions{margin-top:16px}
+#creator-status{min-height:20px;color:#b9d5c1;font:11px ui-monospace,monospace}
+.hidden{display:none!important}
+@media(max-width:700px){.readout{display:none}.bottom{align-items:flex-end;flex-direction:column}.spread{grid-template-columns:1fr}.page{min-height:220px}.page:first-child{border-right:0;border-bottom:1px solid #bca982}#status{bottom:112px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="First-person WebGPU view of the SURPS Singularity Games Shop"></canvas>
+<div class="crosshair" aria-hidden="true"></div><div id="focus">LOOK AROUND THE SHOP</div>
+<div class="hud">
+ <div class="top"><div><div class="brand">The Singularity Workshop · SURPS</div><h1>SINGULARITY GAMES SHOP</h1><div class="sub">FIRST-PERSON SHOP FLOOR · CITY DISTRICT PREVIEW</div></div><div class="readout"><b>HOST</b> / STANDALONE WEBGPU PROTOTYPE<br><b>STACK</b> / NOT YET RENDERER + VISUALIZE<br><b>MOVE</b> / WASD · ARROWS<br><b>LOOK</b> / DRAG · TOUCH<br><b>INTERACT</b> / E · TABLE REQUEST F<br><b>EXIT READER</b> / ESC</div></div>
+ <div class="bottom"><div class="footer">APPROACH THE BOOK WALL · FOCUS A VOLUME · PRESS E TO TAKE / OPEN<br>EIGHT ILLUSTRATIVE ECONOMY-CATALOGUED SETS · SELECT WITH E, STAGE WITH F · <a href="shop-rendering-stack-audit.md" style="pointer-events:auto;color:#d9c18f">RENDERING STACK AUDIT</a> · <a href="assets/generated/surps-catalogue-shop.svg" style="pointer-events:auto;color:#d9c18f">RENDERER → VISUALIZE CPU PROOF</a></div><div class="controls"><a class="link" href="game-store.html">Return to shop</a><button id="reset">Reset position</button></div></div>
+</div>
+<div id="status" role="status" aria-live="polite">Loading the canonical SURPS book catalogue…</div>
+<div id="loading">INITIALIZING WEBGPU SHOP FLOOR…</div>
+<section id="reader" aria-label="Open sourcebook reader">
+ <div class="reader-shell"><div class="reader-head"><h2 id="reader-title">Open book</h2><button id="close-reader">Close book · Esc</button></div>
+  <div class="spread"><article class="page" id="page-left">Loading sourcebook…</article><article class="page" id="page-right"></article></div>
+  <div class="reader-controls"><button id="previous" disabled>Previous spread</button><span id="counter">—</span><button id="next" disabled>Next spread</button></div>
+  <p id="statusline">Book text is loaded from the descriptor-declared SURPS source.</p>
+ </div>
+</section>
+<section id="creator-workbench" aria-label="Local creator workbench">
+ <div class="creator-shell">
+  <div class="creator-head"><div><div class="creator-kicker">SURPS · CREATOR DESK · LOCAL PROTOTYPE</div><h2>Make something worth sharing.</h2></div><button id="close-creator">Close · Esc</button></div>
+  <p>This is a source-pinned drafting surface, not a connected Hermit session. Drafts stay in this browser tab until exported; nothing here changes a rulebook, StoryBuilder canon, or a CreatorNetwork project.</p>
+  <label>Draft title<input id="draft-title" maxlength="120" value="Untitled SURPS creator draft"></label>
+  <div class="creator-source"><span class="creator-kicker">READ-ONLY SOURCE SELECTION</span><strong id="draft-source">Loading source identity…</strong><small id="draft-source-detail">Source revision is retained as a reference, not copied into this draft.</small></div>
+  <label>Working draft<textarea id="draft-body" spellcheck="true">## Purpose
+
+Describe what you want to create, who it is for, and what a reader or player should be able to do.
+
+## Draft
+
+Begin writing here. This is a local proposal, not canonical content.</textarea></label>
+  <div class="creator-actions"><span class="creator-note" id="draft-revision">UNSAVED LOCAL DRAFT</span><div class="controls"><button id="save-draft">Save in this tab</button><button id="export-draft">Export Markdown</button></div></div>
+  <p id="creator-status" role="status" aria-live="polite">No Hermit runtime or publication connection is active.</p>
+ </div>
+</section>
+<script type="module">
+import { createNavigationState, setNavigationKey, clearNavigationInput, stepNavigation, rotateNavigation, resetNavigation, navigationViewDirection } from "./assets/shop-navigation.mjs";
+const canvas=document.querySelector("#scene"),status=document.querySelector("#status"),loading=document.querySelector("#loading");
+const focusLabel=document.querySelector("#focus"),reader=document.querySelector("#reader");
+const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let device,context,pipeline,depthTexture,uniformBuffer,bindGroup,vertexBuffer,vertexCount=0;
+const navigation=createNavigationState();
+let position=navigation.position,yaw=navigation.yaw,pitch=navigation.pitch,dragging=false,lastX=0,lastY=0,lastTime=0;
+const pressed=navigation.pressed,books=[],obstacles=[
+ {minX:-6.25,maxX:-5.05,minZ:-5.8,maxZ:5.6},
+ {minX:5.05,maxX:6.25,minZ:-5.8,maxZ:5.6},
+ {minX:-1.75,maxX:1.75,minZ:-2.2,maxZ:0.25},
+ {minX:2.15,maxX:4.55,minZ:-4.75,maxZ:-3.05}
+];
+let heldBook=null,focusedBook=null,spreads=[],spreadIndex=0,creatorSource=null,creatorRevision=0,shopCatalogue=null,economyProductsByBookId=new Map();
+const stagedBooks=[],stagedStock=[],stockItems=[],stockCatalogue=[];
+let heldStock=null;
+const creatorDesk={bounds:{minX:2.15,maxX:4.55,minY:.45,maxY:2.35,minZ:-4.75,maxZ:-3.05}};
+const tabletop={bounds:{minX:-1.8,maxX:1.8,minY:.88,maxY:1.35,minZ:-2.35,maxZ:.35}};
+const colors={wood:[.30,.19,.11],darkWood:[.16,.12,.09],wall:[.31,.34,.29],floor:[.22,.27,.22],gold:[.73,.54,.27],glass:[.22,.39,.34],Core:[.58,.27,.16],Domain:[.18,.39,.43],Setting:[.45,.34,.20],Rules:[.38,.30,.53],Play:[.25,.43,.29],Reference:[.50,.43,.25],Warfare:[.47,.22,.20],default:[.35,.37,.31]};
+const vertices=[],cityObstacles=[];
+function tri(a,b,c,color){for(const p of [a,b,c])vertices.push(p[0],p[1],p[2],color[0],color[1],color[2]);}
+function quad(a,b,c,d,color){tri(a,b,c,color);tri(a,c,d,color);}
+function box(x,y,z,sx,sy,sz,color){
+ const x0=x-sx/2,x1=x+sx/2,y0=y-sy/2,y1=y+sy/2,z0=z-sz/2,z1=z+sz/2;
+ const c=color;
+ quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],c);
+ quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],c);
+ quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],c);
+ quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],c);
+ quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],c);
+ quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],c);
+}
+function buildRoom(catalogue){
+ vertices.length=0;books.length=0;stockItems.length=0;
+ box(0,-.18,0,13.8,.35,16.4,colors.floor);
+ box(-6.85,2.1,-.1,.3,4.2,16.2,colors.wall);box(6.85,2.1,-.1,.3,4.2,16.2,colors.wall);
+ box(0,2.1,-8,13.8,4.2,.3,colors.wall);
+ box(-3.6,3.9,-7.8,6.4,.18,.22,colors.gold);box(3.6,3.9,-7.8,6.4,.18,.22,colors.gold);
+ // Timber bookcases along both long walls, with real catalogue records represented as volumes.
+ for(const side of [-1,1]){
+  const sx=side*5.65;
+  box(sx,1.85,0,1.05,3.7,12,colors.wood);
+  for(const y of [.55,1.5,2.45,3.35])box(sx, y,0,1.12,.10,12.05,colors.gold);
+  for(const z of [-5.7,5.7])box(sx,1.85,z,1.08,3.7,.14,colors.darkWood);
+  for(const book of catalogue){
+   const index=books.length, row=index%3, col=Math.floor(index/3);
+   const z=-5.0+(col%10)*1.05, y=.88+row*.95;
+   const x=sx-side*.13;
+   const c=colors[book.category]||colors.default;
+   box(x,y,z,.30,.66,.48,c);
+   box(x+side*.16,y,z,.035,.62,.46,colors.gold);
+   books.push({id:book.id,title:book.title,category:book.category,status:book.status,bookUrl:book.bookUrl,sourcePath:book.sourcePath,descriptorPath:book.descriptorPath,economyProduct:book.economyProduct,position:[x,y,z],bounds:{minX:x-.19,maxX:x+.19,minY:y-.38,maxY:y+.38,minZ:z-.27,maxZ:z+.27}});
+  }
+ }
+ // Central assembly table: a clear destination visible from the entrance.
+ box(0,1.05,-1.0,3.8,.22,2.8,colors.wood);
+ box(0,.90,-1.0,3.55,.12,2.55,[.35,.48,.32]);
+ for(const x of [-1.65,1.65])for(const z of [-2.12,.12])box(x,.43,z,.18,.9,.18,colors.darkWood);
+ box(0,1.18,-1.0,3.5,.04,2.5,colors.gold);
+ // Staged volumes are visible tabletop instances of real catalogue records.
+ stagedBooks.forEach((book,index)=>{const x=-1.15+(index%4)*.76,z=-1.72+Math.floor(index/4)*.72;const c=colors[book.category]||colors.default;box(x,1.34,z,.42,.16,.58,c);box(x+.22,1.34,z,.035,.14,.56,colors.gold);});
+ // Creator Desk: a physical drafting station, deliberately separate from the tabletop.
+ box(3.35,.82,-3.9,2.25,.18,1.35,colors.wood);
+ for(const x of [2.42,4.28])for(const z of [-4.38,-3.42])box(x,.42,z,.14,.82,.14,colors.darkWood);
+ box(3.35,.94,-3.9,2.12,.035,1.22,colors.gold);
+ box(3.35,1.42,-4.42,.92,.82,.12,colors.darkWood);
+ box(3.35,1.43,-4.34,.76,.58,.025,colors.glass);
+ box(4.12,1.12,-3.55,.18,.28,.18,colors.gold);
+ // Economy-backed miniature and terrain sets occupy the glass display cases.
+ for(const x of [-3.4,3.4]){
+  box(x,1.35,-5.9,2.0,2.5,.9,colors.darkWood);
+  box(x,2.65,-5.9,2.0,.12,.95,colors.gold);
+  box(x,1.4,-5.9,1.85,1.9,.05,colors.glass);
+  box(x,0.18,-5.9,2.0,.25,.95,colors.wood);
+ }
+ stockCatalogue.forEach((product,index)=>{
+  const side=index<4?-1:1,row=index%4,x=side*3.4+(row%2===0?-.48:.48),z=-6.18+Math.floor(row/2)*.48;
+  const miniature=product.kind==="miniature",tone=miniature?[.49,.34,.22]:[.31,.43,.34];
+  box(x,.72,z,.42,.10,.38,colors.darkWood);
+  if(miniature){
+   box(x,1.04,z,.22,.55,.22,tone);
+   box(x,1.36,z,.30,.20,.28,colors.gold);
+   if(product.id==="mini-dragon")box(x,1.42,z,.54,.10,.42,tone);
+   if(product.id==="mini-party")for(const offset of [-.12,.12])box(x+offset,1.03,z,.09,.48,.10,[.72,.59,.36]);
+  }else{
+   box(x,1.02,z,.48,.46,.40,tone);
+   if(product.id==="terrain-dungeon"||product.id==="terrain-ruins"){
+    box(x-.16,1.28,z,.12,.48,.40,colors.wall);box(x+.16,1.28,z,.12,.48,.40,colors.wall);
+   }
+   if(product.id==="terrain-forest")for(const offset of [-.13,.13])box(x+offset,1.42,z,.10,.60,.10,[.25,.43,.28]);
+   if(product.id==="terrain-dice")for(const offset of [-.13,.13])box(x+offset,1.34,z,.16,.16,.16,colors.gold);
+  }
+  stockItems.push({...product,position:[x,1.12,z],bounds:{minX:x-.34,maxX:x+.34,minY:.68,maxY:1.68,minZ:z-.30,maxZ:z+.30}});
+ });
+ // Modular terrain samples remain visible beside the stock cases.
+ for(let i=0;i<5;i++){const x=-2+i;box(x,1.25,-7.45,.82,1.2,.32,colors.wood);box(x,1.85,-7.45,.86,.08,.36,colors.gold);}
+ // Selected miniature and terrain blockouts can be staged on the central tabletop.
+ stagedStock.forEach((item,index)=>{const x=-1.18+(index%4)*.78,z=-1.62+Math.floor(index/4)*.70;const c=item.kind==="miniature"?[.58,.39,.25]:[.32,.48,.35];box(x,1.47,z,.34,.28,.34,c);box(x,1.62,z,.40,.05,.40,colors.gold);});
+ // Entrance frame and overhead warm lights. The threshold opens onto the city.
+ for(const x of [-2.6,2.6])box(x,2.1,7.8,.18,4.2,.2,colors.gold);
+ box(0,4.15,2.5,5.4,.12,.25,colors.gold);
+ // Exterior identity: the shop remains a recognizable, human-scaled destination.
+ box(0,3.62,8.08,6.6,.72,.34,colors.darkWood);
+ box(0,3.62,7.88,6.15,.48,.08,colors.gold);
+ box(0,3.62,7.82,5.85,.34,.04,[.13,.24,.20]);
+ // A ceremonial shopfront makes the destination legible from the boulevard.
+ // The open central bay preserves the walkable route between shop and city.
+ box(0,4.48,8.55,8.2,.22,2.1,colors.darkWood);
+ box(0,4.62,8.55,8.45,.10,2.28,colors.gold);
+ for(const x of [-3.85,3.85]){
+  box(x,2.15,8.72,.42,4.3,.62,colors.darkWood);
+  box(x,2.15,8.37,.12,4.12,.08,colors.gold);
+  box(x,4.32,8.72,.72,.18,.82,colors.gold);
+  box(x,.10,8.72,.78,.20,.96,colors.wood);
+ }
+ // Floating lintel and layered canopy create a deliberate, monumental threshold.
+ box(0,4.02,9.05,5.9,.18,1.25,colors.wood);
+ box(0,4.16,9.05,6.15,.08,1.42,colors.gold);
+ box(0,4.38,9.05,4.8,.12,.88,colors.glass);
+ // A broad, shallow forecourt step marks the transition without closing the route.
+ box(0,-.035,9.4,9.2,.10,2.6,[.24,.29,.26]);
+ box(0,.025,9.4,9.35,.045,2.72,colors.gold);
+ // Singularity City: a walkable plaza and monumental, deliberately impossible skyline.
+ // This is authored environmental art, not a simulated city or navigable building interiors.
+ box(0,-.22,43,86,.35,70,[.12,.17,.16]);
+ box(0,-.015,42,13,.035,68,[.18,.23,.22]);
+ for(const x of [-7.2,7.2])box(x,.015,42,.18,.05,68,colors.gold);
+ const towers=[
+  [-18,18,10,12,27,[.20,.30,.29]], [18,19,11,13,35,[.24,.27,.34]],
+  [-31,37,12,14,48,[.17,.25,.27]], [31,39,13,14,57,[.27,.24,.31]],
+  [-17,58,9,12,40,[.22,.31,.30]], [17,62,12,13,68,[.19,.26,.34]],
+  [-36,65,9,12,32,[.29,.27,.24]], [36,68,10,12,44,[.20,.31,.28]]
+ ];
+ for(const [x,z,w,d,h,color] of towers){
+  cityObstacles.push({minX:x-w*.5,maxX:x+w*.5,minZ:z-d*.5,maxZ:z+d*.5});
+  box(x,h*.5,z,w,h,d,color);
+  // Layered setbacks create skyline silhouettes without relying on external art assets.
+  box(x,h+.9,z,w*.72,1.8,d*.72,colors.darkWood);
+  box(x,h+1.85,z,w*.74,.12,d*.74,colors.gold);
+  for(let level=2.2;level<h-2;level+=3.4){
+   for(const side of [-1,1])box(x+side*w*.36,level,z,.12,.9,d*.76,colors.glass);
+   box(x,level,z+d*.36,w*.72,.9,.12,colors.glass);
+  }
+  // Offset sky-lobbies and cantilevered terraces break the monolithic silhouette.
+  for(const side of [-1,1]){
+   const tier=h*(side===-1?.34:.66);
+   box(x+side*w*.30,tier,z,w*.72,.24,d*1.08,colors.darkWood);
+   box(x+side*w*.30,tier+.15,z,w*.74,.07,d*1.10,colors.gold);
+   box(x+side*w*.22,tier+1.0,z,w*.48,1.25,d*.56,colors.glass);
+  }
+  // Open crown frames, offset crown masses, and luminous ribs create impossible-but-plausible silhouettes.
+  box(x,h+2.2,z,w*.64,.16,.16,colors.gold);
+  box(x,h+2.2,z-d*.30,.16,.16,d*.60,colors.gold);
+  box(x,h+2.2,z+d*.30,.16,.16,d*.60,colors.gold);
+  box(x+(x<0?-1:1)*w*.20,h+3.05,z,w*.48,1.35,d*.52,colors.darkWood);
+  box(x+(x<0?-1:1)*w*.20,h+3.76,z,w*.50,.10,d*.54,colors.gold);
+  box(x+(x<0?-1:1)*w*.20,h+4.85,z,.16,2.0,.16,colors.gold);
+  for(const side of [-1,1])box(x+side*w*.43,h*.52,z,.12,h*.94,.12,colors.gold);
+ }
+ // Elevated transit bridges frame the boulevard as monumental civic infrastructure.
+ for(const [x,y,z,width] of [[-23,24,31,18],[23,30,47,18],[-22,39,61,22],[22,43,68,22]]){
+  box(x,y,z,width,.52,1.25,colors.glass);
+  box(x,y+.34,z,width,.12,1.34,colors.gold);
+  for(const side of [-1,1])box(x,y+.72,z+side*.58,width,.72,.10,colors.darkWood);
+ }
+ // Distant crown silhouettes extend the city beyond the immediate plaza horizon.
+ for(const [x,z,w,d,h,color] of [[-12,83,9,10,52,[.16,.24,.29]],[12,86,10,11,74,[.20,.25,.34]],[-29,91,11,12,62,[.23,.27,.30]],[30,94,12,12,88,[.17,.23,.31]],[-40,82,8,10,43,[.24,.28,.26]],[41,89,9,11,57,[.20,.29,.30]]]){
+  box(x,h*.5,z,w,h,d,color);
+  box(x,h+1,z,w*.68,2,d*.68,colors.darkWood);
+  box(x,h+2.08,z,w*.70,.12,d*.70,colors.gold);
+  box(x+(x<0?-1:1)*w*.22,h+3.4,z,w*.42,2.6,d*.42,colors.glass);
+  box(x+(x<0?-1:1)*w*.22,h+4.8,z,.16,3.2,.16,colors.gold);
+ }
+ return new Float32Array(vertices);
+}
+function normalize(v){const l=Math.hypot(...v)||1;return v.map(x=>x/l);}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2),nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,far*nf,-1,0,0,far*near*nf,0]);}
+function lookAt(eye,target,up){const z=normalize(eye.map((v,i)=>v-target[i])),x=normalize(cross(up,z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]);}
+function multiply(a,b){const out=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)out[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return out;}
+function cameraMatrix(){const cp=Math.cos(pitch),dir=[Math.sin(yaw)*cp,Math.sin(pitch),-Math.cos(yaw)*cp];return multiply(perspective(.82,canvas.width/canvas.height,.08,100),lookAt(position,position.map((v,i)=>v+dir[i]),[0,1,0]));}
+function updateCamera(){if(!device)return;device.queue.writeBuffer(uniformBuffer,0,cameraMatrix());}
+function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width===w&&canvas.height===h)return;canvas.width=w;canvas.height=h;if(device){depthTexture?.destroy();depthTexture=device.createTexture({size:[w,h,1],format:"depth24plus",usage:GPUTextureUsage.RENDER_ATTACHMENT});updateCamera();}}
+function rayBox(origin,dir,b){let lo=0,hi=12;for(const axis of ["x","y","z"]){const i=axis==="x"?0:axis==="y"?1:2,o=origin[i],d=dir[i],mn=b["min"+axis.toUpperCase()],mx=b["max"+axis.toUpperCase()];if(Math.abs(d)<1e-6){if(o<mn||o>mx)return Infinity;continue;}let a=(mn-o)/d,c=(mx-o)/d;if(a>c)[a,c]=[c,a];lo=Math.max(lo,a);hi=Math.min(hi,c);if(hi<lo)return Infinity;}return lo;}
+function viewRay(){return navigationViewDirection(navigation);}
+function currentFocus(){const dir=viewRay();let best=Infinity,target=null;for(const book of books){const d=rayBox(position,dir,book.bounds);if(d<best){best=d;target=book;}}return best<=3.4?target:null;}
+function currentStockFocus(){const dir=viewRay();let best=Infinity,target=null;for(const item of stockItems){const d=rayBox(position,dir,item.bounds);if(d<best){best=d;target=item;}}return best<=3.4?target:null;}
+function currentStation(){const d=rayBox(position,viewRay(),creatorDesk.bounds);return d<=3.4?creatorDesk:null;}
+function currentTable(){const d=rayBox(position,viewRay(),tabletop.bounds);return d<=3.4?tabletop:null;}
+function blocked(x,z){if(x< -41||x>41||z< -7.45||z>77)return true;for(const b of obstacles)if(x>b.minX-.22&&x<b.maxX+.22&&z>b.minZ-.22&&z<b.maxZ+.22)return true;for(const b of cityObstacles)if(x>b.minX-.65&&x<b.maxX+.65&&z>b.minZ-.65&&z<b.maxZ+.65)return true;return false;}
+function move(dt){stepNavigation(navigation,dt,blocked);position=navigation.position;}
+function parseBlocks(md){return md.replace(/\r/g,"").split(/\n\s*\n/).map(s=>s.replace(/^#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/\*(.*?)\*/g,"$1").replace(/\[(.*?)\]\(.*?\)/g,"$1").trim()).filter(Boolean);}
+function renderSpread(){const left=spreads[spreadIndex*2]||"",right=spreads[spreadIndex*2+1]||"";document.querySelector("#page-left").textContent=left;document.querySelector("#page-right").textContent=right;document.querySelector("#counter").textContent="Spread "+(spreadIndex+1)+" / "+Math.ceil(spreads.length/2);document.querySelector("#previous").disabled=spreadIndex===0;document.querySelector("#next").disabled=(spreadIndex+1)*2>=spreads.length;}
+async function openBook(book){if(book.id!=="surps.core.spying"){status.textContent=book.title+" is catalogued; its reader source is not yet wired into this first slice.";return;}try{const response=await fetch("books/core-spying.md");if(!response.ok)throw Error("The canonical CORE Spying source could not be loaded.");const md=await response.text();const blocks=parseBlocks(md);spreads=[];for(let i=0;i<blocks.length;i+=2)spreads.push(blocks.slice(i,i+2).join("\n\n"));spreadIndex=0;renderSpread();document.querySelector("#reader-title").textContent=book.title+" · "+book.status.toUpperCase();document.querySelector("#statusline").textContent="Source: docs/books/core-spying.md · canonical book ID: "+book.id+" · Economy local catalogue projection: "+(book.economyProduct?book.economyProduct.priceAmount+" "+book.economyProduct.priceCurrency+" · catalog state "+book.economyProduct.catalogState:"not available")+" · no checkout or transaction";reader.classList.add("open");}catch(error){status.textContent=String(error.message||error);}}
+function openCreatorDesk(){
+ const source=heldBook||books.find(b=>b.id==="surps.core.spying");
+ if(!source||source.id!=="surps.core.spying"){status.textContent="The local Creator Desk currently accepts CORE Spying as its source-pinned input. Select that volume first.";return;}
+ creatorSource=source;document.querySelector("#draft-source").textContent=source.title+" · "+source.id;
+ document.querySelector("#draft-source-detail").textContent="SURPS catalogue entry · "+(source.sourcePath||"source path not declared")+" · draft source remains read-only";
+ const title=document.querySelector("#draft-title"),body=document.querySelector("#draft-body"),revision=document.querySelector("#draft-revision");
+ try{const saved=JSON.parse(sessionStorage.getItem("surps.creator-workbench.v1")||"null");if(saved&&saved.sourceId===source.id){title.value=saved.title||"Untitled SURPS creator draft";body.value=saved.body||"";creatorRevision=Number(saved.revision)||0;revision.textContent="LOCAL DRAFT REVISION "+creatorRevision;}}
+ catch{revision.textContent="SESSION STORAGE UNAVAILABLE · EXPORT ONLY";}
+ document.querySelector("#creator-status").textContent="Source pinned: "+source.id+". This tab is the only draft workspace; no Hermit or CreatorNetwork connection is active.";
+ document.querySelector("#creator-workbench").classList.add("open");
+}
+function interact(){if(reader.classList.contains("open")||document.querySelector("#creator-workbench").classList.contains("open"))return;if(currentStation()){openCreatorDesk();return;}if(heldBook){openBook(heldBook);return;}if(heldStock){status.textContent="Selected: "+heldStock.title+" · face the central table and press F to stage this set.";return;}const stockTarget=currentStockFocus();if(stockTarget){heldStock=stockTarget;status.textContent="Selected: "+stockTarget.title+" · Economy catalogue item · press F at the central table to stage.";return;}const target=currentFocus();if(!target){status.textContent="No station, book, or stock set in reach. Explore the display cases and book walls.";return;}heldBook=target;status.textContent="Taken: "+target.title+" · press E again to open, or F to stage at the central table.";}
+function stageStock(){if(!heldStock){status.textContent="Approach a miniature or terrain display and press E to select a set first.";return;}if(!currentTable()){status.textContent="Face the central tabletop before staging a selected miniature or terrain set.";return;}if(stagedStock.length>=8){status.textContent="The tabletop display has eight stock slots. Clear or arrange staged sets in a later editing pass.";return;}stagedStock.push({id:heldStock.id,title:heldStock.title,kind:heldStock.kind});heldStock=null;rebuildShopGeometry();status.textContent="Staged on tabletop: "+stagedStock.at(-1).title+" · "+stagedStock.length+" set(s) displayed. This is a local visual arrangement, not ownership, inventory, or campaign state.";}
+function saveCreatorDraft(){if(!creatorSource)return;const title=document.querySelector("#draft-title").value.trim(),body=document.querySelector("#draft-body").value;if(!title||!body.trim()){document.querySelector("#creator-status").textContent="A title and draft body are required.";return;}const saved={schemaVersion:1,title,body,sourceId:creatorSource.id,sourcePath:creatorSource.sourcePath||null,revision:++creatorRevision,savedAt:new Date().toISOString()};try{sessionStorage.setItem("surps.creator-workbench.v1",JSON.stringify(saved));document.querySelector("#draft-revision").textContent="LOCAL DRAFT REVISION "+creatorRevision;document.querySelector("#creator-status").textContent="Saved in this browser tab only. This is not a durable creator project or publication."; }catch{document.querySelector("#creator-status").textContent="This browser blocked tab storage. Use Export Markdown to keep a copy.";}}
+function exportCreatorDraft(){if(!creatorSource)return;const title=document.querySelector("#draft-title").value.trim()||"Untitled SURPS creator draft",body=document.querySelector("#draft-body").value;const md="# "+title+"\n\n> Local draft · not canonical · not published\n> Source: "+creatorSource.id+" ("+(creatorSource.sourcePath||"path unavailable")+")\n\n"+body+"\n";const url=URL.createObjectURL(new Blob([md],{type:"text/markdown;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".md";a.click();URL.revokeObjectURL(url);document.querySelector("#creator-status").textContent="Markdown exported. Review source rights and provenance before sharing or publication.";}
+function stageBook(){if(!heldBook){status.textContent="Take a book from a shelf first.";return;}if(!currentTable()){status.textContent="Face the central tabletop before staging a held volume.";return;}if(stagedBooks.length>=8){status.textContent="The tabletop display is full. Remove or arrange staged volumes in a later tabletop editing pass.";return;}stagedBooks.push({id:heldBook.id,title:heldBook.title,category:heldBook.category});heldBook=null;rebuildShopGeometry();status.textContent="Placed on the tabletop: "+stagedBooks.at(-1).title+" · "+stagedBooks.length+" catalogue volume(s) staged. This is a local visual arrangement, not inventory ownership or campaign state.";}
+function rebuildShopGeometry(){if(!device||!shopCatalogue)return;const geometry=buildRoom(shopCatalogue);const next=device.createBuffer({size:geometry.byteLength,usage:GPUBufferUsage.VERTEX,mappedAtCreation:true});new Float32Array(next.getMappedRange()).set(geometry);next.unmap();const previous=vertexBuffer;vertexBuffer=next;vertexCount=geometry.length/6;previous?.destroy();}
+function frame(now){const dt=lastTime?Math.min((now-lastTime)/1000,.1):0;lastTime=now;move(dt);const target=currentFocus(),stockTarget=currentStockFocus();focusedBook=target;const station=currentStation();focusLabel.textContent=station?"CREATOR DESK · PRESS E TO OPEN":currentTable()?(heldStock?"TABLETOP · PRESS F TO STAGE "+heldStock.title:"TABLETOP · PRESS F TO STAGE A HELD VOLUME"):stockTarget?("FOCUS · "+stockTarget.title+" · "+stockTarget.priceAmount+" "+stockTarget.priceCurrency+" · PRESS E"):target?("FOCUS · "+target.title+" · "+target.status.toUpperCase()+" · "+(target.economyProduct?target.economyProduct.priceAmount+" "+target.economyProduct.priceCurrency:"CATALOGUE ONLY")):"LOOK AROUND THE SHOP";if(device){updateCamera();const encoder=device.createCommandEncoder();const pass=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:.025,g:.035,b:.03,a:1},loadOp:"clear",storeOp:"store"}],depthStencilAttachment:{view:depthTexture.createView(),depthClearValue:1,depthLoadOp:"clear",depthStoreOp:"store"}});pass.setPipeline(pipeline);pass.setBindGroup(0,bindGroup);pass.setVertexBuffer(0,vertexBuffer);pass.draw(vertexCount);pass.end();device.queue.submit([encoder.finish()]);}requestAnimationFrame(frame);}
+async function start(){try{if(!navigator.gpu)throw Error("WebGPU is unavailable. Open this HTTPS Pages experience in a WebGPU-capable browser.");const catalogueResponse=await fetch("assets/game-store-catalog.json");if(!catalogueResponse.ok)throw Error("Canonical shop catalogue could not be loaded.");const catalogue=await catalogueResponse.json();const economyResponse=await fetch("assets/economy-shop-catalog.json");if(!economyResponse.ok)throw Error("Economy creator catalog could not be loaded.");const economy=await economyResponse.json();if(economy.schema!=="urn:the-singularity-workshop:economy:creator-shop-catalog"||economy.schemaVersion!==1||!economy.shop?.products)throw Error("Economy creator catalog schema is not supported.");for(const product of economy.shop.products){const tags=product.tags||[];const key=tags.find(tag=>tag.startsWith("surps:book-id="));if(key){const id=key.slice("surps:book-id=".length);if(economyProductsByBookId.has(id))throw Error("Duplicate Economy projection for "+id);economyProductsByBookId.set(id,product);}const stockKey=tags.find(tag=>tag.startsWith("surps:stock-id="));if(stockKey){const id=stockKey.slice("surps:stock-id=".length);if(stockCatalogue.some(item=>item.id===id))throw Error("Duplicate Economy stock projection for "+id);const kindTag=tags.find(tag=>tag.startsWith("surps:stock-kind="));stockCatalogue.push({...product,id,kind:kindTag?kindTag.slice("surps:stock-kind=".length):"terrain"});}}if(stockCatalogue.length!==8)throw Error("Expected eight Economy-backed miniature/terrain sets; found "+stockCatalogue.length);const expectedStock=["mini-party","mini-goblin","mini-dragon","mini-skeletons","terrain-dungeon","terrain-ruins","terrain-forest","terrain-dice"];if(expectedStock.some(id=>!stockCatalogue.some(item=>item.id===id)))throw Error("An expected miniature/terrain set is missing from the Economy catalog.");const available=catalogue.books.filter(b=>b.ownerRepository&&b.bookUrl&&b.sourcePath).map(book=>({...book,economyProduct:economyProductsByBookId.get(book.id)}));shopCatalogue=available;if(available.some(book=>!book.economyProduct))throw Error("A playable SURPS volume is missing its Economy catalog projection.");if(!available.some(b=>b.id==="surps.core.spying"))throw Error("Canonical CORE Spying book is missing from the catalogue.");const geometry=buildRoom(available);vertexCount=geometry.length/6;const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw Error("No compatible WebGPU adapter was found.");device=await adapter.requestDevice();context=canvas.getContext("webgpu");const format=navigator.gpu.getPreferredCanvasFormat();context.configure({device,format,alphaMode:"opaque"});vertexBuffer=device.createBuffer({size:geometry.byteLength,usage:GPUBufferUsage.VERTEX,mappedAtCreation:true});new Float32Array(vertexBuffer.getMappedRange()).set(geometry);vertexBuffer.unmap();uniformBuffer=device.createBuffer({size:64,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});const shader=device.createShaderModule({code:`
+struct Camera { viewProjection: mat4x4f };
+@group(0) @binding(0) var<uniform> camera: Camera;
+struct Out { @builtin(position) position: vec4f, @location(0) color: vec3f };
+@vertex fn vs(@location(0) position: vec3f,@location(1) color: vec3f)->Out{var o:Out;o.position=camera.viewProjection*vec4f(position,1.0);o.color=color;return o;}
+@fragment fn fs(input:Out)->@location(0) vec4f{let light=normalize(vec3f(-0.4,0.85,-0.3));let shade=0.38+0.62*abs(dot(normalize(vec3f(.0,1.0,.0)),light));return vec4f(input.color*shade,1.0);}
+`});const info=await shader.getCompilationInfo(),errors=info.messages.filter(m=>m.type==="error");if(errors.length)throw Error(errors.map(e=>e.message).join(" | "));pipeline=device.createRenderPipeline({layout:"auto",vertex:{module:shader,entryPoint:"vs",buffers:[{arrayStride:24,attributes:[{shaderLocation:0,offset:0,format:"float32x3"},{shaderLocation:1,offset:12,format:"float32x3"}]}]},fragment:{module:shader,entryPoint:"fs",targets:[{format}]},primitive:{topology:"triangle-list",cullMode:"none"},depthStencil:{format:"depth24plus",depthWriteEnabled:true,depthCompare:"less"}});bindGroup=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:uniformBuffer}}]});resize();window.addEventListener("resize",resize);loading.classList.add("hidden");status.textContent="Shop ready. SURPS books and eight illustrative miniature/terrain blockout sets are projected through Economy. SCR is fictional display metadata; no checkout or transaction or physical stock claim. Browse the left book wall and right-hand display cases.";requestAnimationFrame(frame);}catch(error){loading.textContent="SHOP INITIALIZATION FAILED\n"+String(error?.message||error);status.textContent="This browser/device could not initialize the WebGPU shop preview.";}}
+window.addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(key)){setNavigationKey(navigation,key,true);e.preventDefault();}if(key==="e"&&!e.repeat){interact();}if(key==="f"&&!e.repeat){if(heldStock)stageStock();else stageBook();}if(key==="escape"){if(reader.classList.contains("open"))reader.classList.remove("open");document.querySelector("#creator-workbench").classList.remove("open");}if(reader.classList.contains("open")&&key==="arrowright"){spreadIndex=Math.min(spreadIndex+1,Math.ceil(spreads.length/2)-1);renderSpread();}if(reader.classList.contains("open")&&key==="arrowleft"){spreadIndex=Math.max(0,spreadIndex-1);renderSpread();}});
+window.addEventListener("keyup",e=>setNavigationKey(navigation,e.key,false));window.addEventListener("blur",()=>clearNavigationInput(navigation));
+canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;rotateNavigation(navigation,dx,dy);yaw=navigation.yaw;pitch=navigation.pitch;});
+canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
+document.querySelector("#reset").addEventListener("click",()=>{resetNavigation(navigation);position=navigation.position;yaw=navigation.yaw;pitch=navigation.pitch;status.textContent="Returned to the entrance."});
+document.querySelector("#close-reader").addEventListener("click",()=>reader.classList.remove("open"));
+document.querySelector("#close-creator").addEventListener("click",()=>document.querySelector("#creator-workbench").classList.remove("open"));
+document.querySelector("#save-draft").addEventListener("click",saveCreatorDraft);
+document.querySelector("#export-draft").addEventListener("click",exportCreatorDraft);
+document.querySelector("#previous").addEventListener("click",()=>{spreadIndex=Math.max(0,spreadIndex-1);renderSpread()});
+document.querySelector("#next").addEventListener("click",()=>{spreadIndex=Math.min(spreadIndex+1,Math.ceil(spreads.length/2)-1);renderSpread()});
+start();
+</script>
+</body>
+</html>
