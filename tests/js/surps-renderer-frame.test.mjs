@@ -37,10 +37,12 @@ test("SURPS Renderer frame exporter source retains the actual sibling integratio
 
 test("Renderer-backed shop page syntax-checks and loads staged Visualize modules", async () => {
   const page = await readFile(resolve(root, "docs/game-store-renderer.html"), "utf8");
-  const match = page.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
-  assert.ok(match, "the Renderer-backed page must contain its module host");
+  const marker = '<script type="module">';
+  const start = page.indexOf(marker);
+  const end = page.indexOf("</script>", start);
+  assert.ok(start >= 0 && end > start, "the Renderer-backed page must contain its module host");
   const syntax = spawnSync(process.execPath, ["--check", "--input-type=module"], {
-    input: match[1], encoding: "utf8"
+    input: page.slice(start + marker.length, end), encoding: "utf8"
   });
   assert.equal(syntax.status, 0, syntax.stderr || syntax.stdout);
   for (const file of [
