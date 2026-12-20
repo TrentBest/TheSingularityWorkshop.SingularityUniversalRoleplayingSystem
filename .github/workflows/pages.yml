@@ -232,6 +232,12 @@ jobs:
           WorkshopUseRepositorySources: "true"
           WorkshopSourceRoot: ${{ github.workspace }}/dependencies
         run: dotnet run --project samples/SurpsCatalogueSceneProof/SurpsCatalogueSceneProof.csproj --configuration Release -- docs/assets/generated/surps-catalogue-shop.svg
+      - name: Stage Visualize browser decoder and WebGPU backend for the shop host
+        run: |
+          cp dependencies/Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs docs/assets/visualize-browser-submission.mjs
+          cp dependencies/Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs docs/assets/visualize-browser-webgpu-backend.mjs
+      - name: Validate exported SURPS Renderer to Visualize browser frame
+        run: node --test tests/js/surps-renderer-frame.test.mjs
       - name: Generate deterministic SURPS book lifecycle trace from SceneSession
         run: dotnet run --project samples/SurpsBookLifecycleProof/SurpsBookLifecycleProof.csproj --configuration Release -- docs/assets/generated/surps-book-lifecycle-trace.json
       - name: Stage public schemas for the documentation site
