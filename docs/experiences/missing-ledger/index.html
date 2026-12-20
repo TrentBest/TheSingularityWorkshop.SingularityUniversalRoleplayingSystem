@@ -14,7 +14,7 @@ textarea{min-height:86px;resize:vertical}button{border:1px solid var(--mint);bac
 button.secondary{background:#101a23;border-color:var(--line);color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .result{background:#101a23;border-left:4px solid var(--gold);padding:14px;border-radius:10px;min-height:66px}.clocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .clock{border:1px solid var(--line);border-radius:13px;padding:14px}.ticks{display:flex;gap:6px;margin:10px 0}.tick{height:24px;flex:1;border:1px solid #637987;border-radius:5px;background:#101a23}.tick.on{background:var(--gold);border-color:var(--gold)}
-.list{padding-left:22px}.note{padding:9px 0;border-bottom:1px solid var(--line)}.warning{border-color:#80664a}.warning strong{color:var(--gold)}.footimg{display:block;width:min(240px,70%);height:auto;margin-top:18px}
+.story-choice{border:1px solid var(--mint);background:#21483e;color:#effff9;padding:11px 15px;border-radius:12px;text-align:left;max-width:100%}.story-choice:hover{background:#2a5a4b}#storyPending{margin-top:14px}#storyPending[hidden],#storyOutcomeField[hidden]{display:none}.list{padding-left:22px}.note{padding:9px 0;border-bottom:1px solid var(--line)}.warning{border-color:#80664a}.warning strong{color:var(--gold)}.footimg{display:block;width:min(240px,70%);height:auto;margin-top:18px}
 @media(max-width:680px){.grid,.clocks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -33,6 +33,34 @@ button.secondary{background:#101a23;border-color:var(--line);color:var(--muted)}
 <p>A clerk named Mara has discovered that grain meant for the town's winter stores is being diverted. She has copied part of the records and needs to pass the evidence to someone she trusts before dawn.</p>
 <p>Your task is to identify the intended recipient, establish what the records can actually prove, and protect Mara from exposure. You have limited time. The town is small, people notice unfamiliar questions, and a careless accusation could put an innocent person at risk.</p>
 <p><strong>Your mission is not simply to steal a document.</strong> Separate what you observe from what you infer, what others claim, and what you can verify.</p>
+</section>
+<section class="panel" id="storyPanel">
+<h2>Follow the mission</h2>
+<p class="small">This guided path is loaded from the scenario's canonical story graph. A direct choice advances immediately. A referee choice remains pending until the human referee has adjudicated it and accepts the transition. For outcome-mapped choices, resolve the action with CORE Spying first, then record the referee's selected outcome below.</p>
+<div id="storyScene" aria-live="polite">
+<div class="eyebrow" id="storyKind">Loading scenario graph</div>
+<h3 id="storyTitle">Preparing the mission…</h3>
+<p id="storyPresentation" class="small">The authored player-facing scene will appear here.</p>
+<div id="storyChoices" class="actions"></div>
+</div>
+<div id="storyPending" class="result" hidden>
+<strong id="storyPendingTitle">Referee decision pending</strong>
+<p id="storyPendingText" class="small"></p>
+<div class="field" id="storyOutcomeField" hidden>
+<label for="storyOutcome">Human-refereed outcome</label>
+<select id="storyOutcome">
+<option value="surps.core.spying.outcome.strong-success">Strong success</option>
+<option value="surps.core.spying.outcome.success">Success</option>
+<option value="surps.core.spying.outcome.mixed-result">Mixed result</option>
+<option value="surps.core.spying.outcome.miss">Miss</option>
+</select>
+</div>
+<div class="actions">
+<button id="storyAccept" type="button">Accept referee decision</button>
+<button id="storyCancel" class="secondary" type="button">Cancel choice</button>
+</div>
+</div>
+<p id="storyStatus" class="small" role="status">Story progress is local to this page and is not a saved or authoritative campaign session.</p>
 </section>
 <section class="panel">
 <h2>Prepare your operative</h2>
@@ -110,7 +138,66 @@ function resolve(total){const allocationState=allocation();if(allocationState.su
 $("roll").addEventListener("click",()=>{const total=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);$("dice").value=total;resolve(total)});$("resolve").addEventListener("click",()=>{const total=Number($("dice").value);if(!Number.isInteger(total)||total<2||total>12){$("result").textContent="Enter a valid physical dice total from 2 to 12.";return}resolve(total)});
 function renderNotes(){$("entries").replaceChildren();notes.forEach(n=>{const li=document.createElement("li");li.className="note";li.textContent=n.kind+": "+n.text+(n.source?" — Source: "+n.source:"");$("entries").append(li)})}
 $("record").addEventListener("click",()=>{const text=$("entry").value.trim();if(!text)return;notes.push({kind:$("kind").value,text,source:$("source").value.trim()});renderNotes();$("entry").value="";$("source").value=""});
-$("export").addEventListener("click",()=>{const lines=["The Missing Ledger — session notes","Operative: "+$("agent").value,"Cover: "+$("cover").value,"Approaches: "+names.map(n=>n[0].toUpperCase()+n.slice(1)+" "+$(n).value).join(", "),"Clocks: "+Object.entries(clocks).map(([k,v])=>k+" "+v+"/4").join("; "),...notes.map(n=>n.kind+": "+n.text+(n.source?" (Source: "+n.source+")":""))];const text=lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$("math").textContent="Session notes copied.").catch(()=>$("math").textContent="Clipboard unavailable; select and copy your notes manually.")}else{$("math").textContent="Clipboard unavailable in this browser context."}});
+$("export").addEventListener("click",()=>{const lines=["The Missing Ledger — session notes","Operative: "+$("agent").value,"Cover: "+$("cover").value,"Approaches: "+names.map(n=>n[0].toUpperCase()+n.slice(1)+" "+$(n).value).join(", "),"Story node: "+(storyNodeId||"not loaded"),"Story flags: "+(storyFlags.size?[...storyFlags].join(", "):"none"),"Clocks: "+Object.entries(clocks).map(([k,v])=>k+" "+v+"/4").join("; "),...notes.map(n=>n.kind+": "+n.text+(n.source?" (Source: "+n.source+")":""))];const text=lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$("math").textContent="Session notes copied.").catch(()=>$("math").textContent="Clipboard unavailable; select and copy your notes manually.")}else{$("math").textContent="Clipboard unavailable in this browser context."}});
 renderClocks();
+
+const storyOutcomeLabels={
+"surps.core.spying.outcome.strong-success":"Strong success",
+"surps.core.spying.outcome.success":"Success",
+"surps.core.spying.outcome.mixed-result":"Mixed result",
+"surps.core.spying.outcome.miss":"Miss"
+};
+let storyGraph=null,storyNodeId=null,storyFlags=new Set(),pendingStoryChoice=null;
+const storyElements={kind:$("storyKind"),title:$("storyTitle"),presentation:$("storyPresentation"),choices:$("storyChoices"),pending:$("storyPending"),pendingTitle:$("storyPendingTitle"),pendingText:$("storyPendingText"),outcomeField:$("storyOutcomeField"),outcome:$("storyOutcome"),status:$("storyStatus")};
+function storyNode(){return storyGraph?.nodes.find(node=>node.id===storyNodeId)||null}
+function renderStory(){
+ const node=storyNode();if(!node)return;
+ storyElements.kind.textContent=node.kind==="ending"?"Mission ending":"Current scene";
+ storyElements.title.textContent=node.title;
+ storyElements.presentation.textContent=node.playerPresentation||"The mission has reached an authored scene without player-facing text.";
+ storyElements.choices.replaceChildren();
+ node.choices.forEach(choice=>{
+  const button=document.createElement("button");button.type="button";button.className="story-choice";button.textContent=choice.label;
+  button.addEventListener("click",()=>selectStoryChoice(choice));storyElements.choices.append(button);
+ });
+ storyElements.status.textContent=node.kind==="ending"?"Mission ended at: "+node.title+". Export your notes to keep this local play record.":"Current scene: "+node.title+". State flags: "+(storyFlags.size?[...storyFlags].join(", "):"none");
+}
+function applyStoryTransition(choice,branch){
+ (choice.setsAll||[]).forEach(flag=>storyFlags.add(flag));
+ if(branch)(branch.setsAll||[]).forEach(flag=>storyFlags.add(flag));
+ const destination=branch?.nextNodeId||choice.nextNodeId;
+ if(!destination||!storyGraph.nodes.some(node=>node.id===destination)){storyElements.status.textContent="Transition blocked: the authored destination is missing.";return}
+ storyNodeId=destination;pendingStoryChoice=null;storyElements.pending.hidden=true;renderStory();
+}
+function selectStoryChoice(choice){
+ if(pendingStoryChoice)return;
+ if(choice.resolution==="direct"){applyStoryTransition(choice,null);return}
+ pendingStoryChoice=choice;
+ storyElements.pending.hidden=false;
+ storyElements.pendingTitle.textContent="Human referee decision required";
+ storyElements.pendingText.textContent="Intent: "+choice.intent+" The referee should establish method, risk, and any CORE Spying resolution before accepting this transition.";
+ const mapped=!!choice.outcomeRuleId&&!!choice.outcomeBranches;
+ storyElements.outcomeField.hidden=!mapped;
+ storyElements.outcome.value="surps.core.spying.outcome.success";
+ storyElements.pendingText.textContent+=mapped?" Select the outcome already adjudicated by the human referee; this page does not roll or adjudicate it.":" Record the referee's decision, then accept the authored continuation.";
+}
+$("storyAccept").addEventListener("click",()=>{
+ if(!pendingStoryChoice)return;
+ const choice=pendingStoryChoice;
+ const branch=choice.outcomeBranches?choice.outcomeBranches[$("storyOutcome").value]:null;
+ if(choice.outcomeBranches&&!branch){storyElements.status.textContent="Transition blocked: select a declared outcome branch.";return}
+ applyStoryTransition(choice,branch);
+});
+$("storyCancel").addEventListener("click",()=>{pendingStoryChoice=null;storyElements.pending.hidden=true;});
+fetch("story-graph.json").then(response=>{if(!response.ok)throw new Error("Story graph unavailable ("+response.status+")");return response.json()}).then(graph=>{
+ if(graph.schemaVersion!==1||graph.experienceId!=="surps.demo.missing-ledger"||!Array.isArray(graph.nodes))throw new Error("Unexpected Missing Ledger story graph identity or schema.");
+ storyGraph=graph;storyNodeId=graph.entryNodeId;renderStory();
+}).catch(error=>{
+ storyElements.kind.textContent="Story graph unavailable";
+ storyElements.title.textContent="The guided mission could not load";
+ storyElements.presentation.textContent="Use the sourcebook's worked mission and the manual action controls below. "+error.message;
+ storyElements.status.textContent="No story transitions are available until the canonical graph is published.";
+});
+
 </script>
 </body></html>
