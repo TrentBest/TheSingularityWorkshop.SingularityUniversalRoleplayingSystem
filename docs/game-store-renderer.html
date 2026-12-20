@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e12">
+<title>SURPS Shop · Renderer + Visualize</title>
+<style>
+:root{color-scheme:dark;font:14px/1.5 system-ui,sans-serif;background:#080e12;color:#e8eee8}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;background:#080e12;touch-action:none}
+.hud{position:fixed;inset:0;padding:clamp(14px,2.5vw,34px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.top,.bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.brand{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c9a66c}
+h1{font-size:clamp(24px,4vw,44px);font-weight:500;letter-spacing:.08em;margin:4px 0}
+.sub,.footer{font:10px/1.7 ui-monospace,monospace;letter-spacing:.1em;color:#9eafa8}
+.readout{border-left:1px solid #8c7146;padding:7px 0 7px 12px;color:#a9b9b1;font:10px/1.8 ui-monospace,monospace}
+.readout b{color:#e7d4ad;font-weight:500}
+#status{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:min(92vw,850px);padding:9px 13px;background:#07100ddd;border:1px solid #45594c;color:#b9d5c1;font:11px/1.6 ui-monospace,monospace;text-align:center;pointer-events:none}
+.controls{pointer-events:auto;display:flex;gap:7px;flex-wrap:wrap}
+button,.link{background:#17251f;border:1px solid #6e795c;color:#e5e8d6;padding:8px 12px;border-radius:2px;font:10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+button:hover,.link:hover{background:#293b2e;border-color:#d0b177}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#080e12;color:#d9c18f;text-align:center;padding:24px;font:12px/1.8 ui-monospace,monospace;letter-spacing:.1em}
+#focus{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:1px solid #e9d5a9;border-radius:50%;opacity:.8;pointer-events:none}
+@media(max-width:700px){.readout{display:none}.bottom{align-items:flex-end;flex-direction:column}}
+</style>
+</head>
+<body>
+<canvas id="surface" width="1280" height="720" aria-label="SURPS shop rendered by Workshop Renderer and Visualize"></canvas>
+<div id="focus" aria-hidden="true"></div>
+<div class="hud">
+ <div class="top"><div><div class="brand">The Singularity Workshop · SURPS</div><h1>SINGULARITY GAMES SHOP</h1><div class="sub">RENDERER → VISUALIZE · BROWSER WEBGPU MANIFESTATION</div></div>
+ <div class="readout"><b>SOURCE</b> / SURPS SCENE PROJECTION<br><b>POLICY</b> / RENDERER EVENT HORIZONS<br><b>ADAPTER</b> / RENDERER → VISUALIZE<br><b>BACKEND</b> / VISUALIZE WEBGPU<br><b>MOVE</b> / WASD · ARROWS<br><b>LOOK</b> / CLICK + MOUSE<br><b>EXIT POINTER</b> / ESC</div></div>
+ <div class="bottom"><div class="footer">206 SOURCE-IDENTIFIED DISPLAY INSTANCES · SOURCE + OBSERVER PROVENANCE · DEPTH-TESTED ORDERED DRAWS<br>DEVELOPMENT PROOF · NO CHECKOUT, STOCK RESERVATION, PHYSICS COLLISION, OR LIVE SERVER SESSION</div><div class="controls"><a class="link" href="game-store-fps.html">Previous shop preview</a><a class="link" href="shop-rendering-stack-audit.md">Stack audit</a><button id="reset">Reset view</button></div></div>
+</div>
+<div id="status" role="status" aria-live="polite">Loading Renderer-produced SURPS shop frame…</div>
+<div id="loading">INITIALIZING VISUALIZE WEBGPU BACKEND…</div>
+<script type="module">
+import { parseVisualizerBrowserSubmission } from "./assets/visualize-browser-submission.mjs";
+import { createVisualizerWebGpuBackend } from "./assets/visualize-browser-webgpu-backend.mjs";
+
+const canvas=document.querySelector("#surface"),status=document.querySelector("#status"),loading=document.querySelector("#loading");
+const pressed=new Set();
+let device=null,context=null,backend=null,submission=null,raf=0,lastTime=0,disposed=false;
+let position=[0,1.7,6.2],yaw=0,pitch=-.035,dragging=false,lastX=0,lastY=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const normalize=v=>{const n=Math.hypot(...v)||1;return v.map(x=>x/n);};
+function viewMatrix(){
+ const forward=normalize([Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)]);
+ const z=forward.map(v=>-v),x=normalize([z[2],0,-z[0]]),y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+ return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*position[0]+x[1]*position[1]+x[2]*position[2]),-(y[0]*position[0]+y[1]*position[1]+y[2]*position[2]),-(z[0]*position[0]+z[1]*position[1]+z[2]*position[2]),1];
+}
+function projectionMatrix(){
+ const aspect=canvas.width/canvas.height,f=1/Math.tan(Math.PI/6),near=.08,far=180;
+ return [f/aspect,0,0,0,0,f,0,0,0,0,far/(near-far),-1,0,0,near*far/(near-far),0];
+}
+function resize(){
+ const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;if(context)context.configure({device,format:navigator.gpu.getPreferredCanvasFormat(),alphaMode:"opaque"});}
+}
+function move(dt){
+ const forward=[Math.sin(yaw),0,-Math.cos(yaw)],right=[Math.cos(yaw),0,Math.sin(yaw)];
+ let x=0,z=0;
+ if(pressed.has("w")||pressed.has("arrowup")){x+=forward[0];z+=forward[2];}
+ if(pressed.has("s")||pressed.has("arrowdown")){x-=forward[0];z-=forward[2];}
+ if(pressed.has("d")||pressed.has("arrowright")){x+=right[0];z+=right[2];}
+ if(pressed.has("a")||pressed.has("arrowleft")){x-=right[0];z-=right[2];}
+ const length=Math.hypot(x,z);if(length>0){x/=length;z/=length;position[0]=clamp(position[0]+x*2.6*dt,-5.1,5.1);position[2]=clamp(position[2]+z*2.6*dt,-7.2,7.2);}
+}
+function frame(time){
+ if(disposed||!backend||!submission)return;
+ const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;move(dt);resize();
+ const liveFrame={...submission,view:{...submission.view,observerPosition:[...position],viewMatrix:viewMatrix(),projectionMatrix:projectionMatrix()}};
+ try{backend.render(liveFrame);}catch(error){status.textContent="Visualize backend stopped: "+(error?.message||String(error));cancelAnimationFrame(raf);return;}
+ raf=requestAnimationFrame(frame);
+}
+async function start(){
+ try{
+  const response=await fetch("./assets/generated/surps-walkable-shop-frame.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Renderer-produced shop frame is unavailable ("+response.status+").");
+  submission=parseVisualizerBrowserSubmission(await response.text());
+  if(submission.commands.length!==206)throw new Error("Expected 206 source-identified shelf display draws; received "+submission.commands.length+".");
+  if(!submission.observer||submission.observer.observerId!=="surps.shop.visitor")throw new Error("The exported frame is missing its host observer provenance.");
+  if(!navigator.gpu)throw new Error("WebGPU is unavailable. Open this HTTPS Pages experience in a compatible browser.");
+  const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw new Error("No compatible WebGPU adapter is available.");
+  device=await adapter.requestDevice();context=canvas.getContext("webgpu");if(!context)throw new Error("Could not acquire WebGPU canvas context.");
+  const format=navigator.gpu.getPreferredCanvasFormat();resize();context.configure({device,format,alphaMode:"opaque"});
+  backend=createVisualizerWebGpuBackend({device,context,format});
+  loading.remove();
+  status.textContent="Renderer frame accepted: "+submission.commands.length+" draws · source "+submission.source.sourceId+" @ "+submission.source.sourceRevision+" · observer "+submission.observer.observerId+" @ "+submission.observer.observerRevision+". Renderer representation choices are the captured entry-view snapshot; camera navigation updates the host view only.";
+  raf=requestAnimationFrame(frame);
+  device.lost.then(info=>{backend?.dispose();backend=null;status.textContent="WebGPU device lost: "+info.message;});
+ }catch(error){loading.textContent="SHOP FRAME INITIALIZATION FAILED\n"+(error?.stack||error?.message||String(error));status.textContent="The renderer-backed preview did not start.";}
+}
+canvas.addEventListener("click",()=>{if(!document.pointerLockElement)canvas.requestPointerLock?.();});
+document.addEventListener("pointerlockchange",()=>{dragging=document.pointerLockElement===canvas;});
+document.addEventListener("mousemove",event=>{if(!dragging)return;yaw-=event.movementX*.0025;pitch=clamp(pitch-event.movementY*.0025,-1.1,1.1);});
+addEventListener("keydown",event=>{const key=event.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(key)){event.preventDefault();pressed.add(key);}});
+addEventListener("keyup",event=>pressed.delete(event.key.toLowerCase()));
+addEventListener("blur",()=>pressed.clear());
+document.querySelector("#reset").addEventListener("click",()=>{position=[0,1.7,6.2];yaw=0;pitch=-.035;});
+addEventListener("resize",resize);
+function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);backend?.dispose();backend=null;context?.unconfigure();device?.destroy();device=null;}
+addEventListener("pagehide",dispose,{once:true});
+start();
+</script>
+</body>
+</html>
