@@ -79,7 +79,7 @@ async function start(){
   const response=await fetch("./assets/generated/surps-walkable-shop-frame.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Renderer-produced shop frame is unavailable ("+response.status+").");
   submission=parseVisualizerBrowserSubmission(await response.text());
-  if(submission.commands.length!==206)throw new Error("Expected 206 source-identified shelf display draws; received "+submission.commands.length+".");
+  if(submission.commands.length!==226)throw new Error("Expected 206 book displays plus 20 shop-architecture draws; received "+submission.commands.length+".");
   if(!submission.observer||submission.observer.observerId!=="surps.shop.visitor")throw new Error("The exported frame is missing its host observer provenance.");
   if(!navigator.gpu)throw new Error("WebGPU is unavailable. Open this HTTPS Pages experience in a compatible browser.");
   const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw new Error("No compatible WebGPU adapter is available.");
