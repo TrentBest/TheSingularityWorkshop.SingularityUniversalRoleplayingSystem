@@ -27,8 +27,6 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
         raise ValueError("The canonical catalogue must contain books with non-empty IDs.")
     if len(ids) != len(set(ids)):
         raise ValueError("The canonical catalogue contains duplicate book IDs.")
-    if len(books) > 30:
-        raise ValueError("The current two-wall shelf layout supports at most 30 volumes per wall.")
 
     instances = []
     for wall_side, side in (("left", -1), ("right", 1)):
@@ -36,7 +34,7 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
             row, column = index % 3, index // 3
             x = side * 5.65 - side * 0.13
             y = 0.88 + row * 0.95
-            z = -5.0 + column * 1.05
+            z = -5.28 + column * 0.32
             instances.append({
                 "sceneEntityId": f"surps.shop.book-display.{wall_side}.{book['id']}",
                 "bookId": book["id"],
@@ -57,7 +55,7 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
         "catalogueSha256": hashlib.sha256(catalogue_bytes).hexdigest(),
         "coordinateFrame": "surps.shop-floor",
         "units": "metres",
-        "placementPolicy": "two-wall-shelf-v1",
+        "placementPolicy": "two-wall-dense-shelf-v1",
         "instances": instances,
     }
 
