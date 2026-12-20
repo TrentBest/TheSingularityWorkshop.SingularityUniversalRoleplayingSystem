@@ -138,7 +138,7 @@ function resolve(total){const allocationState=allocation();if(allocationState.su
 $("roll").addEventListener("click",()=>{const total=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);$("dice").value=total;resolve(total)});$("resolve").addEventListener("click",()=>{const total=Number($("dice").value);if(!Number.isInteger(total)||total<2||total>12){$("result").textContent="Enter a valid physical dice total from 2 to 12.";return}resolve(total)});
 function renderNotes(){$("entries").replaceChildren();notes.forEach(n=>{const li=document.createElement("li");li.className="note";li.textContent=n.kind+": "+n.text+(n.source?" — Source: "+n.source:"");$("entries").append(li)})}
 $("record").addEventListener("click",()=>{const text=$("entry").value.trim();if(!text)return;notes.push({kind:$("kind").value,text,source:$("source").value.trim()});renderNotes();$("entry").value="";$("source").value=""});
-$("export").addEventListener("click",()=>{const lines=["The Missing Ledger — session notes","Operative: "+$("agent").value,"Cover: "+$("cover").value,"Approaches: "+names.map(n=>n[0].toUpperCase()+n.slice(1)+" "+$(n).value).join(", "),"Story node: "+(storyNodeId||"not loaded"),"Story flags: "+(storyFlags.size?[...storyFlags].join(", "):"none"),"Clocks: "+Object.entries(clocks).map(([k,v])=>k+" "+v+"/4").join("; "),...notes.map(n=>n.kind+": "+n.text+(n.source?" (Source: "+n.source+")":""))];const text=lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$("math").textContent="Session notes copied.").catch(()=>$("math").textContent="Clipboard unavailable; select and copy your notes manually.")}else{$("math").textContent="Clipboard unavailable in this browser context."}});
+$("export").addEventListener("click",()=>{const lines=["The Missing Ledger — session notes","Operative: "+$("agent").value,"Cover: "+$("cover").value,"Approaches: "+names.map(n=>n[0].toUpperCase()+n.slice(1)+" "+$(n).value).join(", "),"Story node: "+(storyNodeId||"not loaded"),"Story flags: "+(storyFlags.size?[...storyFlags].join(", "):"none"),...storyHistory.map(item=>"Story: "+item),"Clocks: "+Object.entries(clocks).map(([k,v])=>k+" "+v+"/4").join("; "),...notes.map(n=>n.kind+": "+n.text+(n.source?" (Source: "+n.source+")":""))];const text=lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>$("math").textContent="Session notes copied.").catch(()=>$("math").textContent="Clipboard unavailable; select and copy your notes manually.")}else{$("math").textContent="Clipboard unavailable in this browser context."}});
 renderClocks();
 
 const storyOutcomeLabels={
@@ -147,7 +147,7 @@ const storyOutcomeLabels={
 "surps.core.spying.outcome.mixed-result":"Mixed result",
 "surps.core.spying.outcome.miss":"Miss"
 };
-let storyGraph=null,storyNodeId=null,storyFlags=new Set(),pendingStoryChoice=null;
+let storyGraph=null,storyNodeId=null,storyFlags=new Set(),storyHistory=[],pendingStoryChoice=null;
 const storyElements={kind:$("storyKind"),title:$("storyTitle"),presentation:$("storyPresentation"),choices:$("storyChoices"),pending:$("storyPending"),pendingTitle:$("storyPendingTitle"),pendingText:$("storyPendingText"),outcomeField:$("storyOutcomeField"),outcome:$("storyOutcome"),status:$("storyStatus")};
 function storyNode(){return storyGraph?.nodes.find(node=>node.id===storyNodeId)||null}
 function renderStory(){
@@ -160,13 +160,17 @@ function renderStory(){
   const button=document.createElement("button");button.type="button";button.className="story-choice";button.textContent=choice.label;
   button.addEventListener("click",()=>selectStoryChoice(choice));storyElements.choices.append(button);
  });
- storyElements.status.textContent=node.kind==="ending"?"Mission ended at: "+node.title+". Export your notes to keep this local play record.":"Current scene: "+node.title+". State flags: "+(storyFlags.size?[...storyFlags].join(", "):"none");
+ storyElements.status.textContent=node.kind==="ending"?"Mission ended at: "+node.title+". Export your notes to keep this local play record.":"Current scene: "+node.title+". State flags: "+(storyFlags.size?[...storyFlags].join(", "):"none")+". Export notes to retain the transition log.";
 }
 function applyStoryTransition(choice,branch){
  (choice.setsAll||[]).forEach(flag=>storyFlags.add(flag));
  if(branch)(branch.setsAll||[]).forEach(flag=>storyFlags.add(flag));
  const destination=branch?.nextNodeId||choice.nextNodeId;
  if(!destination||!storyGraph.nodes.some(node=>node.id===destination)){storyElements.status.textContent="Transition blocked: the authored destination is missing.";return}
+ const outcomeId=branch&&choice.outcomeBranches?Object.keys(choice.outcomeBranches).find(id=>choice.outcomeBranches[id]===branch):null;
+ const outcome=outcomeId?" — "+(storyOutcomeLabels[outcomeId]||outcomeId):"";
+ const authority=choice.resolution==="direct"?"Direct choice":"Human referee accepted";
+ storyHistory.push(authority+": "+choice.label+outcome+" → "+destination);
  storyNodeId=destination;pendingStoryChoice=null;storyElements.pending.hidden=true;renderStory();
 }
 function selectStoryChoice(choice){
