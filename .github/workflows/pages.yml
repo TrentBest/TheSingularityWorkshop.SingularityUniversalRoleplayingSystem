@@ -12,6 +12,9 @@ on:
       - 'tests/python/test_soviet_facility_opening.py'
       - 'tests/python/test_cinematic_flow_integer_fsm.py'
       - 'tests/python/test_game_shop.py'
+      - 'tests/python/test_economy_store_projection.py'
+      - 'samples/SurpsEconomyStore/**'
+      - '.surps/rulebook-backlog.json'
       - 'tests/python/test_game_shop_fps.py'
       - 'tests/js/shop-navigation.test.mjs'
       - 'tests/python/test_surps_pages_links.py'
@@ -124,6 +127,13 @@ jobs:
           ref: development
           path: dependencies/TheSingularityWorkshop.MicroBundleDomain
           token: ${{ github.token }}
+      - name: Checkout Economy development source
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Economy
+          ref: development
+          path: dependencies/TheSingularityWorkshop.Economy
+          token: ${{ github.token }}
       - name: Record exact development source revisions for the scene manifest
         shell: bash
         run: |
@@ -133,6 +143,7 @@ jobs:
           echo "FSM_API_SOURCE_REVISION=$(git -C dependencies/FSM_API rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "PROTOCOL_AI_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.ProtocolAi rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "MICROBUNDLE_DOMAIN_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.MicroBundleDomain rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "ECONOMY_SOURCE_REVISION=$(git -C dependencies/TheSingularityWorkshop.Economy rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "FSM_USERIO_SOURCE_REVISION=$(git -C dependencies/FSM_UserIO rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Set up Python for publication generation
         uses: actions/setup-python@v5
@@ -174,10 +185,14 @@ jobs:
         run: python tests/python/test_cinematic_flow_integer_fsm.py
       - name: Validate the catalogue-driven Renderer and Visualize scene contract
         run: python tests/python/test_catalogue_scene_proof.py
-      - name: Set up .NET for GUI.SVG publication
+      - name: Set up .NET for GUI.SVG and Economy catalog publication
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Generate source-pinned Economy creator catalog
+        run: dotnet run --project samples/SurpsEconomyStore/SurpsEconomyStore.csproj --configuration Release
+      - name: Validate Economy catalog projection and provenance
+        run: python tests/python/test_economy_store_projection.py
       - name: Run SURPS and FSM_UserIO semantic interaction proof
         run: dotnet run --project samples/SurpsUserIoInteractionProof/SurpsUserIoInteractionProof.csproj --configuration Release -- --self-test
       - name: Generate opted-in SURPS publication assets
