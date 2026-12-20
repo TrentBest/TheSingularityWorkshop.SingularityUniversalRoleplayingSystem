@@ -31,6 +31,8 @@ class MissingLedgerStoryPlayTests(unittest.TestCase):
         self.assertIn("pendingStoryChoice=choice", page)
         self.assertIn('$("storyAccept").addEventListener("click"', page)
         self.assertIn("applyStoryTransition(choice,branch)", page)
+        self.assertIn("storyHistory.push(authority", page)
+        self.assertIn("...storyHistory.map(item=>\"Story: \"+item)", page)
         self.assertIn("this page does not roll or adjudicate it", page)
 
     def test_outcome_mapped_choice_uses_only_a_declared_branch(self) -> None:
