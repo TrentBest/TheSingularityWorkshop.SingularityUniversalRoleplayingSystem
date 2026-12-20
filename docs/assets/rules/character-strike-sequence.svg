@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="attack-title attack-desc">
+<title id="attack-title">A character performs a three-stage training strike</title>
+<desc id="attack-desc">An illustrated character winds up, extends an arm toward a padded training target, and the target rocks back. The sequence teaches action phases only; it does not calculate a hit or damage.</desc>
+<style>
+text{font-family:system-ui,sans-serif}.panel{fill:#0d1b25;stroke:#35515e;stroke-width:2}.figure{stroke:#a9d9f4;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}.head{fill:#a9d9f4;stroke:#d9f4ff;stroke-width:2}.target{fill:#7b6550;stroke:#e8c58b;stroke-width:3}.label{fill:#f0ca7a;font-size:15;font-weight:800;letter-spacing:2px}.sub{fill:#a7bdc8;font-size:12px}.motion{stroke:#85e0c8;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:7 9}.arm{transform-origin:180px 148px;animation:strike 3.2s ease-in-out infinite}.impact{opacity:0;animation:impact 3.2s ease-in-out infinite}.rock{transform-box:fill-box;transform-origin:center;animation:rock 3.2s ease-in-out infinite}
+@keyframes strike{0%,22%{transform:rotate(-30deg)}48%,68%{transform:rotate(32deg)}100%{transform:rotate(-30deg)}}
+@keyframes impact{0%,43%,100%{opacity:0;transform:scale(.55)}52%,66%{opacity:1;transform:scale(1)}}
+@keyframes rock{0%,45%,100%{transform:rotate(0)}55%,75%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.arm,.impact,.rock{animation:none}.arm{transform:rotate(25deg)}.impact{opacity:1}.rock{transform-box:fill-box;transform-origin:center;transform:rotate(5deg)}}
+</style>
+<rect width="960" height="360" rx="20" fill="#10212b"/>
+<g transform="translate(18 18)"><rect class="panel" width="294" height="324" rx="16"/><text class="label" x="22" y="34">01 · WIND-UP</text><text class="sub" x="22" y="58">Choose intent and prepare</text>
+<circle class="head" cx="146" cy="112" r="22"/><path class="figure" d="M146 136L146 218M146 157L104 185M146 157L180 148M146 218L113 276M146 218L178 276"/><path class="figure" d="M180 148L213 111"/><path class="motion" d="M197 91Q230 100 233 134"/><circle cx="213" cy="111" r="8" fill="#85e0c8"/><text class="sub" x="22" y="306">The actor commits to a method</text></g>
+<g transform="translate(333 18)"><rect class="panel" width="294" height="324" rx="16"/><text class="label" x="22" y="34">02 · STRIKE</text><text class="sub" x="22" y="58">Show reach and contact direction</text>
+<circle class="head" cx="92" cy="112" r="22"/><path class="figure" d="M92 136L92 218M92 157L56 185M92 157L126 148M92 218L62 276M92 218L124 276"/><g class="arm"><path class="figure" d="M126 148L190 147L228 147"/><circle cx="230" cy="147" r="8" fill="#85e0c8"/></g><path class="motion" d="M145 107Q190 75 232 121"/><g class="impact"><path d="M245 111L255 132L279 126L265 148L282 166L256 164L245 188L235 164L211 171L225 148L211 129L237 133Z" fill="#f0ca7a" opacity=".9"/></g><text class="sub" x="22" y="306">Illustrated action, not hit resolution</text></g>
+<g transform="translate(648 18)"><rect class="panel" width="294" height="324" rx="16"/><text class="label" x="22" y="34">03 · RESPONSE</text><text class="sub" x="22" y="58">Record the actual outcome</text>
+<path d="M218 112L218 254M188 254H248" stroke="#e8c58b" stroke-width="8" stroke-linecap="round"/><g class="rock"><rect class="target" x="191" y="103" width="54" height="112" rx="20"/><circle cx="218" cy="90" r="17" class="target"/><path d="M202 148H234" stroke="#f3d7a7" stroke-width="3"/></g><path class="motion" d="M143 148Q164 130 181 147"/><text class="sub" x="22" y="306">Apply the rule and update a track</text></g>
+</svg>
