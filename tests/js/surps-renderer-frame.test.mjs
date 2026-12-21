@@ -30,7 +30,8 @@ test("SURPS Renderer frame exporter source retains the actual sibling integratio
   const source = await readFile(resolve(root, "samples/SurpsCatalogueSceneProof/WalkableShopFrameExport.cs"), "utf8");
   assert.match(source, /ObserverRepresentationPolicy/);
   assert.match(source, /RenderSceneSnapshot/);
-  assert.match(source, /CreateFrame\(view, ObserverId, observerRevision: 1\)/);
+  assert.match(source, /ObserverPresentationRequest/);
+  assert.match(source, /new ObserverPresentationFrame\(snapshot, view, presentationRequest, observerRevision: 1\)/);
   assert.match(source, /RendererFrameAdapter/);
   assert.match(source, /VisualizerFrameSubmissionExporter\.Export/);
 });
