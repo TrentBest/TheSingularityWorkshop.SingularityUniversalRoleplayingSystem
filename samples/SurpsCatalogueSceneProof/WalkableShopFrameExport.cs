@@ -162,7 +162,19 @@ internal static class WalkableShopFrameExport
             renderEntities,
             renderResources,
             sourceRevisionToken);
-        var frame = snapshot.CreateFrame(view, ObserverId, observerRevision: 1);
+        var presentationRequest = new ObserverPresentationRequest(
+            ObserverId,
+            SourceId,
+            projection.Revision,
+            snapshot.CoordinateFrame,
+            snapshot.SpatialUnit,
+            ObserverPresentationMode.NaturalOpaque,
+            PerceptionChannel.Visible);
+        var presentation = new ObserverPresentationFrame(snapshot, view, presentationRequest, observerRevision: 1);
+        var frame = presentation.Frame;
+        if (!presentation.Request.Matches(snapshot) || frame.ObserverId != ObserverId || frame.ObserverRevision != 1)
+            throw new InvalidOperationException("Renderer rejected or altered the source-bound visitor presentation handoff.");
+
         var adapter = new RendererFrameAdapter();
         var adapted = adapter.AdaptWithProvenance(frame);
         if (!adapted.HasSourceProvenance || !adapted.HasObserverProvenance ||
