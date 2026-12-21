@@ -35,7 +35,7 @@ test("SURPS Renderer frame exporter source retains the actual sibling integratio
   assert.match(source, /TryCompleteRefresh\(pending\.Ticket/);
   assert.match(source, /RenderSceneSnapshot/);
   assert.match(source, /ObserverPresentationRequest/);
-  assert.match(source, /new ObserverPresentationFrame\(snapshot, view, presentationRequest, observerRevision: 1\)/);
+  assert.match(source, /new ObserverPresentationFrame\(snapshot, view, presentationRequest, observerRevision\)/);
   assert.match(source, /RendererFrameAdapter/);
   assert.match(source, /VisualizerFrameSubmissionExporter\.Export/);
 });
