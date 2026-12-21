@@ -32,6 +32,7 @@ internal static class WalkableShopFrameExport
         var instances = layout.GetProperty("instances").EnumerateArray().Select(item => new LayoutInstance(
             Required(item, "sceneEntityId"),
             Required(item, "bookId"),
+            Required(item, "facing"),
             item.GetProperty("position").GetProperty("x").GetSingle(),
             item.GetProperty("position").GetProperty("y").GetSingle(),
             item.GetProperty("position").GetProperty("z").GetSingle())).ToArray();
@@ -173,7 +174,16 @@ internal static class WalkableShopFrameExport
             pendingRefreshes.Add((evaluation.Bucket, ticket));
             var representation = Enum.Parse<RendererRepresentation>(evaluation.Decision.Representation.ToString(), ignoreCase: false);
             var entityId = new RenderEntityId(StableId("entity:" + instance.SceneEntityId));
+            var facingRotation = instance.Facing switch
+            {
+                "north" => 0f,
+                "south" => MathF.PI,
+                "east" => -MathF.PI / 2f,
+                "west" => MathF.PI / 2f,
+                _ => throw new InvalidOperationException($"Unsupported book-cover facing '{instance.Facing}'.")
+            };
             var transform = Matrix4x4.CreateScale(.30f, .66f, .28f) *
+                Matrix4x4.CreateRotationY(facingRotation) *
                 Matrix4x4.CreateTranslation(instance.X, instance.Y, instance.Z);
             renderEntities.Add(new RenderSceneEntity(
                 entityId,
@@ -312,6 +322,6 @@ internal static class WalkableShopFrameExport
         return colors[(int)(StableId("category:" + category) % (ulong)colors.Length)];
     }
 
-    private sealed record LayoutInstance(string SceneEntityId, string BookId, float X, float Y, float Z);
+    private sealed record LayoutInstance(string SceneEntityId, string BookId, string Facing, float X, float Y, float Z);
     private sealed record EnvironmentInstance(string Id, string Category, Vector3 Position, Vector3 Scale);
 }
