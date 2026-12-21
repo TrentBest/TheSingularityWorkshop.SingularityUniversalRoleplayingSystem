@@ -35,21 +35,23 @@ class WalkableShopLayoutTests(unittest.TestCase):
             self.assertEqual(first.read_bytes(), second.read_bytes())
             self.assertEqual(a, b)
             self.assertEqual(a["schema"], "surps.walkable-shop-layout.v1")
+            self.assertEqual(a["placementPolicy"], "four-department-wall-single-cover-display-v2")
             self.assertEqual(a["sourceRevision"], "test-source-revision")
             self.assertEqual(len(a["catalogueSha256"]), 64)
 
-    def test_every_book_has_two_distinct_stable_inspectable_display_instances(self):
+    def test_every_book_has_one_stable_inspectable_cover_facing_display(self):
         with tempfile.TemporaryDirectory() as temporary:
             layout = self.generate(Path(temporary) / "layout.json")
         catalogue = json.loads(CATALOGUE.read_text(encoding="utf-8"))
-        self.assertEqual(len(layout["instances"]), len(catalogue["books"]) * 2)
+        self.assertEqual(len(layout["instances"]), len(catalogue["books"]))
         scene_ids = [item["sceneEntityId"] for item in layout["instances"]]
         self.assertEqual(len(scene_ids), len(set(scene_ids)))
         for book in catalogue["books"]:
             instances = [item for item in layout["instances"] if item["bookId"] == book["id"]]
-            self.assertEqual({item["wallSide"] for item in instances}, {"left", "right"})
-            self.assertTrue(all("inspect" in item["affordances"] for item in instances))
-            self.assertNotEqual(instances[0]["sceneEntityId"], instances[1]["sceneEntityId"])
+            self.assertEqual(len(instances), 1)
+            self.assertIn(instances[0]["wallSide"], {"left", "right", "front", "back"})
+            self.assertIn(instances[0]["facing"], {"north", "south", "east", "west"})
+            self.assertTrue(all(action in instances[0]["affordances"] for action in ("inspect", "take")))
 
     def test_page_consumes_layout_instead_of_recomputing_shelf_positions(self):
         page = (ROOT / "docs" / "game-store-fps.html").read_text(encoding="utf-8")
