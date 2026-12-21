@@ -29,6 +29,10 @@ test("SURPS shop frame is an exporter-produced Renderer to Visualize browser sub
 test("SURPS Renderer frame exporter source retains the actual sibling integration path", async () => {
   const source = await readFile(resolve(root, "samples/SurpsCatalogueSceneProof/WalkableShopFrameExport.cs"), "utf8");
   assert.match(source, /ObserverRepresentationPolicy/);
+  assert.match(source, /ObserverRepresentationCoordinator/);
+  assert.match(source, /coordinator\.Evaluate\(/);
+  assert.match(source, /pendingRefreshes\.Add\(\(evaluation\.Bucket, ticket\)\)/);
+  assert.match(source, /TryCompleteRefresh\(pending\.Ticket/);
   assert.match(source, /RenderSceneSnapshot/);
   assert.match(source, /ObserverPresentationRequest/);
   assert.match(source, /new ObserverPresentationFrame\(snapshot, view, presentationRequest, observerRevision: 1\)/);
