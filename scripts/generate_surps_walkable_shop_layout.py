@@ -29,24 +29,37 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
         raise ValueError("The canonical catalogue contains duplicate book IDs.")
 
     instances = []
-    for wall_side, side in (("left", -1), ("right", 1)):
-        for index, book in enumerate(books):
-            row, column = index % 3, index // 3
-            x = side * 5.65 - side * 0.13
-            y = 0.88 + row * 0.95
-            z = -5.28 + column * 0.32
-            instances.append({
-                "sceneEntityId": f"surps.shop.book-display.{wall_side}.{book['id']}",
-                "bookId": book["id"],
-                "wallSide": wall_side,
-                "position": {"x": x, "y": y, "z": z},
-                "bounds": {
-                    "minX": x - 0.19, "maxX": x + 0.19,
-                    "minY": y - 0.38, "maxY": y + 0.38,
-                    "minZ": z - 0.16, "maxZ": z + 0.16,
-                },
-                "affordances": ["inspect", "take"],
-            })
+    # One canonical display per book, distributed across four department walls.
+    # The shelves are deliberately separated by a broad central play floor.
+    wall_sides = ("left", "right", "front", "back")
+    for index, book in enumerate(books):
+        wall_side = wall_sides[index % len(wall_sides)]
+        slot = index // len(wall_sides)
+        row = slot % 4
+        column = slot // 4
+        y = 0.92 + row * 0.98
+        offset = -8.6 + column * 0.62
+        if wall_side == "left":
+            x, z, facing = -10.35, offset, "east"
+        elif wall_side == "right":
+            x, z, facing = 10.35, offset, "west"
+        elif wall_side == "front":
+            x, z, facing = offset, 10.35, "north"
+        else:
+            x, z, facing = offset, -10.35, "south"
+        instances.append({
+            "sceneEntityId": f"surps.shop.book-display.{wall_side}.{book['id']}",
+            "bookId": book["id"],
+            "wallSide": wall_side,
+            "facing": facing,
+            "position": {"x": x, "y": y, "z": z},
+            "bounds": {
+                "minX": x - 0.22, "maxX": x + 0.22,
+                "minY": y - 0.40, "maxY": y + 0.40,
+                "minZ": z - 0.18, "maxZ": z + 0.18,
+            },
+            "affordances": ["inspect", "take"],
+        })
 
     return {
         "schema": "surps.walkable-shop-layout.v1",
@@ -55,7 +68,7 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
         "catalogueSha256": hashlib.sha256(catalogue_bytes).hexdigest(),
         "coordinateFrame": "surps.shop-floor",
         "units": "metres",
-        "placementPolicy": "two-wall-dense-shelf-v1",
+        "placementPolicy": "four-department-wall-single-cover-display-v2",
         "instances": instances,
     }
 
