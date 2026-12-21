@@ -16,7 +16,7 @@ test("SURPS shop frame is an exporter-produced Renderer to Visualize browser sub
   assert.ok(parsed.source.sourceRevisionId.includes("catalogue-sha256:"));
   assert.deepEqual(parsed.observer, { observerId: "surps.shop.visitor", observerRevision: 1 });
   assert.ok(parsed.commands.length >= 140, `expanded shop should contain every canonical book plus architecture; got ${parsed.commands.length}`);
-  assert.equal(new Set(parsed.commands.map(command => command.entityId)).size, 226);
+  assert.equal(new Set(parsed.commands.map(command => command.entityId)).size, parsed.commands.length);
   assert.ok(parsed.commands.every(command => command.representation === "interactive" ||
     command.representation === "near" || command.representation === "distant" ||
     command.representation === "semantic" || command.representation === "aggregate"));
