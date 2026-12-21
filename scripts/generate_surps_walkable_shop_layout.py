@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOGUE = ROOT / "docs" / "assets" / "game-store-catalog.json"
 DEFAULT_OUTPUT = ROOT / "docs" / "assets" / "generated" / "surps-walkable-shop-layout.json"
+DEFAULT_PARTICIPATION = ROOT / ".surps" / "participation.json"
 
 
 def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
@@ -27,6 +28,13 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
         raise ValueError("The canonical catalogue must contain books with non-empty IDs.")
     if len(ids) != len(set(ids)):
         raise ValueError("The canonical catalogue contains duplicate book IDs.")
+
+    participation = json.loads(DEFAULT_PARTICIPATION.read_text(encoding="utf-8"))
+    surps_books = participation.get("books", [])
+    cover_paths = {item["id"]: item.get("coverPath") for item in surps_books if isinstance(item, dict) and item.get("id")}
+    for book_id, cover_path in cover_paths.items():
+        if cover_path and not (ROOT / cover_path).is_file():
+            raise FileNotFoundError(f"SURPS book '{book_id}' declares missing cover asset '{cover_path}'.")
 
     instances = []
     # One canonical display per book, distributed across four department walls.
@@ -50,6 +58,7 @@ def build_layout(catalogue_bytes: bytes, source_revision: str) -> dict:
         instances.append({
             "sceneEntityId": f"surps.shop.book-display.{wall_side}.{book['id']}",
             "bookId": book["id"],
+            "coverAssetPath": cover_paths.get(book["id"]),
             "wallSide": wall_side,
             "facing": facing,
             "position": {"x": x, "y": y, "z": z},
