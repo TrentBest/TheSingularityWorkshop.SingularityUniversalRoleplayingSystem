@@ -35,7 +35,7 @@ internal static class WalkableShopFrameExport
             item.GetProperty("position").GetProperty("x").GetSingle(),
             item.GetProperty("position").GetProperty("y").GetSingle(),
             item.GetProperty("position").GetProperty("z").GetSingle())).ToArray();
-        if (instances.Length != categories.Count * 2 ||
+        if (instances.Length != categories.Count ||
             instances.Select(item => item.SceneEntityId).Distinct(StringComparer.Ordinal).Count() != instances.Length ||
             instances.Any(item => !categories.ContainsKey(item.BookId)))
             throw new InvalidOperationException("The walkable layout has incomplete or duplicate sourcebook display identities.");
@@ -262,25 +262,40 @@ internal static class WalkableShopFrameExport
 
     private static EnvironmentInstance[] BuildEnvironment() =>
     [
-        new("surps.shop.environment.floor", "Architecture", new Vector3(0,-.18f,0), new Vector3(13.8f,.35f,16.4f)),
-        new("surps.shop.environment.wall.left", "Architecture", new Vector3(-6.85f,2.1f,-.1f), new Vector3(.3f,4.2f,16.2f)),
-        new("surps.shop.environment.wall.right", "Architecture", new Vector3(6.85f,2.1f,-.1f), new Vector3(.3f,4.2f,16.2f)),
-        new("surps.shop.environment.wall.back", "Architecture", new Vector3(0,2.1f,-8), new Vector3(13.8f,4.2f,.3f)),
-        new("surps.shop.environment.shelf.left.body", "Wood", new Vector3(-5.65f,1.85f,0), new Vector3(1.05f,3.7f,12)),
-        new("surps.shop.environment.shelf.right.body", "Wood", new Vector3(5.65f,1.85f,0), new Vector3(1.05f,3.7f,12)),
+        new("surps.shop.environment.floor", "Architecture", new Vector3(0,-.18f,0), new Vector3(23.5f,.35f,25.0f)),
+        new("surps.shop.environment.wall.left", "Architecture", new Vector3(-11.85f,2.5f,0), new Vector3(.3f,5f,25f)),
+        new("surps.shop.environment.wall.right", "Architecture", new Vector3(11.85f,2.5f,0), new Vector3(.3f,5f,25f)),
+        new("surps.shop.environment.wall.back", "Architecture", new Vector3(0,2.5f,-12.5f), new Vector3(23.5f,5f,.3f)),
+        new("surps.shop.environment.wall.front", "Architecture", new Vector3(0,2.5f,12.5f), new Vector3(23.5f,5f,.3f)),
+        new("surps.shop.environment.shelf.left.body", "Wood", new Vector3(-10.7f,2.05f,0), new Vector3(1.05f,4.1f,21)),
+        new("surps.shop.environment.shelf.right.body", "Wood", new Vector3(10.7f,2.05f,0), new Vector3(1.05f,4.1f,21)),
+        new("surps.shop.environment.shelf.front.body", "Wood", new Vector3(0,2.05f,10.7f), new Vector3(21,4.1f,1.05f)),
+        new("surps.shop.environment.shelf.back.body", "Wood", new Vector3(0,2.05f,-10.7f), new Vector3(21,4.1f,1.05f)),
         ..Enumerable.Range(0,4).SelectMany(level => new[]
         {
             new EnvironmentInstance($"surps.shop.environment.shelf.left.level.{level}", "Gold",
-                new Vector3(-5.65f,.55f+level*.95f,0), new Vector3(1.12f,.10f,12.05f)),
+                new Vector3(-10.7f,.65f+level*1.0f,0), new Vector3(1.12f,.10f,21.05f)),
             new EnvironmentInstance($"surps.shop.environment.shelf.right.level.{level}", "Gold",
-                new Vector3(5.65f,.55f+level*.95f,0), new Vector3(1.12f,.10f,12.05f))
+                new Vector3(10.7f,.65f+level*1.0f,0), new Vector3(1.12f,.10f,21.05f)),
+            new EnvironmentInstance($"surps.shop.environment.shelf.front.level.{level}", "Gold",
+                new Vector3(0,.65f+level*1.0f,10.7f), new Vector3(21.05f,.10f,1.12f)),
+            new EnvironmentInstance($"surps.shop.environment.shelf.back.level.{level}", "Gold",
+                new Vector3(0,.65f+level*1.0f,-10.7f), new Vector3(21.05f,.10f,1.12f))
         }),
-        new("surps.shop.environment.shelf.left.front", "Wood", new Vector3(-5.65f,1.85f,-5.7f), new Vector3(1.08f,3.7f,.14f)),
-        new("surps.shop.environment.shelf.left.rear", "Wood", new Vector3(-5.65f,1.85f,5.7f), new Vector3(1.08f,3.7f,.14f)),
-        new("surps.shop.environment.shelf.right.front", "Wood", new Vector3(5.65f,1.85f,-5.7f), new Vector3(1.08f,3.7f,.14f)),
-        new("surps.shop.environment.shelf.right.rear", "Wood", new Vector3(5.65f,1.85f,5.7f), new Vector3(1.08f,3.7f,.14f)),
-        new("surps.shop.environment.table.base", "Wood", new Vector3(0,1.05f,-1), new Vector3(3.8f,.22f,2.8f)),
-        new("surps.shop.environment.table.surface", "Gold", new Vector3(0,1.18f,-1), new Vector3(3.5f,.04f,2.5f))
+        new("surps.shop.environment.shelf.left.front", "Wood", new Vector3(-10.7f,2.05f,-10.3f), new Vector3(1.08f,4.1f,.14f)),
+        new("surps.shop.environment.shelf.left.rear", "Wood", new Vector3(-10.7f,2.05f,10.3f), new Vector3(1.08f,4.1f,.14f)),
+        new("surps.shop.environment.shelf.right.front", "Wood", new Vector3(10.7f,2.05f,-10.3f), new Vector3(1.08f,4.1f,.14f)),
+        new("surps.shop.environment.shelf.right.rear", "Wood", new Vector3(10.7f,2.05f,10.3f), new Vector3(1.08f,4.1f,.14f)),
+        new("surps.shop.environment.table.base", "Wood", new Vector3(0,1.08f,-1.5f), new Vector3(7.0f,.30f,5.2f)),
+        new("surps.shop.environment.table.surface", "Gold", new Vector3(0,1.27f,-1.5f), new Vector3(6.7f,.05f,4.9f)),
+        new("surps.shop.environment.checkout.counter", "Wood", new Vector3(7.0f,1.05f,7.2f), new Vector3(3.8f,1.8f,1.25f)),
+        new("surps.shop.environment.checkout.register", "Gold", new Vector3(6.6f,2.02f,6.95f), new Vector3(.9f,.16f,.62f)),
+        new("surps.shop.environment.digiten.body", "Architecture", new Vector3(7.9f,1.75f,6.65f), new Vector3(.62f,1.05f,.38f)),
+        new("surps.shop.environment.digiten.head", "Gold", new Vector3(7.9f,2.48f,6.65f), new Vector3(.48f,.48f,.48f)),
+        new("surps.shop.environment.digiten.arm.left", "Architecture", new Vector3(7.48f,1.92f,6.65f), new Vector3(.18f,.82f,.22f)),
+        new("surps.shop.environment.digiten.arm.right", "Architecture", new Vector3(8.32f,1.92f,6.65f), new Vector3(.18f,.82f,.22f)),
+        new("surps.shop.environment.shelf.island.left", "Wood", new Vector3(-4.5f,1.85f,0), new Vector3(.75f,3.7f,7.5f)),
+        new("surps.shop.environment.shelf.island.right", "Wood", new Vector3(4.5f,1.85f,0), new Vector3(.75f,3.7f,7.5f))
     ];
 
     private static Vector4 CategoryColor(string category)
