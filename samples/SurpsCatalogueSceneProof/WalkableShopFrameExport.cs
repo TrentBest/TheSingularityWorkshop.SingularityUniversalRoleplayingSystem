@@ -87,6 +87,22 @@ internal static class WalkableShopFrameExport
             new RepresentationHorizonRule(semantic, RepresentationTarget.Semantic)
         ]);
 
+        var observerRevision = 1L;
+        var evaluationTime = DateTimeOffset.UnixEpoch;
+        var bucketNames = environment.Select(item => item.Id)
+            .Concat(instances.Select(item => item.SceneEntityId))
+            .ToArray();
+        var buckets = bucketNames.SelectMany(name => new[]
+        {
+            new EventHorizonBucket(name, interactive, interactive.UpdatesPerSecond),
+            new EventHorizonBucket(name, near, near.UpdatesPerSecond),
+            new EventHorizonBucket(name, distant, distant.UpdatesPerSecond),
+            new EventHorizonBucket(name, semantic, semantic.UpdatesPerSecond)
+        }).ToArray();
+        using var coordinator = new ObserverRepresentationCoordinator(
+            policy, buckets, "surps-shop-visitor");
+        var pendingRefreshes = new List<(EventHorizonBucket Bucket, BucketRefreshTicket Ticket)>();
+
         var geometryId = new RenderResourceId(StableId("geometry:surps.book-display.cuboid.v1"));
         var geometry = new VisualizerGeometry(1,
         [
@@ -123,8 +139,17 @@ internal static class WalkableShopFrameExport
         foreach (var item in environment)
         {
             var distance = Vector3.Distance(observerPosition, item.Position);
-            var decision = policy.Select(distance, RepresentationTarget.Semantic);
-            var representation = Enum.Parse<RendererRepresentation>(decision.Representation.ToString(), ignoreCase: false);
+            var evaluation = coordinator.Evaluate(
+                distance,
+                projection.Revision,
+                observerRevision,
+                evaluationTime,
+                minimumRepresentation: RepresentationTarget.Semantic,
+                bucketName: item.Id);
+            var ticket = evaluation.RefreshTicket ??
+                throw new InvalidOperationException($"Renderer did not issue a refresh ticket for shop environment '{item.Id}'.");
+            pendingRefreshes.Add((evaluation.Bucket, ticket));
+            var representation = Enum.Parse<RendererRepresentation>(evaluation.Decision.Representation.ToString(), ignoreCase: false);
             var entityId = new RenderEntityId(StableId("entity:" + item.Id));
             var transform = Matrix4x4.CreateScale(item.Scale) * Matrix4x4.CreateTranslation(item.Position);
             renderEntities.Add(new RenderSceneEntity(
@@ -136,8 +161,17 @@ internal static class WalkableShopFrameExport
         foreach (var instance in instances)
         {
             var distance = Vector3.Distance(observerPosition, new Vector3(instance.X, instance.Y, instance.Z));
-            var decision = policy.Select(distance, RepresentationTarget.Semantic);
-            var representation = Enum.Parse<RendererRepresentation>(decision.Representation.ToString(), ignoreCase: false);
+            var evaluation = coordinator.Evaluate(
+                distance,
+                projection.Revision,
+                observerRevision,
+                evaluationTime,
+                minimumRepresentation: RepresentationTarget.Semantic,
+                bucketName: instance.SceneEntityId);
+            var ticket = evaluation.RefreshTicket ??
+                throw new InvalidOperationException($"Renderer did not issue a refresh ticket for book display '{instance.SceneEntityId}'.");
+            pendingRefreshes.Add((evaluation.Bucket, ticket));
+            var representation = Enum.Parse<RendererRepresentation>(evaluation.Decision.Representation.ToString(), ignoreCase: false);
             var entityId = new RenderEntityId(StableId("entity:" + instance.SceneEntityId));
             var transform = Matrix4x4.CreateScale(.30f, .66f, .28f) *
                 Matrix4x4.CreateTranslation(instance.X, instance.Y, instance.Z);
@@ -170,9 +204,9 @@ internal static class WalkableShopFrameExport
             snapshot.SpatialUnit,
             ObserverPresentationMode.NaturalOpaque,
             PerceptionChannel.Visible);
-        var presentation = new ObserverPresentationFrame(snapshot, view, presentationRequest, observerRevision: 1);
+        var presentation = new ObserverPresentationFrame(snapshot, view, presentationRequest, observerRevision);
         var frame = presentation.Frame;
-        if (!presentation.Request.Matches(snapshot) || frame.ObserverId != ObserverId || frame.ObserverRevision != 1)
+        if (!presentation.Request.Matches(snapshot) || frame.ObserverId != ObserverId || frame.ObserverRevision != observerRevision)
             throw new InvalidOperationException("Renderer rejected or altered the source-bound visitor presentation handoff.");
 
         var adapter = new RendererFrameAdapter();
@@ -180,7 +214,7 @@ internal static class WalkableShopFrameExport
         if (!adapted.HasSourceProvenance || !adapted.HasObserverProvenance ||
             adapted.SourceId != SourceId || adapted.ObserverId != ObserverId ||
             adapted.SourceRevision != projection.Revision ||
-            adapted.ObserverRevision != 1 ||
+            adapted.ObserverRevision != observerRevision ||
             adapted.Frame.Commands.Count != renderEntities.Count ||
             adapted.Frame.Commands.Select(command => command.Entity.Value).Distinct().Count() != renderEntities.Count)
             throw new InvalidOperationException("Renderer → Visualize adapter lost shop entity identity or source/observer provenance.");
@@ -194,8 +228,15 @@ internal static class WalkableShopFrameExport
         var json = VisualizerFrameSubmissionExporter.Export(adapted.Frame, resourceCatalog, provenance);
         var output = Path.Combine(root, "docs", "assets", "generated", "surps-walkable-shop-frame.json");
         await File.WriteAllTextAsync(output, json, new UTF8Encoding(false));
+        // A bucket becomes reusable only after its representation has reached the exported
+        // Visualize submission. A failed export leaves every refresh ticket uncompleted.
+        foreach (var pending in pendingRefreshes)
+        {
+            if (!pending.Bucket.TryCompleteRefresh(pending.Ticket, evaluationTime.AddMilliseconds(1)))
+                throw new InvalidOperationException($"Renderer rejected completed output for bucket '{pending.Bucket.Name}'.");
+        }
         Console.WriteLine($"Renderer → Visualize browser frame: {output}");
-        Console.WriteLine($"Source={adapted.SourceId}@{adapted.SourceRevision}; observer={adapted.ObserverId}@{adapted.ObserverRevision}; commands={adapted.Frame.Commands.Count}; bookDisplays={instances.Length}; environment={environment.Length}; materials={materialIds.Count}");
+        Console.WriteLine($"Source={adapted.SourceId}@{adapted.SourceRevision}; observer={adapted.ObserverId}@{adapted.ObserverRevision}; bucketRefreshes={pendingRefreshes.Count}; commands={adapted.Frame.Commands.Count}; bookDisplays={instances.Length}; environment={environment.Length}; materials={materialIds.Count}");
     }
 
     private static string Required(JsonElement value, string property) =>
