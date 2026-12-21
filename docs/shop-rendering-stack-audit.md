@@ -80,3 +80,14 @@ The arrows are integration work, not a claim that the complete pipeline exists t
 ## Coordination
 
 The parent experience and commerce journey remain tracked in [SURPS issue #18](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/18). Reuse [Renderer issue #38](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/38) and [Visualize issue #49](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/49) rather than opening duplicate sibling work.
+
+## Expanded four-department shop and cover/attendant gates (2026-12-21)
+
+The SURPS layout generator now places one canonical catalogue book display on one of four department walls (left/right/front/back), records its outward-facing direction, and binds the six SURPS-owned books to the exact `coverPath` values declared by `.surps/participation.json`. The generator fails if a declared SURPS cover asset is missing. The C# Renderer export consumes the facing value and rotates each book display outward; the floor is expanded to approximately 23.5m × 25m with four perimeter shelving runs and two central aisle-side shelves. The game table is enlarged, and a checkout counter/register plus a visible Digiten fixture have been added.
+
+This is an architectural and identity milestone, not a completed shop transaction or character-animation milestone:
+- Visualize v1 currently supports geometry and flat-color material resources only. It does not yet carry/sample image textures. The six cover SVGs are bound to canonical display records, but the browser WebGPU frame does not yet show their image pixels on the book faces. Visualize owns the missing texture resource/upload/sampling contract; tracked in [Visualize #62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62).
+- The Digiten is currently a scene fixture composed from scene geometry. Pose selection/playback must consume the Gestures-owned contract; related owner discussions are in [Gestures #42](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/42) and [Gestures #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44). No live gesture tracking or pose playback is claimed.
+- Checkout is currently only a visible register fixture. Basket state, purchase authority, and receipt remain separate from this scene projection and must be integrated through Economy before any checkout is represented as functional.
+
+The current renderer-backed Pages workflow validates the generated four-wall layout and expanded frame. A successful Pages deployment still does not establish visual browser verification or texture/gesture/checkout functionality.
