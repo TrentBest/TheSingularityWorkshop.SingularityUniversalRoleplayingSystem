@@ -95,7 +95,7 @@ async function start(){
 }
 canvas.addEventListener("click",()=>{if(!document.pointerLockElement)canvas.requestPointerLock?.();});
 document.addEventListener("pointerlockchange",()=>{dragging=document.pointerLockElement===canvas;});
-document.addEventListener("mousemove",event=>{if(!dragging)return;yaw-=event.movementX*.0025;pitch=clamp(pitch-event.movementY*.0025,-1.1,1.1);});
+document.addEventListener("mousemove",event=>{if(!dragging)return;yaw+=event.movementX*.0025;pitch=clamp(pitch-event.movementY*.0025,-1.1,1.1);});
 addEventListener("keydown",event=>{const key=event.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(key)){event.preventDefault();pressed.add(key);}});
 addEventListener("keyup",event=>pressed.delete(event.key.toLowerCase()));
 addEventListener("blur",()=>pressed.clear());
