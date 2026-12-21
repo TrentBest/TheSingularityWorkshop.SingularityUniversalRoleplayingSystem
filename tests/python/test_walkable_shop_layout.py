@@ -53,6 +53,17 @@ class WalkableShopLayoutTests(unittest.TestCase):
             self.assertIn(instances[0]["facing"], {"north", "south", "east", "west"})
             self.assertTrue(all(action in instances[0]["affordances"] for action in ("inspect", "take")))
 
+    def test_every_surps_owned_book_has_its_declared_cover_bound_to_a_display(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            layout = self.generate(Path(temporary) / "layout.json")
+        participation = json.loads((ROOT / ".surps" / "participation.json").read_text(encoding="utf-8"))
+        displays = {item["bookId"]: item for item in layout["instances"]}
+        for book in participation["books"]:
+            cover_path = book.get("coverPath")
+            self.assertTrue(cover_path, book["id"] + " must declare a book-specific cover")
+            self.assertTrue((ROOT / cover_path).is_file(), cover_path)
+            self.assertEqual(displays[book["id"]]["coverAssetPath"], cover_path)
+
     def test_page_consumes_layout_instead_of_recomputing_shelf_positions(self):
         page = (ROOT / "docs" / "game-store-fps.html").read_text(encoding="utf-8")
         self.assertIn('fetch("assets/generated/surps-walkable-shop-layout.json")', page)
