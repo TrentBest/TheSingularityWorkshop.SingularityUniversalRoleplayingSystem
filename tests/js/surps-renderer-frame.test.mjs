@@ -38,6 +38,11 @@ test("SURPS Renderer frame exporter source retains the actual sibling integratio
   assert.match(source, /new ObserverPresentationFrame\(snapshot, view, presentationRequest, observerRevision\)/);
   assert.match(source, /RendererFrameAdapter/);
   assert.match(source, /VisualizerFrameSubmissionExporter\.Export/);
+  assert.match(source, /instances.Length != categories.Count/);
+  assert.match(source, /Matrix4x4.CreateRotationY/);
+  assert.match(source, /surps.shop.environment.checkout.register/);
+  assert.match(source, /surps.shop.environment.digiten.head/);
+  assert.match(source, /new Vector3\(7\.0f,\.30f,5\.2f\)/);
 });
 
 test("Renderer-backed shop page syntax-checks and loads staged Visualize modules", async () => {
@@ -49,6 +54,8 @@ test("Renderer-backed shop page syntax-checks and loads staged Visualize modules
   const moduleSource = page.slice(start + marker.length, end);
   assert.match(moduleSource, /const liveView=Object\.freeze\(/, "each observer update must create an immutable view snapshot");
   assert.match(moduleSource, /const liveFrame=Object\.freeze\(/, "the derived frame must preserve the immutable-submission contract");
+  assert.match(moduleSource, /submission.commands.length<140/);
+  assert.match(moduleSource, /position=\[0,1\.7,10\.5\]/);
   const syntax = spawnSync(process.execPath, ["--check", "--input-type=module"], {
     input: page.slice(start + marker.length, end), encoding: "utf8"
   });
