@@ -84,6 +84,8 @@ public sealed class WalkableShopRuntimeSceneArtifact
 
         var projection = session.Observe(observerId);
         var sessionSnapshot = session.CaptureSnapshot();
+        if (projection.Revision != sessionSnapshot.Revision)
+            throw new InvalidOperationException("SURPS session changed while the participant projection was being captured.");
         var observed = projection.Entities.ToDictionary(entity => entity.Id, StringComparer.Ordinal);
         var instances = new List<WalkableShopDisplayInstance>();
         var sceneIds = new HashSet<string>(StringComparer.Ordinal);
@@ -119,6 +121,8 @@ public sealed class WalkableShopRuntimeSceneArtifact
             if (!affordances.Contains("inspect", StringComparer.Ordinal) ||
                 !affordances.Contains("take", StringComparer.Ordinal))
                 throw new InvalidOperationException($"Walkable display '{sceneEntityId}' is missing required affordances.");
+            if (affordances.Any(affordance => !entity.AvailableActions.Contains(affordance, StringComparer.Ordinal)))
+                throw new InvalidOperationException($"Walkable display '{sceneEntityId}' declares an affordance not authorized by the SURPS participant projection.");
 
             var facing = RequiredString(item, "facing");
             var wallSide = RequiredString(item, "wallSide");
