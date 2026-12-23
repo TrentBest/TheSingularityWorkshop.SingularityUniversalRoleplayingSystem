@@ -145,7 +145,9 @@ public sealed class WalkableShopRuntimeSceneArtifact
         var snapshot = session.CaptureSnapshot();
         if (snapshot.SessionId != SessionId || snapshot.Revision != SessionRevision)
             return false;
-        var projection = session.Observe(observerId);
+        SceneProjection projection;
+        try { projection = session.Observe(observerId); }
+        catch (KeyNotFoundException) { return false; }
         if (projection.Revision != SessionRevision || !string.Equals(projection.ObserverId, ObserverId, StringComparison.Ordinal))
             return false;
         var digest = Convert.ToHexStringLower(SHA256.HashData(catalogueBytes.Span));
