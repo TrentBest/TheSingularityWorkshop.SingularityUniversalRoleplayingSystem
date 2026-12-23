@@ -107,5 +107,11 @@ public sealed class WalkableShopRuntimeSceneArtifactTests
         root["instances"]![0]!["affordances"] = new JsonArray(JsonValue.Create("inspect"));
         Assert.Throws<InvalidOperationException>(() => WalkableShopRuntimeSceneArtifact.Create(
             session, "visitor", Catalogue, JsonSerializer.SerializeToUtf8Bytes(root), SourceRevision));
+
+        var unauthorized = JsonNode.Parse(CreateLayout())!.AsObject();
+        unauthorized["instances"]![0]!["affordances"] =
+            new JsonArray(JsonValue.Create("inspect"), JsonValue.Create("take"), JsonValue.Create("open"));
+        Assert.Throws<InvalidOperationException>(() => WalkableShopRuntimeSceneArtifact.Create(
+            session, "visitor", Catalogue, JsonSerializer.SerializeToUtf8Bytes(unauthorized), SourceRevision));
     }
 }
