@@ -61,6 +61,23 @@ internal static class WalkableShopFrameExport
                 new SceneAction("inspect", string.Empty, false),
                 new SceneAction("take", "shop.take", false, SceneActionEffect.TakeIntoInventory)
             ]);
+        var sourceRevision = RequiredEnvironment("SURPS_SOURCE_REVISION");
+        var runtimeArtifact = WalkableShopRuntimeSceneArtifact.Create(
+            session,
+            "visitor",
+            catalogueBytes,
+            await File.ReadAllBytesAsync(layoutPath),
+            sourceRevision);
+        instances = runtimeArtifact.Instances.Select(item => new LayoutInstance(
+            item.SceneEntityId,
+            item.BookId,
+            item.Facing,
+            item.Position.X,
+            item.Position.Y,
+            item.Position.Z)).ToArray();
+        if (!runtimeArtifact.IsCurrent(session, "visitor", catalogueBytes))
+            throw new InvalidOperationException("The SURPS runtime scene artifact became stale before Renderer frame preparation.");
+
         var projection = session.Observe("visitor");
         var observed = projection.Entities.ToDictionary(item => item.Id, StringComparer.Ordinal);
         if (instances.Any(item => !observed.TryGetValue(item.SceneEntityId, out var visible) ||
@@ -197,7 +214,7 @@ internal static class WalkableShopFrameExport
                 representation));
         }
 
-        var sourceRevisionToken = $"surps:{RequiredEnvironment("SURPS_SOURCE_REVISION")}:catalogue-sha256:{digest}";
+        var sourceRevisionToken = $"surps:{sourceRevision}:catalogue-sha256:{digest}";
         var snapshot = new RenderSceneSnapshot(
             SourceId,
             projection.Revision,
