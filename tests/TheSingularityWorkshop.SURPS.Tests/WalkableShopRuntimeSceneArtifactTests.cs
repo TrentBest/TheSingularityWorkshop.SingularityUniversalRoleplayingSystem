@@ -104,7 +104,7 @@ public sealed class WalkableShopRuntimeSceneArtifactTests
             session, "visitor", changedCatalogue, CreateLayout(), SourceRevision));
 
         var root = JsonNode.Parse(CreateLayout())!.AsObject();
-        root["instances"]![0]!["affordances"] = new JsonArray("inspect");
+        root["instances"]![0]!["affordances"] = new JsonArray(JsonValue.Create("inspect"));
         Assert.Throws<InvalidOperationException>(() => WalkableShopRuntimeSceneArtifact.Create(
             session, "visitor", Catalogue, JsonSerializer.SerializeToUtf8Bytes(root), SourceRevision));
     }
