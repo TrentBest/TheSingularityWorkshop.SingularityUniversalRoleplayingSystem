@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using TheSingularityWorkshop.SURPS.Core;
 using Xunit;
 
@@ -102,7 +103,6 @@ public sealed class WalkableShopRuntimeSceneArtifactTests
         Assert.Throws<InvalidOperationException>(() => WalkableShopRuntimeSceneArtifact.Create(
             session, "visitor", changedCatalogue, CreateLayout(), SourceRevision));
 
-        var noTake = JsonDocument.Parse(CreateLayout());
         var root = JsonNode.Parse(CreateLayout())!.AsObject();
         root["instances"]![0]!["affordances"] = new JsonArray("inspect");
         Assert.Throws<InvalidOperationException>(() => WalkableShopRuntimeSceneArtifact.Create(
