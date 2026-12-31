@@ -77,6 +77,24 @@ public sealed class WalkableShopRuntimeSceneArtifactTests
     }
 
     [Fact]
+    public void ArtifactCollectionsCannotBeMutatedThroughExposedInterfaces()
+    {
+        var artifact = WalkableShopRuntimeSceneArtifact.Create(
+            CreateSession(), "visitor", Catalogue, CreateLayout(), SourceRevision);
+
+        var instances = Assert.IsAssignableFrom<System.Collections.Generic.IList<WalkableShopDisplayInstance>>(
+            artifact.Instances);
+        Assert.True(instances.IsReadOnly);
+        Assert.Throws<NotSupportedException>(() => instances[0] = artifact.Instances[1]);
+
+        var affordances = Assert.IsAssignableFrom<System.Collections.Generic.IList<string>>(
+            artifact.Instances[0].Affordances);
+        Assert.True(affordances.IsReadOnly);
+        Assert.Throws<NotSupportedException>(() => affordances[0] = "open");
+        Assert.Equal(new[] { "inspect", "take" }, artifact.Instances[0].Affordances);
+    }
+
+    [Fact]
     public void IsCurrentRejectsChangedSessionRevisionObserverAndCatalogue()
     {
         var session = CreateSession();
