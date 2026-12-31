@@ -23,7 +23,7 @@ public sealed class WalkableShopRuntimeSceneArtifact
         CoordinateFrame = coordinateFrame;
         Units = units;
         PlacementPolicy = placementPolicy;
-        Instances = instances;
+        Instances = Array.AsReadOnly(instances.ToArray());
     }
 
     public Guid SessionId { get; }
@@ -129,7 +129,7 @@ public sealed class WalkableShopRuntimeSceneArtifact
             var coverAssetPath = item.TryGetProperty("coverAssetPath", out var cover) && cover.ValueKind != JsonValueKind.Null
                 ? cover.GetString() : null;
             instances.Add(new WalkableShopDisplayInstance(
-                sceneEntityId, bookId, wallSide, facing, position, bounds, affordances, coverAssetPath));
+                sceneEntityId, bookId, wallSide, facing, position, bounds, Array.AsReadOnly(affordances), coverAssetPath));
         }
 
         if (mappedBooks.Count != bookIds.Count || !mappedBooks.SetEquals(bookIds))
@@ -137,7 +137,7 @@ public sealed class WalkableShopRuntimeSceneArtifact
 
         return new WalkableShopRuntimeSceneArtifact(
             sessionSnapshot.SessionId, sessionSnapshot.Revision, projection.ObserverId,
-            sourceRevision, digest, coordinateFrame, units, placementPolicy, instances.ToArray());
+            sourceRevision, digest, coordinateFrame, units, placementPolicy, instances);
     }
 
     /// <summary>Returns false when the session revision, participant, or catalogue bytes have changed.</summary>
