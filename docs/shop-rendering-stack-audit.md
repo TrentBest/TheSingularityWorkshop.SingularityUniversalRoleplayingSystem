@@ -92,9 +92,9 @@ This is an architectural and identity milestone, not a completed shop transactio
 
 The current renderer-backed Pages workflow validates the generated four-wall layout and expanded frame. A successful Pages deployment still does not establish visual browser verification or texture/gesture/checkout functionality.
 
-## Runtime source artifact checkpoint (2026-12-23)
+## Runtime source artifact checkpoint (2026-12-30)
 
-SURPS Core now exposes `WalkableShopRuntimeSceneArtifact.Create(...)` as the source-owned join needed before a host can consume the shop at runtime. It binds:
+SURPS Core exposes `WalkableShopRuntimeSceneArtifact.Create(...)` as a source-owned join needed before a host can consume the shop at runtime. It binds:
 
 - the exact `SceneSessionSnapshot.SessionId` and revision;
 - the participant-scoped `SceneSession.Observe(actorId)` projection and observer identity;
@@ -104,8 +104,10 @@ SURPS Core now exposes `WalkableShopRuntimeSceneArtifact.Create(...)` as the sou
 
 Creation rejects source-revision or catalogue-digest mismatches, duplicate/incomplete book and scene identities, missing participant-visible entities, missing inspect/take authorization, unauthorized extra layout affordances, and invalid/out-of-bounds coordinates. It also rejects a session revision change observed between projection capture and aggregate snapshot capture. `IsCurrent(...)` checks the session identity/revision, observer projection, and catalogue digest before reuse.
 
+The artifact now defensively owns its collection state: the display-instance collection and each instance's affordance collection are exposed through read-only wrappers, not mutable arrays behind `IReadOnlyList` interfaces. A consumer cannot cast the returned collections to `IList<T>` and replace entries or affordances. Regression coverage verifies both mutation attempts fail with `NotSupportedException`.
+
 This is deliberately a **semantic/layout source artifact**, not a renderer-ready resource provider or a complete render snapshot. It does not contain camera/view state, Renderer candidate profiles or budgets, geometry/material resource implementations, collision truth, host interaction state, or a live AnyApp composition. The walkable exporter still has its documented direct-coordinator gap and sample-local `VisualizerResourceCatalog`; neither is repaired by the artifact alone.
 
-The new Core artifact and focused tests passed the exact-head .NET, CiAi, and Pages workflows at `4ca9670236cc2ab6bd4972a3746b3d67666b5d13`. Follow-up hardening for revision-consistent capture and affordance authorization is now on `development` at `a7c0ea4a7a2661ae7cb0ea140adc4bbbdbc31d46`; its exact-head .NET run is pending. Do not treat the follow-up as validated until that run completes.
+The immutable-collection hardening is on `development` at commit `227a258942f64f43e28e9afef4e931dd50263008`. Exact-head .NET, CiAi, and Pages workflow outcomes are pending; the preceding revision's workflows are not evidence for this new commit.
 
 Next integration work is to let a trusted host combine this source artifact with an actual source-owned geometry/material/resource resolver and domain-supported Renderer observation/candidate inputs. Until then, preserve the existing deterministic CPU/SVG and build-time browser proofs and do not claim a live observer-policy loop.
